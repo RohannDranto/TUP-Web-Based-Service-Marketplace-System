@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TUP GrayHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <h1>TUP GrayHub</h1>
+      <div class="desktop-nav-icons">
+        <a href="#" aria-label="Notifications"
+          ><i class="fa-solid fa-bell"></i
+        ></a>
+        <a href="#" aria-label="Messages"
+          ><i class="fa-solid fa-envelope"></i
+        ></a>
+        <a href="#" aria-label="Orders"
+          ><i class="fa-solid fa-clipboard-list"></i
+        ></a>
+        <a href="#" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="search-container">
+        <input
+          type="search"
+          placeholder="Search services, people, etc."
+          class="search-bar"
+        />
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      </div>
+
+      <section class="categories">
+        <div class="category-chip">
+          <i class="fa-solid fa-chalkboard-user"></i><span>Tutoring</span>
+        </div>
+        <div class="category-chip">
+          <i class="fa-solid fa-mobile-screen-button"></i
+          ><span>Cellphone Repairs</span>
+        </div>
+        <div class="category-chip">
+          <i class="fa-solid fa-cube"></i><span>3D Modeling & Rendering</span>
+        </div>
+        <div class="category-chip">
+          <i class="fa-solid fa-palette"></i><span>Crochet Handcrafting</span>
+        </div>
+        <div class="category-chip">
+          <i class="fa-solid fa-compass-drafting"></i
+          ><span>Architectural Drawings</span>
+        </div>
+      </section>
+
+      <section class="service-section">
+        <div class="section-header">
+          <h2>Popular Services</h2>
+          <a href="#" class="see-all">See All</a>
+        </div>
+        <div class="service-row popular-services">
+          <div class="service-card-small">
+            <img src="images/3d_model_rendering.jpg" alt="3D Modeling" />
+            <p>3D Modeling & Rendering</p>
+          </div>
+          <div class="service-card-small">
+            <img src="images/crochet_handcrafting.jpg" alt="Crochet" />
+            <p>Crochet Handcrafting</p>
+          </div>
+          <div class="service-card-small">
+            <img src="images/cellphone_repairs.jpg" alt="Cellphone" />
+            <p>Cellphone Repairs</p>
+          </div>
+          <div class="service-card-small">
+            <img src="images/architectural_drawings.jpg" alt="Architectural" />
+            <p>Architectural Drawings</p>
+          </div>
+          <div class="service-card-small">
+            <img
+              src="https://via.placeholder.com/150/cceeff/000000?text=Tutoring"
+              alt="Tutoring"
+            />
+            <p>Math Tutoring</p>
+          </div>
+          <div class="service-card-small">
+            <img
+              src="https://via.placeholder.com/150/eeccaa/000000?text=Moving"
+              alt="Moving Help"
+            />
+            <p>Moving Assistance</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-section">
+        <div class="section-header">
+          <h2>Recently viewed & more</h2>
+        </div>
+        <div class="service-grid recent-services">
+          <!-- Card 1: Luis -->
+          <div class="service-card-large">
+            <img src="images/3d_modeling.jpg" alt="CAD Service" class="service-image" />
+            <div class="service-details">
+              <div class="provider-info" data-provider-name="Luis">
+                <div class="avatar-container">
+                  <img
+                    src="https://via.placeholder.com/30/aabbcc/ffffff?text=L"
+                    alt="Luis"
+                    class="provider-avatar-img"
+                    onerror="handleImageError(this)"
+                  />
+                  <div class="provider-avatar-initial"></div>
+                </div>
+                <div>
+                  <span class="provider-name">Luis</span>
+                  <span class="provider-badge top-rated">Top Rated</span>
+                </div>
+                <i class="fa-regular fa-heart heart-icon"></i>
+              </div>
+              <p class="service-title">
+                Create 3D modeling using Inventor Pro, Autocad, Solidworks, and
+                Fusionworks
+              </p>
+              <div class="service-footer">
+                <span class="rating"
+                  ><i class="fa-solid fa-star"></i> 5.0
+                  <span class="rating-count">(15)</span></span
+                >
+                <span class="price"
+                  >From <span class="price-value">P300</span></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Vien Erson (Example with NO src) -->
+          <div class="service-card-large">
+            <img src="images/tutor.png" alt="Tutoring Service" class="service-image" />
+            <div class="service-details">
+              <div class="provider-info" data-provider-name="Vien Erson">
+                <div class="avatar-container">
+                  <!-- Example: Image source deliberately missing/invalid -->
+                  <img
+                    src=""
+                    alt="Vien Erson"
+                    class="provider-avatar-img"
+                    onerror="handleImageError(this)"
+                  />
+                  <div class="provider-avatar-initial"></div>
+                </div>
+                <div>
+                  <span class="provider-name">Vien Erson</span>
+                  <span class="provider-badge level-2">Level 2</span>
+                </div>
+                <i class="fa-solid fa-heart heart-icon"></i>
+              </div>
+              <p class="service-title">
+                I will tutor statistics, probability, calculus, and algebra
+              </p>
+              <div class="service-footer">
+                <span class="rating"
+                  ><i class="fa-solid fa-star"></i> 4.8
+                  <span class="rating-count">(10)</span></span
+                >
+                <span class="price"
+                  >From <span class="price-value">P300</span></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Bianca Strack -->
+          <div class="service-card-large">
+            <img src="images/crochet.jpg" alt="Crochet Service" class="service-image" />
+            <div class="service-details">
+              <div class="provider-info" data-provider-name="Bianca Strack">
+                <div class="avatar-container">
+                  <img
+                    src="https://via.placeholder.com/30/ffddcc/000000?text=E"
+                    alt="Bianca Strack"
+                    class="provider-avatar-img"
+                    onerror="handleImageError(this)"
+                  />
+                  <div class="provider-avatar-initial"></div>
+                </div>
+                <div>
+                  <span class="provider-name">Bianca Strack</span>
+                  <span class="provider-badge top-rated">Top Rated</span>
+                </div>
+                <i class="fa-regular fa-heart heart-icon"></i>
+              </div>
+              <p class="service-title">
+                I’m creating crochet tulips flowers and rose headbands
+              </p>
+              <div class="service-footer">
+                <span class="rating"
+                  ><i class="fa-solid fa-star"></i> 4.9
+                  <span class="rating-count">(22)</span></span
+                >
+                <span class="price"
+                  >From <span class="price-value">P300</span></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item"
+        ><i class="fa-solid fa-house"></i><span>Home</span></a
+      >
+      <a href="#" class="nav-item"
+        ><i class="fa-solid fa-envelope"></i><span>Messages</span></a
+      >
+      <a href="#" class="nav-item"
+        ><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a
+      >
+      <a href="#" class="nav-item"
+        ><i class="fa-solid fa-user"></i><span>Profile</span></a
+      >
+    </nav>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
