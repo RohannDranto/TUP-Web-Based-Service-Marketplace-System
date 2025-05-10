@@ -443,7 +443,7 @@ body {
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 2px 12px rgba(44,62,80,0.08);
-    max-width: 350px;
+    /* max-width: 100px;  */
     width: 100%;
     margin: 0 auto;
     padding: 0;
@@ -621,7 +621,7 @@ body {
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 2px 12px rgba(44,62,80,0.08);
-    max-width: 350px;
+    max-width: 350px; 
     width: 100%;
     margin: 0 auto;
     padding: 0;
