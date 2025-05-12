@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function() {
     gigDetailsModal.innerHTML = `
       <div class="gig-modal" style="max-width:420px;">
         <div class="gig-modal-header">
-          <h2>Service Details</h2>
+          <h2>Gig Details</h2>
           <button class="close-gig-modal" id="close-gig-details-modal">&times;</button>
         </div>
         <div id="gig-details-content" style="padding:1.5rem 2rem;"></div>
@@ -178,8 +178,50 @@ document.addEventListener('DOMContentLoaded', function() {
       <div style="margin-bottom:0.7rem;"><strong>Rate:</strong> ₱${gig.rate}</div>
       <div style="margin-bottom:0.7rem;"><strong>Description:</strong><br><span style="color:#555;">${gig.description}</span></div>
       <div style="margin-bottom:0.7rem;"><strong>Created:</strong> ${gig.createdAt ? new Date(gig.createdAt).toLocaleString() : ''}</div>
-      <div style="margin-top:1.5rem;"><strong>Reviews</strong><div style="color:#888;font-size:0.97rem;margin-top:0.5rem;">No reviews yet.</div></div>
+      <div style="display:flex;gap:0.7rem;margin:1.2rem 0 1.5rem 0;">
+        <button id="edit-gig-btn" style="flex:1;padding:0.7rem 0.5rem;border-radius:7px;border:none;background:#ececec;color:#b53f42;font-weight:600;cursor:pointer;">Edit</button>
+        <button id="delete-gig-btn" style="flex:1;padding:0.7rem 0.5rem;border-radius:7px;border:none;background:#b53f42;color:#fff;font-weight:600;cursor:pointer;">Delete</button>
+        <button id="favorite-gig-btn" style="flex:1;padding:0.7rem 0.5rem;border-radius:7px;border:none;background:#fff;color:#b53f42;font-weight:600;cursor:pointer;border:1.5px solid #b53f42;display:flex;align-items:center;justify-content:center;gap:0.4rem;"><i class="fa-regular fa-heart" id="fav-icon"></i>Favorite</button>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <strong>Reviews</strong>
+        <div style="color:#888;font-size:0.97rem;margin-top:0.5rem;">No reviews yet.</div>
+      </div>
     `;
+    // Favorite toggle
+    const favBtn = document.getElementById('favorite-gig-btn');
+    const favIcon = document.getElementById('fav-icon');
+    favBtn.onclick = function() {
+      favIcon.classList.toggle('fa-regular');
+      favIcon.classList.toggle('fa-solid');
+      favIcon.style.color = favIcon.classList.contains('fa-solid') ? '#b53f42' : '';
+    };
+    // Delete button
+    const delBtn = document.getElementById('delete-gig-btn');
+    delBtn.onclick = async function() {
+      if (confirm('Are you sure you want to delete this gig?')) {
+        try {
+          const token = localStorage.getItem('token');
+          const res = await fetch(`http://localhost:3000/api/services/${gig._id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (res.ok) {
+            modalBg.classList.remove('active');
+            loadActiveGigs();
+            alert('Gig deleted successfully!');
+          } else {
+            alert('Failed to delete gig.');
+          }
+        } catch (err) {
+          alert('Error deleting gig.');
+        }
+      }
+    };
+    // Edit button (placeholder)
+    document.getElementById('edit-gig-btn').onclick = function() {
+      alert('Edit functionality coming soon!');
+    };
     modalBg.classList.add('active');
   }
   // Event delegation for gig card clicks
