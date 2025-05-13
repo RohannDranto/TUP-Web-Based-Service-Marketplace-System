@@ -1,0 +1,532 @@
+/* ==================== Orders Page Specific Styles (Client) ==================== */
+
+:root {
+    /* == Order Specific Accent & Status Colors == */
+    --order-accent-color: #800000;
+    --order-accent-color-dark: #660000;
+    --order-danger-color: #D32F2F;
+    --order-danger-color-light: #ffebee;
+
+    --order-active-status-bg: #ff9800;
+    --order-pending-status-bg: #007bff;
+    --order-completed-status-bg: #4CAF50;
+    --order-cancelled-status-bg: #F44336;
+    --status-button-text-color: #ffffff;
+
+    /* == Order Specific Sizing == */
+    --order-button-border-radius: 8px;
+    --modal-button-border-radius: 25px;
+    
+    /* Copied from tasker CSS for consistency with original file */
+    --text-dark: #333;
+    --text-light: #777;
+    --border-color: #e0e0e0;
+    --border-radius: 12px;
+    --border-radius-small: 8px;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ==================== Page Structure & Tabs ==================== */
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 15px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+}
+.order-tabs {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    padding: 0 15px 15px 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.order-tabs::-webkit-scrollbar { display: none; }
+.order-tabs .tab-item {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+.order-tabs .tab-item.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.order-tabs .tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+.order-content {
+    display: block;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+.empty-orders-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 300px;
+    margin: 50px auto;
+    text-align: center;
+    min-height: 400px;
+    justify-content: center;
+}
+.empty-orders-icon-container {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    color: var(--primary-color);
+    font-size: 50px;
+}
+.empty-orders-text {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin: 0;
+}
+
+/* ==================== Order Card General Styles ==================== */
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+.order-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.card-main-content {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+.service-provider-image-container { /* Renamed from customer-image-container */
+    width: 90px;
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #eee;
+}
+.service-provider-image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.service-provider-details-text { /* Renamed from customer-details-text */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.service-provider-label { font-size: 0.8rem; color: var(--text-light); margin-bottom: 2px; } /* Renamed */
+.service-provider-name { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin: 0 0 4px 0; } /* Renamed */
+.service-provider-phone { font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px; } /* Renamed */
+
+.booking-details { display: flex; gap: 20px; flex-wrap: wrap; }
+.detail-item { display: flex; flex-direction: column; }
+.detail-label { font-size: 0.85rem; font-weight: 500; color: var(--text-light); margin-bottom: 2px; }
+.detail-value { font-size: 0.95rem; color: var(--text-dark); font-weight: 500; }
+
+.status-button {
+    position: absolute; top: 15px; right: 40px; padding: 5px 10px; border: none;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: default; /* Non-interactive for client */
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 2; line-height: 1; height: fit-content; color: var(--status-button-text-color);
+}
+.status-button.active { background-color: var(--order-active-status-bg); }
+.status-button.pending { background-color: var(--order-pending-status-bg); }
+.status-button.completed { background-color: var(--order-completed-status-bg); }
+.status-button.cancelled { background-color: var(--order-cancelled-status-bg); }
+
+.close-icon {
+    position: absolute; top: 15px; right: 15px; font-size: 1rem; color: var(--text-light);
+    cursor: pointer; transition: color 0.2s ease; z-index: 2; padding: 5px; margin: -5px;
+}
+.close-icon:hover { color: var(--text-dark); }
+
+/* ==================== Expanded Order Details Styles ==================== */
+.order-details-expanded {
+    display: none;
+    padding-top: 20px;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+.order-card.expanded .order-details-expanded { display: block; }
+
+.details-section-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    text-align: left;
+}
+.price-detail-item {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-size: 0.9rem; padding-right: 5px;
+}
+.price-label { color: var(--text-light); font-size: 0.9rem; flex-shrink: 0; margin-right: 10px; }
+.price-value { color: var(--text-dark); font-weight: 500; text-align: right; flex-grow: 1; }
+.price-value.total-amount { color: var(--order-accent-color); font-weight: 600; font-size: 0.95rem; }
+
+.action-buttons { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; /* Allow wrap for multiple buttons */ }
+.action-buttons .btn {
+    flex-grow: 1; padding: 12px 15px; font-size: 0.9rem; font-weight: 600;
+    border-radius: var(--order-button-border-radius); border: 1px solid transparent;
+    cursor: pointer; text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    min-width: calc(50% - 6px); /* For 2 buttons per row */
+}
+.action-buttons.completed-actions .btn { /* For 3 buttons in completed view */
+    min-width: calc(33.333% - 8px);
+}
+
+
+.action-buttons .btn-primary { /* For "Message Provider", "Rate Service" */
+    background-color: var(--order-accent-color);
+    color: var(--status-button-text-color);
+    border-color: var(--order-accent-color);
+}
+.action-buttons .btn-primary:hover {
+    background-color: var(--order-accent-color-dark);
+    border-color: var(--order-accent-color-dark);
+}
+.action-buttons .btn-outline-danger { /* For "Cancel Booking" on card */
+    background-color: white;
+    color: var(--order-danger-color);
+    border: 1.5px solid var(--order-danger-color);
+}
+.action-buttons .btn-outline-danger:hover { background-color: var(--order-danger-color-light); }
+
+.action-buttons .btn-outline-primary { /* For "Check Invoice" */
+    background-color: white;
+    color: var(--order-accent-color);
+    border: 1.5px solid var(--order-accent-color);
+}
+.action-buttons .btn-outline-primary:hover { background-color: #f8f0f0; } /* Light maroon tint */
+
+
+.action-buttons .btn-secondary[disabled] {
+    background-color: #e0e0e0; color: #a0a0a0; border-color: #e0e0e0; cursor: not-allowed;
+}
+.btn-secondary-custom { /* For "Back" button in pending view */
+    background-color: #adb5bd; color: white;
+}
+.btn-secondary-custom:hover { background-color: #9098a0; }
+
+
+/* "Pending" Job Details View Specifics (Client & Tasker use similar styling) */
+.job-details-pending { display: flex; flex-direction: column; gap: 20px; }
+.detail-group {
+    background-color: #f9f9f9; border-radius: var(--border-radius-small);
+    padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.detail-group .details-section-title.payment-title {
+    font-size: 1rem; margin-bottom: 15px;
+}
+.detail-line {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; font-size: 0.9rem;
+}
+.detail-line:last-child { margin-bottom: 0; }
+.jdp-label { color: var(--text-light); flex-basis: 40%; text-align: left; }
+.jdp-value { color: var(--text-dark); font-weight: 500; text-align: right; flex-basis: 60%; }
+.payment-status-pending { font-weight: 600; color: var(--order-pending-status-bg); }
+.payment-status-paid { font-weight: 600; color: var(--order-completed-status-bg); } /* Example for paid status */
+
+
+/* "Completed" Job Details View Specifics (Client & Tasker use similar styling for price details) */
+.job-details-completed-view .price-detail-item { /* No significant difference from general price-detail-item */
+    /* Styles inherited */
+}
+
+/* Card Footer & Toggle Icon */
+.card-footer { padding-top: 10px; text-align: center; margin-top: 10px; }
+.order-card:not(.expanded) .card-footer { border-top: 1px solid var(--border-color); }
+.order-card.expanded .card-footer { padding-top: 15px; }
+.toggle-details-icon {
+    font-size: 1.2rem; color: var(--text-light); cursor: pointer;
+    transition: color 0.2s ease, transform 0.3s ease;
+    padding: 8px; display: inline-block;
+}
+.toggle-details-icon:hover { color: var(--text-dark); }
+.toggle-details-icon.rotated { transform: rotate(180deg); }
+
+/* ==================== Modal Styles ==================== */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; opacity: 0; visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    padding: 15px; box-sizing: border-box;
+}
+.modal-overlay.visible { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+.modal-content {
+    background-color: white; padding: 25px 30px; border-radius: var(--border-radius);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); text-align: center;
+    max-width: 420px; width: 100%;
+    transform: scale(0.9); transition: transform 0.3s ease;
+}
+.modal-overlay.visible .modal-content { transform: scale(1); }
+.modal-title {
+    font-size: 1.6rem; font-weight: 600; color: var(--text-dark);
+    margin-top: 0; margin-bottom: 15px;
+}
+.modal-description {
+    font-size: 0.95rem; color: #555; line-height: 1.6;
+    margin-bottom: 25px; padding: 0 10px;
+}
+.modal-actions { display: flex; justify-content: center; gap: 15px; }
+.btn-modal {
+    padding: 12px 30px; border: none; border-radius: var(--modal-button-border-radius);
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    min-width: 120px;
+}
+.btn-modal:active { transform: scale(0.97); }
+
+/* ==================== Invoice Modal Styles (Refined) ==================== */
+.modal-overlay.visible .invoice-modal-content {
+    max-width: 380px;
+    width: calc(100% - 30px);
+    text-align: left;
+    padding: 0;
+    background-color: #f4f6f8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 40px);
+    overflow: hidden;
+}
+
+.invoice-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.invoice-back-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 5px;
+    margin-right: 10px;
+    line-height: 1;
+}
+
+.invoice-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.invoice-body-scrollable {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding: 0 10px 10px 10px;
+}
+
+
+.invoice-section {
+    background-color: white;
+    padding: 18px 15px;
+    margin: 10px 0;
+    border-radius: var(--border-radius-small, 8px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.invoice-section:first-child {
+    margin-top: 10px;
+}
+
+
+.invoice-detail-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.invoice-detail-line:last-child {
+    margin-bottom: 0;
+}
+
+.inv-label {
+    color: var(--text-light, #555);
+    flex-basis: 45%;
+    margin-right: 10px;
+    word-break: break-word;
+}
+
+.inv-value {
+    color: var(--text-dark, #333);
+    font-weight: 600;
+    text-align: right;
+    flex-basis: 55%;
+    word-break: break-word;
+}
+
+.pricing-details-section .pricing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding-bottom: 10px;
+}
+.pricing-details-section .pricing-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+}
+.pricing-details-section .pricing-toggle-icon {
+    font-size: 1rem;
+    color: var(--text-light);
+    transition: transform 0.3s ease;
+    padding: 5px;
+}
+.pricing-details-section .pricing-toggle-icon.rotated {
+    transform: rotate(180deg);
+}
+.pricing-details-section .pricing-body {
+    padding-top: 10px;
+}
+
+
+.invoice-pricing-divider {
+    border: none;
+    height: 1px;
+    background-color: var(--border-color, #e0e0e0);
+    margin: 12px 0;
+}
+
+.subtotal-calc {
+    font-size: 0.75rem;
+    color: var(--text-light, #666);
+    margin-left: 5px;
+    font-weight: normal;
+}
+
+.total-line .total-label,
+.total-line .total-value {
+    font-weight: 700;
+    font-size: 1rem;
+}
+.total-line .total-value {
+    color: var(--order-accent-color);
+}
+
+.invoice-actions {
+    padding: 15px;
+    background-color: #f4f6f8;
+    margin: 0;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+.invoice-actions .btn-invoice-close {
+    width: 100%;
+    background-color: var(--order-accent-color);
+    color: var(--status-button-text-color);
+    padding: 12px 15px;
+    font-size: 1rem;
+    border-radius: var(--modal-button-border-radius);
+}
+.invoice-actions .btn-invoice-close:hover {
+    background-color: var(--order-accent-color-dark);
+}
+
+/* Modal Button Variants */
+.btn-modal-cancel, .btn-modal-back {
+    background-color: #adb5bd; color: white;
+}
+.btn-modal-cancel:hover, .btn-modal-back:hover { background-color: #9098a0; }
+
+.btn-modal-confirm, .btn-modal-confirm-cancel  {
+    background-color: var(--order-accent-color);
+    color: var(--status-button-text-color);
+}
+.btn-modal-confirm:hover, .btn-modal-confirm-cancel:hover { background-color: var(--order-accent-color-dark); }
+
+/* Specifics for Cancel Booking Modal */
+.modal-content.modal-cancel-booking .modal-title { font-size: 1.7rem; margin-bottom: 10px; }
+.modal-divider { border: none; height: 1px; background-color: var(--border-color); margin-top: 0; margin-bottom: 25px; }
+.modal-primary-question {
+    font-size: 1.1rem; font-weight: 600; color: var(--text-dark);
+    line-height: 1.5; margin-bottom: 15px; padding: 0 10px;
+}
+.modal-content.modal-cancel-booking .modal-description {
+    font-size: 0.85rem; color: #666; margin-bottom: 30px; padding: 0 20px;
+}
+
+
+/* ==================== Responsive Adjustments ==================== */
+@media (min-width: 600px) {
+    .page-title { font-size: 1.8rem; padding: 0 20px; }
+    .order-tabs { gap: 25px; padding: 0 20px 15px 20px; }
+    .order-card { padding: 20px; }
+    .service-provider-image-container { width: 100px; }
+    .service-provider-name { font-size: 1.2rem; }
+    .service-provider-phone { font-size: 1rem; }
+    .booking-details { gap: 30px; }
+    .detail-label { font-size: 0.9rem; }
+    .detail-value { font-size: 1rem; }
+    .status-button { top: 20px; right: 50px; font-size: 0.9rem; padding: 6px 12px; }
+    .close-icon { top: 20px; right: 20px; font-size: 1.1rem; }
+    .card-footer { padding-top: 15px; }
+    .toggle-details-icon { font-size: 1.3rem; }
+}
+
+@media (min-width: 992px) {
+    .page-title { font-size: 2rem; margin-top: 25px; padding: 0 25px; }
+    .order-tabs { padding: 0 25px 15px 25px; }
+    .order-list { gap: 20px; }
+    .order-card { padding: 25px; }
+    .service-provider-image-container { width: 110px; border-radius: 10px; }
+    .service-provider-name { font-size: 1.3rem; }
+    .service-provider-phone { font-size: 1.05rem; }
+    .booking-details { gap: 40px; }
+    .detail-label { font-size: 0.95rem; }
+    .detail-value { font-size: 1.05rem; }
+    .status-button { top: 25px; right: 60px; font-size: 1rem; padding: 8px 15px; }
+    .close-icon { top: 25px; right: 25px; font-size: 1.2rem; }
+    .card-footer { padding-top: 20px; }
+    .toggle-details-icon { font-size: 1.4rem; }
+}
+
+.hidden {
+    display: none !important;
+}

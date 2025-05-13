@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - TUP GrayHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/orders_taskers.css" />
+    <script src="js/script.js" defer></script>
+    <script src="js/orders_taskers.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <h1>TUP GrayHub</h1>
+        <div class="desktop-nav-icons">
+            <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
+            <a href="#" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a>
+            <a href="#" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">My Orders</h1>
+        <nav class="order-tabs">
+            <a href="#" class="tab-item active" data-category="all">All</a>
+            <a href="#" class="tab-item" data-category="active">Active</a>
+            <a href="#" class="tab-item" data-category="pending">Pending</a>
+            <a href="#" class="tab-item" data-category="completed">Completed</a>
+            <a href="#" class="tab-item" data-category="cancelled">Cancelled</a>
+        </nav>
+
+        <section class="order-content">
+            <div class="empty-orders-message hidden">
+                <div class="empty-orders-icon-container"><i class="fa-solid fa-list-check"></i></div>
+                <p class="empty-orders-text">No booking yet</p>
+            </div>
+
+            <div class="order-list">
+                <!-- === Example Order Card 1 (Active) === -->
+                <div class="order-card"
+                     data-id="order1"
+                     data-status="active"
+                     data-service="Video Editing"
+                     data-total-amount="₱500.00"
+                     data-category-type="Creative Services"
+                     data-payment-method="GCash"
+                     data-hours-worked="2.5"
+                     data-rate-per-hour="200.00"
+                     data-other-expenses="0.00">
+                    <div class="card-main-content">
+                        <div class="customer-image-container">
+                            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Jason Chuago Profile Picture">
+                        </div>
+                        <div class="customer-details-text">
+                            <p class="customer-label">Customer</p><h3 class="customer-name">Jason Chuago</h3><p class="customer-phone">09123702755</p>
+                            <div class="booking-details">
+                                <div class="detail-item"><p class="detail-label">Date</p><p class="detail-value">15-June-2024, Saturday</p></div>
+                                <div class="detail-item"><p class="detail-label">Time</p><p class="detail-value">3:00 PM</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="status-button active">Active</button>
+                    <i class="fa-solid fa-xmark close-icon"></i>
+                    <div class="order-details-expanded">
+                        <h4 class="details-section-title">Price Detail</h4>
+                        <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">Video Editing</span></div>
+                        <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱500.00</span></div>
+                        <div class="action-buttons">
+                            <button class="btn btn-outline-danger">Cancel Booking</button>
+                            <button class="btn btn-primary">Start Job</button>
+                        </div>
+                    </div>
+                    <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
+                </div>
+
+                <!-- === Example Order Card 2 (Active) === -->
+                <div class="order-card"
+                     data-id="order2"
+                     data-status="active"
+                     data-service="Tutoring - Math"
+                     data-total-amount="₱350.00"
+                     data-category-type="Academic Support"
+                     data-payment-method="Cash"
+                     data-hours-worked="1.0"
+                     data-rate-per-hour="350.00"
+                     data-other-expenses="0.00">
+                    <div class="card-main-content">
+                        <div class="customer-image-container"><img src="https://via.placeholder.com/150/cccccc/ffffff?text=SJ" alt="Sofia Jones Profile Picture"></div>
+                        <div class="customer-details-text">
+                            <p class="customer-label">Customer</p><h3 class="customer-name">Sofia Jones</h3><p class="customer-phone">09587621877</p>
+                            <div class="booking-details">
+                                <div class="detail-item"><p class="detail-label">Date</p><p class="detail-value">28-April-2024, Sunday</p></div>
+                                <div class="detail-item"><p class="detail-label">Time</p><p class="detail-value">10:00 AM</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="status-button active">Active</button>
+                    <i class="fa-solid fa-xmark close-icon"></i>
+                    <div class="order-details-expanded">
+                        <h4 class="details-section-title">Price Detail</h4>
+                        <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">Tutoring - Math</span></div>
+                        <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱350.00</span></div>
+                        <div class="action-buttons">
+                            <button class="btn btn-outline-danger">Cancel Booking</button>
+                            <button class="btn btn-primary">Start Job</button>
+                        </div>
+                    </div>
+                    <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
+                </div>
+
+                <!-- === Example Order Card 3 (Completed) === -->
+                <div class="order-card"
+                     data-id="order3"
+                     data-status="completed"
+                     data-service="Logo Design"
+                     data-total-amount="₱1200.00"
+                     data-category-type="Graphic Design"
+                     data-payment-method="Bank Transfer"
+                     data-hours-worked="5.0"
+                     data-rate-per-hour="240.00"
+                     data-other-expenses="0.00">
+                    <div class="card-main-content">
+                        <div class="customer-image-container"><img src="https://via.placeholder.com/150/00cc00/ffffff?text=JD" alt="Jane Doe Profile Picture"></div>
+                        <div class="customer-details-text">
+                            <p class="customer-label">Customer</p><h3 class="customer-name">Jane Doe</h3><p class="customer-phone">09987654321</p>
+                            <div class="booking-details">
+                                <div class="detail-item"><p class="detail-label">Date</p><p class="detail-value">01-May-2024, Wednesday</p></div>
+                                <div class="detail-item"><p class="detail-label">Time</p><p class="detail-value">11:00 AM</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="status-button completed">Completed</button>
+                    <i class="fa-solid fa-xmark close-icon"></i>
+                    <div class="order-details-expanded">
+                        <!-- JS will populate this for completed view with Check Invoice / Message buttons -->
+                        <div class="job-details-completed-view">
+                            <h4 class="details-section-title">Price Detail</h4>
+                            <div class="price-detail-item"><span class="price-label">Hours of Worked</span><span class="price-value">5.00</span></div>
+                            <div class="price-detail-item"><span class="price-label">Rate per hour</span><span class="price-value">₱240.00</span></div>
+                            <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱1200.00</span></div>
+                            <div class="action-buttons completed-actions">
+                                <button class="btn btn-outline-primary btn-check-invoice">Check Invoice</button>
+                                <button class="btn btn-primary btn-message-customer">Message</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
+                </div>
+
+                <!-- === Example Order Card 4 (Cancelled) === -->
+                <div class="order-card"
+                     data-id="order4"
+                     data-status="cancelled"
+                     data-service="Architectural Sketch"
+                     data-total-amount="₱800.00"
+                     data-category-type="Design"
+                     data-payment-method="Cash"
+                     data-hours-worked="3.0"  
+                     data-rate-per-hour="250.00" 
+                     data-other-expenses="50.00">
+                    <div class="card-main-content">
+                        <div class="customer-image-container"><img src="https://via.placeholder.com/150/ff0000/ffffff?text=AS" alt="Alex Smith Profile Picture"></div>
+                        <div class="customer-details-text">
+                            <p class="customer-label">Customer</p><h3 class="customer-name">Alex Smith</h3><p class="customer-phone">09112233445</p>
+                            <div class="booking-details">
+                                <div class="detail-item"><p class="detail-label">Date</p><p class="detail-value">10-June-2024, Monday</p></div>
+                                <div class="detail-item"><p class="detail-label">Time</p><p class="detail-value">2:00 PM</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="status-button cancelled">Cancelled</button>
+                    <i class="fa-solid fa-xmark close-icon"></i>
+                    <div class="order-details-expanded">
+                         <h4 class="details-section-title">Price Detail</h4>
+                         <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">Architectural Sketch</span></div>
+                         <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱800.00</span></div>
+                         <div class="action-buttons">
+                            <button class="btn btn-secondary" disabled>View Details</button>
+                        </div>
+                    </div>
+                    <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+        <a href="#" class="nav-item active"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <!-- MODALS: Placed at the end of the body -->
+    <div class="modal-overlay hidden" id="startJobModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Start Confirmation</h2>
+            <p class="modal-description">Are you sure you want to officially start this job? This action will notify the client and cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="modalCancelBtnStart">Cancel</button> <!-- Specific ID -->
+                <button class="btn-modal btn-modal-confirm" id="modalConfirmStartBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="cancelBookingModal">
+        <div class="modal-content modal-cancel-booking">
+            <h2 class="modal-title">Cancel Booking</h2><hr class="modal-divider">
+            <p class="modal-primary-question">Are you sure you want to cancel your service booking?</p>
+            <p class="modal-description">This action is permanent and will notify the client. Please ensure this is your intended action.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-back" id="modalBackBtnCancel">Back</button> <!-- Specific ID -->
+                <button class="btn-modal btn-modal-confirm-cancel" id="modalConfirmCancelBtn">Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="serviceCompleteModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Confirm Service Completion</h2>
+            <p class="modal-description">Are you sure the service has been fully completed to the client's satisfaction? This will mark the order as complete.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="completeModalGoBackBtn">Go Back</button>
+                <button class="btn-modal btn-modal-confirm" id="completeModalConfirmBtn">Confirm Completion</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="invoiceModal">
+        <div class="modal-content invoice-modal-content">
+            <div class="invoice-header">
+                <button class="invoice-back-btn" id="invoiceBackBtn"><i class="fas fa-arrow-left"></i></button>
+                <h2 class="invoice-title">Invoice</h2>
+            </div>
+            <div class="invoice-section">
+                <div class="invoice-detail-line"><span class="inv-label">Services</span><span class="inv-value" id="invService"></span></div>
+                <div class="invoice-detail-line"><span class="inv-label">Category</span><span class="inv-value" id="invCategory"></span></div>
+                <div class="invoice-detail-line"><span class="inv-label">Service Provider</span><span class="inv-value" id="invServiceProvider"></span></div>
+                <div class="invoice-detail-line"><span class="inv-label">Date & Time</span><span class="inv-value" id="invDateTime"></span></div>
+            </div>
+            <div class="invoice-section pricing-details-section">
+                <div class="pricing-header">
+                    <h3 class="pricing-title">Pricing Details</h3>
+                    <i class="fas fa-chevron-down pricing-toggle-icon"></i>
+                </div>
+                <div class="pricing-body" style="display: block;">
+                    <div class="invoice-detail-line"><span class="inv-label">Hours Worked</span><span class="inv-value" id="invHoursWorked"></span></div>
+                    <div class="invoice-detail-line"><span class="inv-label">Rate per hour</span><span class="inv-value" id="invRatePerHour"></span></div>
+                    <hr class="invoice-pricing-divider">
+                    <div class="invoice-detail-line"><span class="inv-label">Subtotal <small class="subtotal-calc" id="invSubtotalCalc"></small></span><span class="inv-value" id="invSubtotal"></span></div>
+                    <div class="invoice-detail-line"><span class="inv-label">Other Expenses</span><span class="inv-value" id="invOtherExpenses"></span></div>
+                    <hr class="invoice-pricing-divider">
+                    <div class="invoice-detail-line total-line"><span class="inv-label total-label">Total</span><span class="inv-value total-value" id="invGrandTotal"></span></div>
+                </div>
+            </div>
+            <div class="modal-actions invoice-actions">
+                <button class="btn-modal btn-modal-confirm btn-invoice-close" id="invoiceCloseBtn">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

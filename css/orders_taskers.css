@@ -1,0 +1,517 @@
+/* ==================== Orders Page Specific Styles ==================== */
+
+:root {
+    /* == Order Specific Accent & Status Colors == */
+    /* These are likely unique to the styling of order cards and their modals */
+    --order-accent-color: #800000;        /* Maroon/Dark Red (e.g., Confirm buttons, Total Amount in expanded details) */
+    --order-accent-color-dark: #660000;   /* Darker Maroon for hover */
+    --order-danger-color: #D32F2F;        /* Red for Cancel/Danger actions on cards/modals */
+    --order-danger-color-light: #ffebee;  /* Light red for hover */
+
+    --order-active-status-bg: #ff9800;    /* Orange for 'Active' status button on card */
+    --order-pending-status-bg: #007bff;   /* Blue for 'Pending' status button on card */
+    --order-completed-status-bg: #4CAF50; /* Green for 'Completed' status button on card */
+    --order-cancelled-status-bg: #F44336; /* Red for 'Cancelled' status button on card */
+    --status-button-text-color: #ffffff;  /* White text on colored status buttons */
+
+    /* == Order Specific Sizing == */
+    /* These might be different from global small/pill radii */
+    --order-button-border-radius: 8px;    /* For action buttons like 'Start Job' inside cards */
+    --modal-button-border-radius: 25px;   /* Pill shape for modal buttons (Back, Confirm, etc.) */
+}
+
+/* ==================== Page Structure & Tabs ==================== */
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 15px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+}
+.order-tabs {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    padding: 0 15px 15px 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.order-tabs::-webkit-scrollbar { display: none; }
+.order-tabs .tab-item {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+.order-tabs .tab-item.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.order-tabs .tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+.order-content {
+    display: block;
+    padding: 0 15px; /* Consistent with page-title */
+    box-sizing: border-box;
+}
+.empty-orders-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 300px;
+    margin: 50px auto;
+    text-align: center;
+    min-height: 400px;
+    justify-content: center;
+}
+.empty-orders-icon-container {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    border: 2px solid var(--primary-color);
+    border-radius: 15px; /* Can use var(--border-radius) */
+    color: var(--primary-color);
+    font-size: 50px;
+}
+.empty-orders-text {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin: 0;
+}
+
+/* ==================== Order Card General Styles ==================== */
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+.order-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.card-main-content {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+.customer-image-container {
+    width: 90px;
+    border-radius: var(--border-radius-small); /* Using the general small radius */
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #eee;
+}
+.customer-image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.customer-details-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.customer-label { font-size: 0.8rem; color: var(--text-light); margin-bottom: 2px; }
+.customer-name { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin: 0 0 4px 0; }
+.customer-phone { font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px; }
+.booking-details { display: flex; gap: 20px; flex-wrap: wrap; }
+.detail-item { display: flex; flex-direction: column; }
+.detail-label { font-size: 0.85rem; font-weight: 500; color: var(--text-light); margin-bottom: 2px; }
+.detail-value { font-size: 0.95rem; color: var(--text-dark); font-weight: 500; }
+
+.status-button {
+    position: absolute; top: 15px; right: 40px; padding: 5px 10px; border: none;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 2; line-height: 1; height: fit-content; color: var(--status-button-text-color);
+}
+.status-button.active { background-color: var(--order-active-status-bg); }
+.status-button.pending { background-color: var(--order-pending-status-bg); }
+.status-button.completed { background-color: var(--order-completed-status-bg); }
+.status-button.cancelled { background-color: var(--order-cancelled-status-bg); }
+
+.close-icon {
+    position: absolute; top: 15px; right: 15px; font-size: 1rem; color: var(--text-light);
+    cursor: pointer; transition: color 0.2s ease; z-index: 2; padding: 5px; margin: -5px;
+}
+.close-icon:hover { color: var(--text-dark); }
+
+/* ==================== Expanded Order Details Styles ==================== */
+.order-details-expanded {
+    display: none; /* Shown by JS by adding .expanded to .order-card */
+    padding-top: 20px;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+.order-card.expanded .order-details-expanded { display: block; }
+
+/* Initial Expanded View (Price Detail) */
+.details-section-title { /* Used for "Price Detail" and "Payment Method" */
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    text-align: left;
+}
+.price-detail-item {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-size: 0.9rem; padding-right: 5px;
+}
+.price-label { color: var(--text-light); font-size: 0.9rem; flex-shrink: 0; margin-right: 10px; }
+.price-value { color: var(--text-dark); font-weight: 500; text-align: right; flex-grow: 1; }
+.price-value.total-amount { color: var(--order-accent-color); font-weight: 600; font-size: 0.95rem; }
+
+/* Action Buttons (Initial and Pending View) */
+.action-buttons { display: flex; gap: 12px; margin-top: 25px; }
+.action-buttons .btn { /* General style for buttons within action-buttons */
+    flex-grow: 1; padding: 12px 15px; font-size: 0.9rem; font-weight: 600;
+    border-radius: var(--order-button-border-radius); border: 1px solid transparent;
+    cursor: pointer; text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.action-buttons .btn-primary { /* For "Start Job", "Service Complete" */
+    background-color: var(--order-accent-color);
+    color: var(--status-button-text-color);
+    border-color: var(--order-accent-color);
+}
+.action-buttons .btn-primary:hover {
+    background-color: var(--order-accent-color-dark);
+    border-color: var(--order-accent-color-dark);
+}
+.action-buttons .btn-outline-danger { /* For "Cancel Booking" on card */
+    background-color: white;
+    color: var(--order-danger-color);
+    border: 1.5px solid var(--order-danger-color);
+}
+.action-buttons .btn-outline-danger:hover { background-color: var(--order-danger-color-light); }
+.action-buttons .btn-secondary[disabled] { /* For "View Receipt", "View Details" */
+    background-color: #e0e0e0; color: #a0a0a0; border-color: #e0e0e0; cursor: not-allowed;
+}
+.btn-secondary-custom { /* For "Back" button in pending view */
+    background-color: #adb5bd; color: white;
+}
+.btn-secondary-custom:hover { background-color: #9098a0; }
+
+
+/* "Pending" Job Details View Specifics */
+.job-details-pending { display: flex; flex-direction: column; gap: 20px; }
+.detail-group {
+    background-color: #f9f9f9; border-radius: var(--border-radius-small);
+    padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.detail-group .details-section-title.payment-title { /* Overrides general .details-section-title if needed */
+    font-size: 1rem; margin-bottom: 15px;
+}
+.detail-line {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; font-size: 0.9rem;
+}
+.detail-line:last-child { margin-bottom: 0; }
+.jdp-label { color: var(--text-light); flex-basis: 40%; text-align: left; }
+.jdp-value { color: var(--text-dark); font-weight: 500; text-align: right; flex-basis: 60%; }
+.payment-status-pending { font-weight: 600; color: var(--order-pending-status-bg); }
+
+
+/* "Completed" Job Details View Specifics */
+.job-details-completed { text-align: center; padding: 20px; }
+.completion-message {
+    font-size: 1.1rem; color: var(--order-completed-status-bg);
+    font-weight: 600; margin-bottom: 20px;
+}
+
+/* Card Footer & Toggle Icon */
+.card-footer { padding-top: 10px; text-align: center; margin-top: 10px; }
+.order-card:not(.expanded) .card-footer { border-top: 1px solid var(--border-color); }
+.order-card.expanded .card-footer { padding-top: 15px; /* More space when expanded */ }
+.toggle-details-icon {
+    font-size: 1.2rem; color: var(--text-light); cursor: pointer;
+    transition: color 0.2s ease, transform 0.3s ease;
+    padding: 8px; display: inline-block;
+}
+.toggle-details-icon:hover { color: var(--text-dark); }
+.toggle-details-icon.rotated { transform: rotate(180deg); }
+
+/* ==================== Modal Styles ==================== */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; opacity: 0; visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    padding: 15px; box-sizing: border-box;
+}
+.modal-overlay.visible { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+.modal-content {
+    background-color: white; padding: 25px 30px; border-radius: var(--border-radius); /* Use general radius */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); text-align: center;
+    max-width: 420px; width: 100%;
+    transform: scale(0.9); transition: transform 0.3s ease;
+}
+.modal-overlay.visible .modal-content { transform: scale(1); }
+.modal-title {
+    font-size: 1.6rem; font-weight: 600; color: var(--text-dark);
+    margin-top: 0; margin-bottom: 15px;
+}
+.modal-description {
+    font-size: 0.95rem; color: #555; line-height: 1.6;
+    margin-bottom: 25px; padding: 0 10px;
+}
+.modal-actions { display: flex; justify-content: center; gap: 15px; }
+.btn-modal { /* General style for all modal buttons */
+    padding: 12px 30px; border: none; border-radius: var(--modal-button-border-radius);
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    min-width: 120px;
+}
+.btn-modal:active { transform: scale(0.97); }
+
+/* ==================== Invoice Modal Styles (Refined) ==================== */
+.modal-overlay.visible .invoice-modal-content { /* Apply only when modal is visible */
+    max-width: 380px; /* Optimized for mobile-first view, can be wider for desktop via media query */
+    width: calc(100% - 30px); /* Ensure some padding from screen edges */
+    text-align: left;
+    padding: 0; /* Remove padding from modal-content itself, sections will handle it */
+    background-color: #f4f6f8; /* Light gray background for the "page" inside the modal */
+    border-radius: 12px; /* Match card radius */
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 40px); /* Prevent modal from being too tall */
+    overflow: hidden; /* Clip content if too tall */
+}
+
+.invoice-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px; /* Adjusted padding */
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.invoice-back-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem; /* Slightly larger arrow */
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 5px;
+    margin-right: 10px; /* Space between arrow and title */
+    line-height: 1;
+}
+
+.invoice-title {
+    font-size: 1.2rem; /* Adjusted size */
+    font-weight: 600; /* Bold */
+    color: var(--text-dark);
+    margin: 0;
+    text-align: center; /* Center the title */
+    flex-grow: 1; /* Allow title to take available space */
+}
+
+/* Scrollable area for invoice content if it gets too long */
+.invoice-body-scrollable {
+    overflow-y: auto;
+    flex-grow: 1; /* Allow this section to take up remaining vertical space */
+    padding: 0 10px 10px 10px; /* Padding for the scrollable content area */
+}
+
+
+.invoice-section {
+    background-color: white;
+    padding: 18px 15px; /* Adjusted padding */
+    margin: 10px 0; /* Space between sections, remove horizontal margin */
+    border-radius: var(--border-radius-small, 8px); /* Use a defined small radius */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); /* Softer shadow */
+}
+.invoice-section:first-child {
+    margin-top: 10px; /* Add top margin for the first section if not 0 */
+}
+
+
+.invoice-detail-line {
+    display: flex;
+    justify-content: space-between; /* Key for label/value alignment */
+    align-items: flex-start; /* Align items to the top if text wraps */
+    margin-bottom: 10px; /* Increased space between lines */
+    font-size: 0.9rem;
+    line-height: 1.5; /* Improved line height */
+}
+.invoice-detail-line:last-child {
+    margin-bottom: 0;
+}
+
+.inv-label {
+    color: var(--text-light, #555); /* Fallback color */
+    flex-basis: 45%; /* Give labels a consistent width, adjust as needed */
+    margin-right: 10px; /* Space between label and value */
+    word-break: break-word; /* Prevent long labels from breaking layout */
+}
+
+.inv-value {
+    color: var(--text-dark, #333); /* Fallback color */
+    font-weight: 600; /* Make values slightly bolder */
+    text-align: right;
+    flex-basis: 55%; /* Allow values to take remaining space */
+    word-break: break-word; /* Prevent long values from breaking layout */
+}
+
+.pricing-details-section .pricing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding-bottom: 10px; /* Add some padding below header before body */
+    /* margin-bottom: 15px; /* Removed as padding-bottom is added */
+}
+.pricing-details-section .pricing-title {
+    font-size: 1.05rem; /* Slightly larger */
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+}
+.pricing-details-section .pricing-toggle-icon {
+    font-size: 1rem; /* More visible arrow */
+    color: var(--text-light);
+    transition: transform 0.3s ease;
+    padding: 5px;
+}
+.pricing-details-section .pricing-toggle-icon.rotated {
+    transform: rotate(180deg);
+}
+.pricing-details-section .pricing-body {
+    padding-top: 10px; /* Space above first pricing line */
+    /* display: block; /* Ensure it's visible by default or controlled by JS */
+}
+
+
+.invoice-pricing-divider {
+    border: none;
+    height: 1px;
+    background-color: var(--border-color, #e0e0e0); /* Fallback color */
+    margin: 12px 0; /* Increased spacing */
+}
+
+.subtotal-calc {
+    font-size: 0.75rem;
+    color: var(--text-light, #666); /* Fallback color */
+    margin-left: 5px;
+    font-weight: normal; /* Ensure it's not bold if parent is */
+}
+
+.total-line .total-label,
+.total-line .total-value {
+    font-weight: 700; /* Bolder total */
+    font-size: 1rem; /* Slightly larger total */
+}
+.total-line .total-value {
+    color: var(--order-accent-color);
+}
+
+.invoice-actions {
+    padding: 15px; /* Consistent padding */
+    background-color: #f4f6f8; /* Match the overall modal page background */
+    margin: 0; /* No margin if it's part of the flex column */
+    border-top: 1px solid var(--border-color); /* Separator for the footer */
+    flex-shrink: 0; /* Prevent footer from shrinking */
+}
+.invoice-actions .btn-invoice-close {
+    width: 100%;
+    background-color: var(--order-accent-color);
+    color: var(--status-button-text-color);
+    padding: 12px 15px; /* Standard button padding */
+    font-size: 1rem;
+    border-radius: var(--modal-button-border-radius);
+}
+.invoice-actions .btn-invoice-close:hover {
+    background-color: var(--order-accent-color-dark);
+}
+
+/* Modal Button Variants */
+.btn-modal-cancel, .btn-modal-back { /* Gray buttons: "Cancel" in StartJob, "Back" in CancelBooking, "Go Back" in ServiceComplete */
+    background-color: #adb5bd; color: white;
+}
+.btn-modal-cancel:hover, .btn-modal-back:hover { background-color: #9098a0; }
+
+.btn-modal-confirm, .btn-modal-confirm-cancel  { /* Red/Maroon buttons: "Confirm" in StartJob, "Cancel Booking" in CancelBooking, "Confirm Completion" in ServiceComplete */
+    background-color: var(--order-accent-color);
+    color: var(--status-button-text-color);
+}
+.btn-modal-confirm:hover, .btn-modal-confirm-cancel:hover { background-color: var(--order-accent-color-dark); }
+
+/* Specifics for Cancel Booking Modal */
+.modal-content.modal-cancel-booking .modal-title { font-size: 1.7rem; margin-bottom: 10px; }
+.modal-divider { border: none; height: 1px; background-color: var(--border-color); margin-top: 0; margin-bottom: 25px; }
+.modal-primary-question {
+    font-size: 1.1rem; font-weight: 600; color: var(--text-dark);
+    line-height: 1.5; margin-bottom: 15px; padding: 0 10px;
+}
+.modal-content.modal-cancel-booking .modal-description {
+    font-size: 0.85rem; color: #666; margin-bottom: 30px; padding: 0 20px;
+}
+
+
+/* ==================== Responsive Adjustments ==================== */
+@media (min-width: 600px) {
+    .page-title { font-size: 1.8rem; padding: 0 20px; }
+    .order-tabs { gap: 25px; padding: 0 20px 15px 20px; }
+    .order-card { padding: 20px; }
+    .customer-image-container { width: 100px; }
+    .customer-name { font-size: 1.2rem; }
+    .customer-phone { font-size: 1rem; }
+    .booking-details { gap: 30px; }
+    .detail-label { font-size: 0.9rem; }
+    .detail-value { font-size: 1rem; }
+    .status-button { top: 20px; right: 50px; font-size: 0.9rem; padding: 6px 12px; }
+    .close-icon { top: 20px; right: 20px; font-size: 1.1rem; }
+    .card-footer { padding-top: 15px; }
+    .toggle-details-icon { font-size: 1.3rem; }
+}
+
+@media (min-width: 992px) {
+    .page-title { font-size: 2rem; margin-top: 25px; padding: 0 25px; }
+    .order-tabs { padding: 0 25px 15px 25px; }
+    .order-list { gap: 20px; }
+    .order-card { padding: 25px; }
+    .customer-image-container { width: 110px; border-radius: 10px; }
+    .customer-name { font-size: 1.3rem; }
+    .customer-phone { font-size: 1.05rem; }
+    .booking-details { gap: 40px; }
+    .detail-label { font-size: 0.95rem; }
+    .detail-value { font-size: 1.05rem; }
+    .status-button { top: 25px; right: 60px; font-size: 1rem; padding: 8px 15px; }
+    .close-icon { top: 25px; right: 25px; font-size: 1.2rem; }
+    .card-footer { padding-top: 20px; }
+    .toggle-details-icon { font-size: 1.4rem; }
+}
+
+.hidden {
+    display: none !important;
+}
+
