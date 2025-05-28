@@ -167,4 +167,89 @@ router.put('/role', auth, async (req, res) => {
   }
 });
 
+// GET all users for settings (with applicant status filter)
+router.get('/settings', auth, async (req, res) => {
+    try {
+        // Extract the 'applicantStatus' query parameter from the request (if it exists)
+        const { applicantStatus } = req.query;
+
+        // Create an empty query object. This will be used to filter the users
+        // based on the 'applicantStatus', if provided.
+        let query = {};
+
+        // Check if an 'applicantStatus' query parameter was provided and if it is NOT 'all'.
+        if (applicantStatus && applicantStatus !== 'all') {
+            // If an 'applicantStatus' is provided and it's not 'all', add a filter
+            // to the query object. This will filter the users to only include those
+            // that have a matching 'applicantStatus'.
+            query.applicantStatus = applicantStatus;
+        }
+
+        // Use the User model to find users that match the query.
+        // The 'query' object will either be empty (to find all users) or
+        // contain the 'applicantStatus' filter.
+        const users = await User.find(query)
+         //Sort users by last name and then first name
+         .sort({ lastName: 1, firstName: 1 });
+
+        // Respond with the array of users.
+        res.json(users);
+    } catch (error) {
+        console.error('Error fetching users for settings:', error);
+        res.status(500).json({ message: 'Error fetching users for settings' });
+    }
+});
+
+// PUT ban a user
+router.put('/:id/ban', auth, async (req, res) => {
+    try {
+        // Find a user by their ID and update their status to 'banned'
+        const user = await User.findByIdAndUpdate(
+            req.params.id,  // The ID of the user to update (from the URL parameters)
+            { status: 'banned' }, // The update to apply: set 'status' to 'banned'
+            { new: true }      // Options: 'new: true' means return the modified document rather than the original
+        );
+
+        // Check if a user was found and updated. If not, it means there's no such user.
+        if (!user) {
+            // If no user was found with the given ID, respond with a 404 (Not Found) status
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // If the user was successfully banned, respond with a success message and the updated user object
+        res.json({ message: 'User banned successfully', user });
+    } catch (error) {
+        // If an error occurred during the process (e.g., database error), log the error to the console
+        console.error('Error banning user:', error);
+        // Respond with a 500 (Internal Server Error) status and an error message
+        res.status(500).json({ message: 'Error banning user' });
+    }
+});
+
+// PUT unban a user
+router.put('/:id/unban', auth, async (req, res) => {
+    try {
+        // Find a user by their ID and update their status to 'active'
+        const user = await User.findByIdAndUpdate(
+            req.params.id,  // The ID of the user to update (from the URL parameters)
+            { status: 'active' }, // The update to apply: set 'status' to 'active'
+            { new: true }      // Options: 'new: true' means return the modified document rather than the original
+        );
+
+        // Check if a user was found and updated. If not, it means there's no such user.
+        if (!user) {
+            // If no user was found with the given ID, respond with a 404 (Not Found) status
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // If the user was successfully unbanned, respond with a success message and the updated user object
+        res.json({ message: 'User unbanned successfully', user });
+    } catch (error) {
+        // If an error occurred during the process (e.g., database error), log the error to the console
+        console.error('Error unbanning user:', error);
+        // Respond with a 500 (Internal Server Error) status and an error message
+        res.status(500).json({ message: 'Error unbanning user' });
+    }
+});
+
 module.exports = router; 

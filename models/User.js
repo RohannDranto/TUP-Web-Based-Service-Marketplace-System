@@ -59,7 +59,12 @@ const userSchema = new mongoose.Schema({
   taskerType: {
     type: String,
     default: null
-  }
+  },
+  applicantStatus: {
+        type: String,
+        enum: ['pending', 'approved', 'declined'], // Define the allowed statuses
+        default: 'pending' // Set a default status
+    }
 });
 
 // Hash password before saving

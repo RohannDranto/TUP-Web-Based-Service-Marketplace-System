@@ -20,6 +20,7 @@ mongoose.connect(process.env.MONGODB_URI)
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/services', require('./routes/services'));
+app.use('/api/reports', require('./routes/reports'));
 
 // Serve static files in production
 if (process.env.NODE_ENV === 'production') {

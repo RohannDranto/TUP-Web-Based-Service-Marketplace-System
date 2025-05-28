@@ -747,3 +747,267 @@ body {
 #admin-password-modal .modal-actions {
     padding: 1.2rem 1rem !important;
 } 
+
+/* Services Section Styles */
+.add-service-btn {
+    padding: 0.7rem 1.2rem;
+    background-color: #27ae60;
+    /* A green color */
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.add-service-btn:hover {
+    background-color: #219653;
+    /* A darker shade of green */
+}
+
+.services-table-container {
+    overflow-x: auto;
+}
+
+.services-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.services-table th,
+.services-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+.services-table th {
+    font-weight: 600;
+    color: #636e72;
+}
+
+.services-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Styles for the action buttons */
+.service-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.service-actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.service-actions .edit-btn {
+    background-color: #3498db;
+    /* A blue color */
+    color: #fff;
+}
+
+.service-actions .delete-btn {
+    background-color: #e74c3c;
+    /* A red color */
+    color: #fff;
+}
+
+.service-actions .disable-btn {
+    background-color: #f39c12;
+    /* An orange color */
+    color: #fff;
+}
+
+.service-actions .edit-btn:hover {
+    background-color: #2980b9;
+}
+
+.service-actions .delete-btn:hover {
+    background-color: #c0392b;
+}
+
+.service-actions .disable-btn:hover {
+    background-color: #d35400;
+}
+
+/* Reports Section Styles */
+.reports-table-container {
+    overflow-x: auto;
+}
+
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reports-table th,
+.reports-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+.reports-table th {
+    font-weight: 600;
+    color: #636e72;
+}
+
+.reports-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.report-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.report-actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.report-actions .view-btn {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.report-actions .resolve-btn {
+    background-color: #2ecc71;
+    color: #fff;
+}
+
+.report-actions .view-btn:hover {
+    background-color: #2980b9;
+}
+
+.report-actions .resolve-btn:hover {
+    background-color: #27ae60;
+}
+
+    #report-details-modal .modal-body {
+    background: #fff;
+    width: 100%;
+    padding: 1.5rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+#report-details-modal .report-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+}
+#report-details-modal .info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 0.2rem;
+}
+#report-details-modal .info-group label {
+    font-size: 0.97rem;
+    color: #b53f42;
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+#report-details-modal .info-group span {
+    font-size: 1.01rem;
+    color: #636e72;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    display: inline-block;
+}
+
+/* Settings Section Styles */
+.settings-table-container {
+    overflow-x: auto;
+}
+
+.settings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.settings-table th,
+.settings-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+.settings-table th {
+    font-weight: 600;
+    color: #636e72;
+}
+
+.settings-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.settings-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.settings-actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.settings-actions .suspend-btn {
+    background-color: #d63031;
+    color: #fff;
+}
+
+.settings-actions .unsuspend-btn {
+    background-color: #2ecc71;
+    color: #fff;
+}
+
+.settings-actions .ban-btn {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.settings-actions .unban-btn {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+.settings-actions .suspend-btn:hover {
+    background-color: #c0392b;
+}
+
+.settings-actions .unsuspend-btn:hover {
+    background-color: #27ae60;
+}
+
+.settings-actions .ban-btn:hover {
+    background-color: #c0392b;
+}
+
+.settings-actions .unban-btn:hover {
+    background-color: #219653;
+}
