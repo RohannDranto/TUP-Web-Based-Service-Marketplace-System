@@ -62,8 +62,9 @@
                 <div class="section-header">
                     <h2>User Management</h2>
                     <div class="section-filters">
+                        <label for="status-filter">Filter by Status:</label>
                         <select id="status-filter">
-                            <option value="all">All Status</option>
+                            <option value="all">All</option>
                             <option value="pending">Pending</option>
                             <option value="active">Active</option>
                             <option value="suspended">Suspended</option>
@@ -71,8 +72,8 @@
                     </div>
                 </div>
 
-                <div class="users-table-container">
-                    <table class="users-table">
+                <div class="table-responsive">
+                    <table class="table users-table">
                         <thead>
                             <tr>
                                 <th>Name</th>
@@ -93,11 +94,11 @@
             <section class="content-section hidden" id="services-section">
                 <div class="section-header">
                     <h2>Services Management</h2>
-                    <button class="add-service-btn" id="add-service-btn">Add Service</button>
+                    <button class="btn add-service-btn" id="add-service-btn">Add Service</button>
                 </div>
 
-                <div class="services-table-container">
-                    <table class="services-table">
+                <div class="table-responsive">
+                    <table class="table services-table">
                         <thead>
                             <tr>
                                 <th>Name</th>
@@ -131,8 +132,8 @@
                 </div>
             </div>
             <div class="modal-actions">
-                <button class="cancel-btn" id="cancel-add-service-btn">Cancel</button>
-                <button class="save-btn" id="save-service-btn">Save</button>
+                <button class="btn cancel-btn" id="cancel-add-service-btn">Cancel</button>
+                <button class="btn save-btn" id="save-service-btn">Save</button>
             </div>
         </div>
     </div>
@@ -162,8 +163,8 @@
                 </div>
             </div>
             <div class="modal-actions">
-                <button class="cancel-btn" id="cancel-edit-service-btn">Cancel</button>
-                <button class="save-btn" id="save-edited-service-btn">Save</button>
+                <button class="btn cancel-btn" id="cancel-edit-service-btn">Cancel</button>
+                <button class="btn save-btn" id="save-edited-service-btn">Save</button>
             </div>
         </div>
     </div>
@@ -174,8 +175,8 @@
                 <h2>Reports</h2>
             </div>
 
-            <div class="reports-table-container">
-                <table class="reports-table">
+            <div class="table-responsive">
+                <table class="table reports-table">
                     <thead>
                         <tr>
                             <th>Reported User</th>
@@ -233,6 +234,7 @@
               <div class="section-header">
                   <h2>User Account Management</h2>
                   <div class="section-filters">
+                      <label for="applicant-status-filter">Filter by Applicant Status:</label>
                       <select id="applicant-status-filter">
                           <option value="all">All Applicants</option>
                           <option value="pending">Pending Applicants</option>
@@ -242,8 +244,8 @@
                   </div>
               </div>
 
-              <div class="settings-table-container">
-                  <table class="settings-table">
+              <div class="table-responsive">
+                  <table class="table settings-table">
                       <thead>
                           <tr>
                               <th>Name</th>
@@ -293,8 +295,8 @@
                     </div>
                 </div>
                 <div class="modal-actions">
-                    <button class="btn-verify" id="verify-user-btn">Verify User</button>
-                    <button class="btn-suspend" id="suspend-user-btn">Suspend User</button>
+                    <button class="btn btn-verify" id="verify-user-btn">Verify User</button>
+                    <button class="btn btn-suspend" id="suspend-user-btn">Suspend User</button>
                 </div>
             </div>
         </div>
@@ -302,4 +304,4 @@
 
     <script src="js/admin.js"></script>
 </body>
-</html> 
+</html>
