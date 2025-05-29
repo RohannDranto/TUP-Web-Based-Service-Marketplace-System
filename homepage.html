@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUP GrayHub - Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/homepage.css" />
+</head>
+<body>
+  <header class="main-header">
+    <span style="display:flex;align-items:center;gap:10px;">
+      <img src="images/tup_logo.png" alt="TUP Logo" class="logo" />
+      <h1 style="margin:0;">TUP GrayHub</h1>
+    </span>
+    <div class="desktop-nav-icons">
+      <a href="login.html" class="nav-link">Log In</a>
+      <a href="signup.html" class="nav-link">Sign Up</a>
+    </div>
+  </header>
+  <main class="container homepage-main">
+    <div class="homepage-bg-shape1"></div>
+    <div class="homepage-bg-shape2"></div>
+    <!-- Decorative floating icons -->
+    <i class="fa-solid fa-lightbulb homepage-float-icon" style="top: 70%; left: 8%; font-size: 2.2rem; color: #9d3336; opacity: 0.11;"></i>
+    <i class="fa-solid fa-cogs homepage-float-icon" style="top: 18%; right: 18%; font-size: 2.7rem; color: #b53f42; opacity: 0.12;"></i>
+    <i class="fa-solid fa-star homepage-float-icon" style="top: 80%; right: 12%; font-size: 2.1rem; color: #9d3336; opacity: 0.10;"></i>
+    <i class="fa-solid fa-users homepage-float-icon" style="top: 45%; left: 48%; font-size: 2.3rem; color: #b53f42; opacity: 0.09;"></i>
+    <div class="homepage-left">
+      <div class="homepage-title">Welcome to TUP GrayHub</div>
+      <div class="homepage-subtitle">Your Campus Service Marketplace</div>
+      <div class="homepage-desc">
+        Connect, collaborate, and get things done! Whether you need a service or want to offer your skills, GrayHub is your gateway to the TUP community. Join now and experience a smarter way to work and study together.
+      </div>
+      <div class="homepage-btns">
+        <a href="signup.html" class="homepage-btn-primary">Get Started</a>
+        <a href="login.html" class="homepage-btn-secondary">Log In</a>
+      </div>
+    </div>
+    <div class="homepage-right">
+      <!-- Service Marketplace Themed SVG Illustration -->
+      <svg class="homepage-illustration" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Main abstract background -->
+        <ellipse cx="200" cy="160" rx="180" ry="120" fill="#f5eaea" />
+        <ellipse cx="120" cy="90" rx="40" ry="30" fill="#b53f42" opacity="0.18" />
+        <ellipse cx="320" cy="220" rx="50" ry="35" fill="#9d3336" opacity="0.13" />
+        <!-- Collaboration (users) icon -->
+        <g>
+          <circle cx="90" cy="110" r="28" fill="#fff" stroke="#b53f42" stroke-width="3" />
+          <path d="M90 120c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14zm-18 18c0-8 12-12 18-12s18 4 18 12v4H72v-4z" fill="#b53f42"/>
+        </g>
+        <!-- Chat icon -->
+        <g>
+          <rect x="250" y="70" width="60" height="38" rx="12" fill="#fff" stroke="#b53f42" stroke-width="3" />
+          <ellipse cx="280" cy="89" rx="4" ry="4" fill="#b53f42" />
+          <ellipse cx="295" cy="89" rx="4" ry="4" fill="#b53f42" />
+          <ellipse cx="265" cy="89" rx="4" ry="4" fill="#b53f42" />
+          <polygon points="280,108 290,108 285,115" fill="#b53f42" />
+        </g>
+        <!-- Money icon -->
+        <g>
+          <rect x="90" y="210" width="60" height="38" rx="12" fill="#fff" stroke="#b53f42" stroke-width="3" />
+          <circle cx="120" cy="229" r="10" fill="#ffeaea" stroke="#b53f42" stroke-width="2" />
+          <text x="115" y="234" font-size="16" font-family="Arial" fill="#b53f42" font-weight="bold">₱</text>
+        </g>
+        <!-- Briefcase icon -->
+        <g>
+          <rect x="250" y="200" width="60" height="38" rx="10" fill="#fff" stroke="#b53f42" stroke-width="3" />
+          <rect x="265" y="210" width="30" height="18" rx="4" fill="#ffeaea" stroke="#b53f42" stroke-width="2" />
+          <rect x="275" y="205" width="10" height="8" rx="2" fill="#b53f42" />
+        </g>
+        <!-- Connecting lines -->
+        <line x1="118" y1="118" x2="280" y2="89" stroke="#b53f42" stroke-width="2" opacity="0.2" />
+        <line x1="120" y1="229" x2="280" y2="89" stroke="#b53f42" stroke-width="2" opacity="0.2" />
+        <line x1="120" y1="229" x2="280" y2="219" stroke="#b53f42" stroke-width="2" opacity="0.2" />
+      </svg>
+    </div>
+  </main>
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="login.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Log In</span></a>
+    <a href="signup.html" class="nav-item"><i class="fa-solid fa-user-plus"></i><span>Sign Up</span></a>
+  </nav>
+</body>
+</html> 
