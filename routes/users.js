@@ -77,44 +77,70 @@ router.put('/:userId/verify', auth, async (req, res) => {
   }
 });
 
-// Update user status (admin only)
+ // Update user status (admin only)
 router.put('/:userId/status', auth, async (req, res) => {
-  try {
-    if (req.user.role !== 'admin') {
-      return res.status(403).json({ message: 'Access denied' });
-    }
-
-    console.log('PUT /:userId/status body:', req.body);
-    const { status } = req.body;
-    const user = await User.findById(req.params.userId);
-
-    if (!user) {
-      console.error('User not found:', req.params.userId);
-      return res.status(404).json({ message: 'User not found' });
-    }
-
-    if (!status || !['pending', 'active', 'suspended'].includes(status)) {
-      console.error('Invalid or missing status:', status);
-      return res.status(400).json({ message: 'Invalid or missing status value', received: status });
-    }
-
-    user.status = status;
-    if (status === 'active') {
-      user.isVerified = true;
-    }
-
     try {
-      await user.save();
-    } catch (saveError) {
-      console.error('Error saving user:', saveError);
-      return res.status(500).json({ message: 'Error saving user', error: saveError.message });
-    }
+        if (req.user.role !== 'admin') {
+            return res.status(403).json({ message: 'Access denied' });
+        }
 
-    res.json({ message: 'User status updated successfully', user });
-  } catch (error) {
-    console.error('Error updating user status:', error);
-    res.status(500).json({ message: 'Error updating user status', error: error.message });
-  }
+        const userId = req.params.userId;
+        const { status, reason, duration } = req.body; // Extract reason and duration from the request body
+
+        if (!userId) {
+            return res.status(400).json({ message: 'User ID is required' });
+        }
+
+        const user = await User.findById(userId);
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        if (!status || !['pending', 'active', 'suspended'].includes(status)) {
+            return res.status(400).json({ message: 'Invalid status value' });
+        }
+
+        //If the status being updated is suspended, we need to add a suspension until date
+        if (status === 'suspended') {
+            if (!reason) {
+                return res.status(400).json({ message: 'Reason for suspension is required' });
+            }
+
+            let suspendUntil;
+
+            if (duration === 'permanent') {
+                suspendUntil = null; // Permanent suspension is stored as null
+            } else {
+                const durationDays = parseInt(duration, 10); // Parse duration to Number, base 10
+                if (isNaN(durationDays) || durationDays <= 0) {
+                    return res.status(400).json({ message: 'Invalid duration value' });
+                }
+
+                suspendUntil = new Date();
+                suspendUntil.setDate(suspendUntil.getDate() + durationDays);
+            }
+
+            //Update suspension data in db
+            user.suspension = {
+                reason: reason,
+                suspendedUntil: suspendUntil
+            };
+        } else if (status === 'active') {
+            //If the status is active, then clear suspension data from user
+            user.suspension = undefined;
+        }
+
+        user.status = status;
+
+        await user.save();
+
+        //Return user
+        res.json({ message: 'User status updated successfully', user });
+    } catch (error) {
+        console.error('Error updating user status:', error);
+        res.status(500).json({ message: 'Error updating user status' });
+    }
 });
 
 // Get user by ID (admin only)
