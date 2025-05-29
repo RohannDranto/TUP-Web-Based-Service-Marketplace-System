@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         createMessageContainer();
         initializeAdminInterface();
+        initializeReportsSection();
         hideAllModals(); // Hide all modals on page load
         showSection('users'); // Show users section by default
         await loadUsers();
@@ -809,12 +810,12 @@ function setupAdminActionModals() {
             const result = await response.json();
             if (!response.ok) { throw new Error(result.message || `Failed to ${currentSuspendActionType} user`); }
             showSuccess(successMessage); loadUsers();
-        } catch (error) { showError(`Operation failed: ${error.message}`);
+        } catch (error) {
+            showError(`Operation failed: ${error.message}`);
         } finally { hideAllActionModals(); }
     });
     window._adminActionModalSetupDone = true; // Set flag
 }
-
 
 // Function to load reports from the API
 async function loadReports() {
@@ -900,7 +901,7 @@ async function viewReportDetails(reportId) {
 async function initializeReportsSection() {
     // Load reports on section show
     const reportsNavItem = document.querySelector('.nav-item[data-section="reports"]');
-    reportsNavItem.addEventListener('click', () => {
-        loadReports();
+    reportsNavItem.addEventListener('click', async () => {
+       await loadReports();
     });
 }
