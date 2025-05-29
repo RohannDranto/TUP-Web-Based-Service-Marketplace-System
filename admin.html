@@ -22,7 +22,7 @@
                     <span>Users</span>
                 </a>
                 <a href="#" class="nav-item" data-section="services">
-                    <i class="fas fa-cogs"></i>
+                    <i class="fas fa-concierge-bell"></i> <!-- Changed icon for services -->
                     <span>Services</span>
                 </a>
                 <a href="#" class="nav-item" data-section="reports">
@@ -46,13 +46,13 @@
         <main class="main-content">
             <header class="admin-header">
                 <div class="header-search">
-                    <input type="search" placeholder="Search users..." id="search-users">
+                    <input type="search" placeholder="Search users or services..." id="admin-search-bar"> <!-- More generic ID -->
                     <i class="fas fa-search"></i>
                 </div>
                 <div class="header-actions">
                     <div class="admin-profile">
-                        <img src="images/admin.jpg" alt="Admin" class="admin-avatar">
-                        <span class="admin-name">Admin User</span>
+                        <img src="images/admin.jpg" alt="Admin" class="admin-avatar" id="admin-header-avatar">
+                        <span class="admin-name" id="admin-header-name">Admin User</span>
                     </div>
                 </div>
             </header>
@@ -90,177 +90,99 @@
                 </div>
             </section>
 
-<!-- Services Section (Hidden by default) -->
+            <!-- Services Section (Updated Structure) -->
             <section class="content-section hidden" id="services-section">
                 <div class="section-header">
-                    <h2>Services Management</h2>
-                    <button class="btn add-service-btn" id="add-service-btn">Add Service</button>
+                    <h2>Service (Gig) Management</h2>
+                    <div class="section-filters">
+                        <label for="gig-status-filter">Filter by Status:</label>
+                        <select id="gig-status-filter">
+                            <option value="all">All Gigs</option>
+                            <option value="pending-approval">Pending Approval</option>
+                            <option value="active">Active</option>
+                            <option value="paused">Paused</option>
+                            <option value="denied">Denied</option>
+                            <option value="requires-changes">Requires Changes</option>
+                            <option value="draft">Drafts</option>
+                        </select>
+                    </div>
                 </div>
-
-                <div class="table-responsive">
-                    <table class="table services-table">
+                <div class="gigs-table-container"> <!-- Use a similar class for consistency -->
+                    <table class="users-table"> <!-- Can reuse table styles -->
                         <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Description</th>
+                                <th>Gig Title</th>
+                                <th>Provider</th>
+                                <th>Category</th>
+                                <th>Rate (PHP)</th>
                                 <th>Status</th>
+                                <th>Created At</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="services-table-body">
-                            <!-- Service rows will be inserted here by JavaScript -->
+                        <tbody id="gigs-table-body">
+                            <!-- Gig rows will be inserted here by JavaScript -->
                         </tbody>
                     </table>
                 </div>
             </section>
 
-<!-- Add Service Modal -->
-    <div class="modal" id="add-service-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Add New Service</h3>
-                <button class="close-modal" id="close-add-service-modal">×</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label for="service-name">Service Name:</label>
-                    <input type="text" id="service-name" placeholder="Enter service name">
+            <!-- Reports Section (Hidden by default) -->
+            <section class="content-section hidden" id="reports-section">
+                <div class="section-header">
+                    <h2>Reports</h2>
                 </div>
-                <div class="form-group">
-                    <label for="service-description">Description:</label>
-                    <textarea id="service-description" placeholder="Enter service description"></textarea>
-                </div>
-            </div>
-            <div class="modal-actions">
-                <button class="btn cancel-btn" id="cancel-add-service-btn">Cancel</button>
-                <button class="btn save-btn" id="save-service-btn">Save</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Edit Service Modal -->
-    <div class="modal" id="edit-service-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Edit Service</h3>
-                <button class="close-modal" id="close-edit-service-modal">×</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label for="edit-service-name">Service Name:</label>
-                    <input type="text" id="edit-service-name" placeholder="Enter service name">
+                <div class="table-responsive">
+                    <table class="table reports-table">
+                        <thead>
+                            <tr>
+                                <th>Reported User</th>
+                                <th>Reporter</th>
+                                <th>Reason</th>
+                                <th>Date Reported</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body">
+                            <!-- Report rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
                 </div>
-                <div class="form-group">
-                    <label for="edit-service-description">Description:</label>
-                    <textarea id="edit-service-description" placeholder="Enter service description"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="edit-service-status">Status:</label>
-                    <select id="edit-service-status">
-                        <option value="active">Active</option>
-                        <option value="disabled">Disabled</option>
-                    </select>
-                </div>
-            </div>
-            <div class="modal-actions">
-            <button class="btn cancel-btn" style="background-color: gray; " id="cancel-edit-service-btn" onmouseover="this.style.backgroundColor='darkgray'" onmouseout="this.style.backgroundColor='gray'">Cancel</button>                
-            <button class="btn save-btn" id="save-edited-service-btn">Save</button>
-            </div>
-        </div>
-    </div>
-    
-        <!-- Reports Section (Hidden by default) -->
-        <section class="content-section hidden" id="reports-section">
-            <div class="section-header">
-                <h2>Reports</h2>
-            </div>
+            </section>
 
-            <div class="table-responsive">
-                <table class="table reports-table">
-                    <thead>
-                        <tr>
-                            <th>Reported User</th>
-                            <th>Reporter</th>
-                            <th>Reason</th>
-                            <th>Date Reported</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="reports-table-body">
-                        <!-- Report rows will be inserted here by JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-    
-        <!-- View Report Details Modal -->
-        <div class="modal" id="report-details-modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>Report Details</h3>
-                    <button class="close-modal" id="close-report-details-modal">×</button>
-                </div>
-                <div class="modal-body">
-                    <div class="report-info">
-                        <div class="info-group">
-                            <label>Reported User:</label>
-                            <span id="report-details-reported-user"></span>
-                        </div>
-                        <div class="info-group">
-                            <label>Reporter:</label>
-                            <span id="report-details-reporter"></span>
-                        </div>
-                        <div class="info-group">
-                            <label>Reason:</label>
-                            <span id="report-details-reason"></span>
-                        </div>
-                        <div class="info-group">
-                            <label>Date Reported:</label>
-                            <span id="report-details-date"></span>
-                        </div>
-                        <div class="info-group">
-                            <label>Additional Details:</label>
-                            <span id="report-details-details"></span>
-                        </div>
+            <!-- Settings Section (Hidden by default) -->
+            <section class="content-section hidden" id="settings-section">
+                <div class="section-header">
+                    <h2>User Account Management</h2>
+                    <div class="section-filters">
+                        <label for="applicant-status-filter">Filter by Applicant Status:</label>
+                        <select id="applicant-status-filter">
+                            <option value="all">All Applicants</option>
+                            <option value="pending">Pending Applicants</option>
+                            <option value="approved">Approved Applicants</option>
+                            <option value="declined">Declined Applicants</option>
+                        </select>
                     </div>
                 </div>
-                    <div class="modal-actions">
-                    </div>
-            </div>
-        </div>
-        </section>
 
-          <!-- Settings Section (Hidden by default) -->
-          <section class="content-section hidden" id="settings-section">
-              <div class="section-header">
-                  <h2>User Account Management</h2>
-                  <div class="section-filters">
-                      <label for="applicant-status-filter">Filter by Applicant Status:</label>
-                      <select id="applicant-status-filter">
-                          <option value="all">All Applicants</option>
-                          <option value="pending">Pending Applicants</option>
-                          <option value="approved">Approved Applicants</option>
-                          <option value="declined">Declined Applicants</option>
-                      </select>
-                  </div>
-              </div>
-
-              <div class="table-responsive">
-                  <table class="table settings-table">
-                      <thead>
-                          <tr>
-                              <th>Name</th>
-                              <th>Email</th>
-                              <th>Status</th>
-                              <th>Applicant Status</th>
-                              <th>Actions</th>
-                          </tr>
-                      </thead>
-                      <tbody id="settings-table-body">
-                          <!-- User rows will be inserted here by JavaScript -->
-                      </tbody>
-                  </table>
-              </div>
-          </section>
+                <div class="table-responsive">
+                    <table class="table settings-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Applicant Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="settings-table-body">
+                            <!-- User rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 
@@ -269,7 +191,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3>User Details</h3>
-            <button class="close-modal" id="close-user-details-modal">×</button>  <!-- Added id here -->
+                <button class="close-modal" id="close-user-details-modal">×</button>
             </div>
             <div class="modal-body">
                 <div class="user-info">
@@ -298,6 +220,42 @@
                     <button class="btn btn-verify" id="verify-user-btn">Verify User</button>
                     <button class="btn btn-suspend" id="suspend-user-btn">Suspend User</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gig Details Modal (NEW) -->
+    <div class="modal" id="gig-details-modal-admin" style="display: none;">
+        <div class="modal-content admin-modal-content"> <!-- Use admin-modal-content for consistent styling -->
+            <div class="modal-header">
+                <h3 id="admin-gig-modal-title">Gig Details</h3>
+                <button class="close-modal" data-modal-id="gig-details-modal-admin">×</button>
+            </div>
+            <div class="modal-body" id="admin-gig-modal-body">
+                <!-- Gig details will be populated here by JS -->
+                <p><strong>Title:</strong> <span id="admin-gig-title"></span></p>
+                <p><strong>Provider:</strong> <span id="admin-gig-provider"></span> (<span id="admin-gig-provider-email"></span>)</p>
+                <p><strong>Category:</strong> <span id="admin-gig-category"></span></p>
+                <p><strong>Rate:</strong> PHP <span id="admin-gig-rate"></span></p>
+                <p><strong>Description:</strong></p>
+                <div id="admin-gig-description" style="white-space: pre-wrap; background: #f0f0f0; padding: 10px; border-radius: 4px; max-height: 150px; overflow-y: auto;"></div>
+                <p><strong>Tags:</strong> <span id="admin-gig-tags"></span></p>
+                <p><strong>Current Status:</strong> <span id="admin-gig-current-status"></span></p>
+                <p><strong>Images:</strong></p>
+                <div id="admin-gig-images-preview" class="gig-previews-container" style="justify-content: flex-start;">
+                    <!-- Images here -->
+                </div>
+            </div>
+            <div class="modal-actions" id="admin-gig-modal-actions">
+                <!-- Action buttons like Approve, Deny, Request Changes will go here -->
+                 <select id="admin-gig-change-status-select" style="margin-right: 10px;">
+                    <option value="">Change Status To...</option>
+                    <option value="active">Approve (Active)</option>
+                    <option value="denied">Deny</option>
+                    <option value="requires-changes">Request Changes</option>
+                    <option value="paused">Pause</option>
+                </select>
+                <button class="action-btn" id="admin-confirm-gig-status-change">Update Status</button>
             </div>
         </div>
     </div>

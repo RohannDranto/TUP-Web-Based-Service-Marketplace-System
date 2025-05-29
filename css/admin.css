@@ -157,33 +157,46 @@ body {
 }
 
 /* Table Styles */
-.users-table-container {
+.users-table-container,
+.reports-table-container,
+.settings-table-container {
     overflow-x: auto;
 }
 
-.users-table {
+.users-table,
+.reports-table,
+.settings-table {
     width: 100%;
     border-collapse: collapse;
 }
 
 .users-table th,
-.users-table td {
-    padding: 1rem;
+.users-table td,
+.reports-table th,
+.reports-table td,
+.settings-table th,
+.settings-table td {
+    padding: 1rem; /* Increased padding for better spacing */
     text-align: left;
     border-bottom: 1px solid #dfe6e9;
 }
 
-.users-table th {
+.users-table th,
+.reports-table th,
+.settings-table th {
     font-weight: 600;
     color: #636e72;
 }
 
-.users-table tbody tr:hover {
+.users-table tbody tr:hover,
+.reports-table tbody tr:hover,
+.settings-table tbody tr:hover {
     background-color: #f8f9fa;
 }
 
 /* Status Badge Styles */
 .status-badge {
+    display: inline-block;
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
     font-size: 0.8rem;
@@ -205,6 +218,26 @@ body {
     color: #fff; /* #d63031 */
 }
 
+.status-paused {
+    background-color: #a5b1c2;
+    color: #fff;
+}
+
+.status-denied {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.status-requires-changes {
+    background-color: #f39c12;
+    color: #fff;
+}
+
+.status-draft {
+    background-color: #34495e;
+    color: #fff;
+}
+
 /* Action Buttons */
 .action-btn {
     padding: 0.5rem 1rem;
@@ -220,7 +253,7 @@ body {
     color: #fff;
 }
 
-.verify-button {
+.verify-btn {
     background-color: #00b894;
     color: #fff;
 }
@@ -247,272 +280,147 @@ body {
     box-shadow: 0 4px 12px rgba(67, 160, 71, 0.15);
 }
 
-/* Services Section Styles */
-.add-service-btn {
-    padding: 0.7rem 1.2rem;
-    background-color: #27ae60;
-    /* A green color */
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: background-color 0.3s ease;
-}
-
-.add-service-btn:hover {
-    background-color: #219653;
-    /* A darker shade of green */
-}
-
-.services-table-container {
-    overflow-x: auto;
-}
-
-.services-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.services-table th,
-.services-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid #dfe6e9;
-}
-
-.services-table th {
-    font-weight: 600;
-    color: #636e72;
-}
-
-.services-table tbody tr:hover {
-    background-color: #f8f9fa;
-}
-
-/* Styles for the action buttons */
-.service-actions {
+/* Modal Styles */
+.modal {
     display: flex;
-    gap: 0.5rem;
+    /* Enables flexbox */
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
 }
 
-.service-actions button {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
+/* Modal content box */
+.modal-content,
+.modal-content.admin-modal-content,
+#user-details-modal .modal-content,
+.modal-header,
+.modal-body,
+.modal-actions {
+    padding: 0 !important;
 }
 
-.service-actions .edit-btn {
-    background-color: #3498db;
-    /* A blue color */
+/* Modal Header - Red */
+.modal-header {
+    background: #b53f42;
     color: #fff;
-}
-
-.service-actions .delete-btn {
-    background-color: #e74c3c;
-    /* A red color */
-    color: #fff;
-}
-
-.service-actions .disable-btn {
-    background-color: #f39c12;
-    /* An orange color */
-    color: #fff;
-}
-
-.service-actions .edit-btn:hover {
-    background-color: #2980b9;
-}
-
-.service-actions .delete-btn:hover {
-    background-color: #c0392b;
-}
-
-.service-actions .disable-btn:hover {
-    background-color: #d35400;
-}
-
-/* Reports Section Styles */
-.reports-table-container {
-    overflow-x: auto;
-}
-
-.reports-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.reports-table th,
-.reports-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid #dfe6e9;
-}
-
-.reports-table th {
-    font-weight: 600;
-    color: #636e72;
-}
-
-.reports-table tbody tr:hover {
-    background-color: #f8f9fa;
-}
-
-.report-actions {
+    padding: 1.3rem 2rem 1.1rem 2rem;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
 }
 
-.report-actions button {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-}
-
-.report-actions .view-btn {
-    background-color: #3498db;
-    color: #fff;
-}
-
-.report-actions .resolve-btn {
-    background-color: #2ecc71;
-    color: #fff;
-}
-
-.report-actions .view-btn:hover {
-    background-color: #2980b9;
-}
-
-.report-actions .resolve-btn:hover {
-    background-color: #27ae60;
-}
-
-#report-details-modal .modal-body {
-    background: #fff;
-    width: 100%;
-    padding: 1.5rem !important;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-}
-
-#report-details-modal .report-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0;
-}
-
-#report-details-modal .info-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    background: none;
-    box-shadow: none;
-    padding: 0;
-    margin-bottom: 0.2rem;
-}
-
-#report-details-modal .info-group label {
-    font-size: 0.97rem;
-    color: #b53f42;
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
     font-weight: 700;
-    margin-bottom: 0.1rem;
-    text-transform: none;
+    color: #fff;
     letter-spacing: 0.01em;
 }
 
-#report-details-modal .info-group span {
-    font-size: 1.01rem;
-    color: #636e72;
-    font-weight: 400;
-    letter-spacing: 0.01em;
+.close-modal {
     background: none;
-    border-radius: 0;
-    padding: 0;
-    display: inline-block;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-left: 0;
+    margin-right: 1rem;
+    transition: color 0.2s;
 }
 
-/* Settings Section Styles */
-.settings-table-container {
-    overflow-x: auto;
+.close-modal:hover {
+    color: #ffd6d6;
 }
 
-.settings-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.settings-table th,
-.settings-table td {
-    padding: 1rem;
+/* Modal Body - Light Gray */
+.modal-body {
+    background: #fafbfc;
+    padding: 2rem 2rem 1rem 2rem;
     text-align: left;
-    border-bottom: 1px solid #dfe6e9;
 }
 
-.settings-table th {
+.modal-body label,
+.modal-body p {
+    color: #b53f42;
     font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.modal-body input,
+.modal-body select {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid #ececec;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 1rem;
+    background: #fff;
+    transition: border 0.2s;
+}
+
+.modal-body input:focus,
+.modal-body select:focus {
+    border: 1.5px solid #b53f42;
+    outline: none;
+}
+
+/* Modal Actions - Gray */
+.modal-actions {
+    background: #f5f6fa;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    padding: 1.2rem 2rem !important;
+}
+
+.modal-actions button {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-actions button:hover {
+    opacity: 0.9;
+}
+
+.modal-actions .confirm-btn {
+    background: #b53f42;
+    color: #fff;
+}
+
+.modal-actions .cancel-btn {
+    background: #ececec;
     color: #636e72;
 }
 
-.settings-table tbody tr:hover {
-    background-color: #f8f9fa;
-}
+/* Responsive Modal */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 98vw;
+    }
 
-.settings-actions {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.settings-actions button {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-}
-
-.settings-actions .suspend-btn {
-    background-color: #d63031;
-    color: #fff;
-}
-
-.settings-actions .unsuspend-btn {
-    background-color: #2ecc71;
-    color: #fff;
-}
-
-.settings-actions .ban-btn {
-    background-color: #e74c3c;
-    color: #fff;
-}
-
-.settings-actions .unban-btn {
-    background-color: #27ae60;
-    color: #fff;
-}
-
-.settings-actions .suspend-btn:hover {
-    background-color: #c0392b;
-}
-
-.settings-actions .unsuspend-btn:hover {
-    background-color: #27ae60;
-}
-
-.settings-actions .ban-btn:hover {
-    background-color: #c0392b;
-}
-
-.settings-actions .unban-btn:hover {
-    background-color: #219653;
+    .modal-header,
+    .modal-body,
+    .modal-actions {
+        padding-left: 0.7rem !important;
+        padding-right: 0.7rem !important;
+    }
 }
 
 /* Utility Classes */
@@ -561,376 +469,283 @@ body {
     }
 }
 
-/* General Modal Styles (Apply to all modals) */
-.modal {
-    display: none;
-    /* Hidden by default */
-    position: fixed;
-    top: 0;
-    left: 0;
+.admin-modal-content .modal-header,
+.admin-modal-content .modal-body,
+.admin-modal-content .modal-actions {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* User details modal: left-align all content, center only the title */
+#user-details-modal .modal-header {
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+#user-details-modal .close-modal {
+    margin-right: 1rem;
+    margin-left: 0;
+    align-self: flex-start;
+}
+
+#user-details-modal .modal-header h3 {
+    flex: unset;
     width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
-    /* Semi-transparent background */
-    z-index: 1000;
-    /* Ensure it's on top */
-    overflow: auto;
-    /* Scroll if content overflows */
-    display: flex;
-    /* Use flexbox for centering */
-    justify-content: center;
-    /* Center horizontally */
-    align-items: center;
-    /* Center vertically */
+    text-align: center;
 }
 
-.modal.active {
-    display: flex;
-    /* Show the modal */
+#user-details-modal .modal-body,
+#user-details-modal .user-info,
+#user-details-modal .info-group {
+    align-items: flex-start !important;
+    text-align: left !important;
 }
 
-.modal-content {
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    max-width: 750px;  
-    width: auto; 
-    margin: auto;
-    padding: 20px;
-    border: 1px solid #888;
-    animation-name: animatetop;
-    animation-duration: 0.4s;
-    border-radius: 5px;
+.modal-content.admin-modal-content {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(181, 63, 66, 0.13);
+    min-width: 320px;
+    max-width: 95vw;
+    margin: 0 auto;
+    padding: 0;
+    text-align: left;
+    position: relative;
 }
 
-/*  Responsive width  */
-@media screen and (max-width: 768px) {
-    /* Adjust breakpoint as needed */
-    .modal-content {
-        max-width: 95%; 
-        margin: auto;
+.modal-content.admin-modal-content .modal-header,
+.modal-content.admin-modal-content .modal-body,
+.modal-content.admin-modal-content .modal-actions {
+    padding: 1.2rem 2rem !important;
+}
+
+@media (max-width: 600px) {
+    .modal-content.admin-modal-content {
+        max-width: 98vw;
+    }
+
+    .modal-content.admin-modal-content .modal-header,
+    .modal-content.admin-modal-content .modal-body,
+    .modal-content.admin-modal-content .modal-actions {
+        padding-left: 0.7rem !important;
+        padding-right: 0.7rem !important;
     }
 }
 
-/* Add Animation */
-@keyframes animatetop {
-    from {
-        top: -300px;
-        opacity: 0
-    }
-
-    to {
-        top: 0;
-        opacity: 1
-    }
+#user-details-modal .modal-content {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(44, 62, 80, 0.08);
+    /* max-width: 100px;  */
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
 }
 
-.modal-header {
-    padding: 1rem 1.5rem;
-    background-color: #f0f0f0;
-    border-bottom: 1px solid #ddd;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.modal-header h3 {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-
-.close-modal {
+#user-details-modal .modal-header {
     background: none;
     border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #777;
-    transition: color 0.2s;
-}
-
-.close-modal:hover {
-    color: #333;
-}
-
-.modal-body {
-    padding: 1.5rem;
-}
-
-.form-group {
-    margin-bottom: 1rem;
-}
-
-.form-group label {
-    display: block;
-    font-weight: 500;
+    padding: 1.5rem !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 0.5rem;
-    color: #555;
 }
 
-.form-group input[type="text"],
-.form-group textarea,
-.form-group select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-family: 'Poppins', sans-serif;
-    box-sizing: border-box;
-    /* Important to prevent padding from increasing the width */
+#user-details-modal .modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 0.01em;
+    text-align: left;
+    flex: 1;
 }
 
-.form-group textarea {
-    resize: vertical;
-    /* Allow vertical resizing */
-    min-height: 100px;
-}
-
-.modal-actions {
-    padding: 1rem 1.5rem;
-    background-color: #f9f9f9;
-    border-top: 1px solid #ddd;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    text-align: right;
-    /* Align buttons to the right */
-}
-
-.modal-actions button {
-    padding: 0.75rem 1.25rem;
+#user-details-modal .close-modal {
+    background: none;
     border: none;
-    border-radius: 4px;
+    color: #b2bec3;
+    font-size: 1.3rem;
     cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: background-color 0.2s;
-    margin-left: 0.5rem;
-    /* Add some spacing between buttons */
+    transition: color 0.2s;
+    padding: 0;
+    margin-left: 1rem;
 }
 
-/* User Details Modal Specific Styles */
+#user-details-modal .close-modal:hover {
+    color: #b53f42;
+}
+
+#user-details-modal .modal-body {
+    background: #fff;
+    width: 100%;
+    padding: 1.5rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
 #user-details-modal .user-info {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    /* Added gap for better spacing */
+    gap: 0.5rem;
+    padding: 0;
 }
 
 #user-details-modal .info-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 0;
-    /* Removed default margin */
+    gap: 0.1rem;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 0.2rem;
 }
 
 #user-details-modal .info-group label {
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 0.25rem;
+    font-size: 0.97rem;
+    color: #b53f42;
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
 }
 
 #user-details-modal .info-group span {
-    color: #555;
+    font-size: 1.01rem;
+    color: #636e72;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    display: inline-block;
 }
 
 #user-details-modal #modal-student-id {
+    display: block;
     max-width: 100%;
+    max-height: 180px;
+    width: auto;
     height: auto;
+    border-radius: 6px;
+    border: 1px solid #ececec;
+    background: #fafbfc;
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+    object-fit: contain;
+}
+
+#user-details-modal .modal-actions,
+#user-details-modal .btn-suspend {
+    display: none !important;
+}
+
+#admin-password-modal .modal-content,
+#admin-password-modal .modal-content.admin-modal-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#admin-password-modal #confirm-password-btn {
+    background: #b53f42 !important;
+    color: #fff !important;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    transition: background 0.2s;
+}
+
+#admin-password-modal #confirm-password-btn:hover {
+    background: #9d3336 !important;
+}
+
+#unsuspend-modal .modal-header,
+#unsuspend-modal .modal-body,
+#unsuspend-modal .modal-actions,
+#suspend-modal .modal-header,
+#suspend-modal .modal-body,
+#suspend-modal .modal-actions,
+#admin-password-modal .modal-header,
+#admin-password-modal .modal-body,
+#admin-password-modal .modal-actions {
+    padding: 1.2rem 1rem !important;
+}
+
+/* Gig Details Modal Styles */
+#gig-details-modal-admin .modal-content {
+    max-width: 800px;
+}
+
+#gig-details-modal-admin .modal-body {
+    padding: 20px;
+}
+
+#gig-details-modal-admin .modal-body p {
+    margin-bottom: 5px;
+}
+
+#gig-details-modal-admin .gig-previews-container img {
+    max-width: 100px;
+    max-height: 100px;
+    margin: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+#gig-details-modal-admin #admin-gig-change-status-select {
+    margin-right: 10px;
+    padding: 8px;
+    border-radius: 4px;
     border: 1px solid #ccc;
-    border-radius: 4px;
-    margin-top: 0.5rem;
 }
 
-#user-details-modal .modal-actions {
-    text-align: center;
-    /* Center the buttons */
-    margin-top: 1.5rem;
-    /* Add margin above the action buttons */
+/* Settings Section Styles */
+.settings-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
 }
 
-#user-details-modal .btn {
-    padding: 0.75rem 1.25rem;
-    margin: 0.5rem;
+.settings-actions button {
+    padding: 0.5rem 1rem;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Prevent text from breaking */
+}
+
+#admin-error-toast,
+#admin-success-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
     font-size: 1rem;
-    font-weight: 500;
-    transition: background-color 0.2s;
-    display: inline-block;
-    /* Ensure proper spacing */
-}
-
-#user-details-modal .btn-verify {
-    background-color: #28a745;
     color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-#user-details-modal .btn-verify:hover {
-    background-color: #218838;
+#admin-error-toast i,
+#admin-success-toast i {
+    font-size: 1.2rem;
 }
 
-#user-details-modal .btn-suspend {
-    background-color: #dc3545;
-    color: #fff;
+#admin-error-toast {
+    background-color: #e74c3c;
 }
 
-#user-details-modal .btn-suspend:hover {
-    background-color: #c82333;
-}
-
-/*  --- General Button Styling (Consistent Across Site) --- */
-.btn,
-button,
-/* Targets standard <button> elements */
-input[type="submit"],
-/* Targets <input type="submit"> */
-.action-btn,
-/*For general action buttons in tables */
-.modal-actions .save-btn {
-    padding: 0.75rem 1.25rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: background-color 0.2s;
-    display: inline-block;
-    /* Helps with spacing/alignment */
-    font-family: 'Poppins', sans-serif;
-    /* Ensure consistent font */
-    text-decoration: none;
-    /* Remove underlines from links styled as buttons */
-    color: #fff;
-    /*Default Text color*/
-    background-color: #b53f42;
-    /* TUP Maroon */
-}
-
-.btn:hover,
-button:hover,
-input[type="submit"]:hover,
-.action-btn:hover,
-.modal-actions .save-btn:hover {
-    background-color: #943235;
-    /*Darker shade of Maroon for hover*/
-}
-
-/*---User Details modal buttons---*/
-#user-details-modal .btn-verify {
-    background-color: #28a745;
-    color: #fff;
-}
-
-#user-details-modal .btn-verify:hover {
-    background-color: #218838;
-}
-
-#user-details-modal .btn-suspend {
-    background-color: #dc3545;
-    color: #fff;
-}
-
-#user-details-modal .btn-suspend:hover {
-    background-color: #c82333;
-}
-
-/*Example: */
-.view-btn {
-    background-color: #0984e3;
-    color: #fff;
-}
-
-.view-btn:hover {
-    background-color: #0970c1;
-}
-
-/*Specific buttons for the "Add Service" modal */
-.add-service-btn {
-    background-color: #007bff;
-    /* Blue */
-}
-
-.add-service-btn:hover {
-    background-color: #0056b3;
-    /* Darker Blue */
-}
-
-#add-service-modal .modal-actions .cancel-btn {
-    background-color: #bbb;
-    /* Gray */
-    color: #fff;
-}
-
-#add-service-modal .modal-actions .cancel-btn:hover {
-    background-color: #999;
-    /* Darker Gray */
-}
-
-#add-service-modal .modal-actions .save-btn {
-    background-color: #b53f42;
-    /* TUP Maroon */
-}
-
-#add-service-modal .modal-actions .save-btn:hover {
-    background-color: #943235;
-    /* Darker TUP Maroon */
-}
-
-/*Modal actions*/
-.modal-actions {
-    padding: 1rem 1.5rem;
-    background-color: #f9f9f9;
-    border-top: 1px solid #ddd;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    text-align: right;
-    /* Align buttons to the right */
-}
-
-.modal-actions button {
-    padding: 0.75rem 1.25rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: background-color 0.2s;
-    margin-left: 0.5rem;
-    /* Add some spacing between buttons */
-}
-
-/* Responsive Styles */
-@media (max-width: 576px) {
-    .modal-content {
-        width: 95%;
-        margin: 10px auto;
-    }
-
-    .modal-header {
-        padding: 0.75rem;
-    }
-
-    .modal-header h3 {
-        font-size: 1rem;
-    }
-
-    .modal-body {
-        padding: 1rem;
-    }
-
-    .modal-actions {
-        padding: 0.75rem;
-    }
-
-    .modal-actions button {
-        width: 100%;
-        /* Make buttons full width on small screens */
-        margin-left: 0;
-        /* Remove left margin */
-        margin-bottom: 0.5rem;
-    }
+#admin-success-toast {
+    background-color: #2ecc71;
 }

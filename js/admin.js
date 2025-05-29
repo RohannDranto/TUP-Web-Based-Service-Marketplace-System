@@ -1,28 +1,46 @@
-document.addEventListener('DOMContentLoaded', async () => {
-    // Check if user is admin
-    const token = localStorage.getItem('token');
-    const user = JSON.parse(localStorage.getItem('user'));
+// public/js/admin.js
+const API_BASE_URL = 'http://localhost:3000';
 
+document.addEventListener('DOMContentLoaded', async () => {
+    const token = localStorage.getItem('token');
+    const userString = localStorage.getItem('user');
+    let user = null;
+
+    if (userString) {
+        try {
+            user = JSON.parse(userString);
+        } catch (e) {
+            console.error("Error parsing user from localStorage in admin.js:", e);
+            handleLogout(); // Log out if user data in LS is corrupted
+            return;
+        }
+    }
+    
     if (!token || !user || user.role !== 'admin') {
         window.location.href = 'login.html';
         return;
     }
 
-    // Set admin name in the header
-    document.querySelector('.admin-name').textContent = `${user.firstName} ${user.lastName}`;
-
-    // Initialize all sections
+    // Populate admin header info
+    const adminNameElement = document.querySelector('.admin-name');
+    if (adminNameElement) adminNameElement.textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim();
+    
+    // Initialize the admin interface
     try {
         createMessageContainer();
         initializeAdminInterface();
+		hideAllModals(); // Hide all modals on page load
+        showSection('users'); // Show users section by default
         await loadUsers();
-        await initializeServicesSection();
-        await initializeReportsSection();
-        await initializeSettingsSection();
+        await initializeSettingsSection(); // Call to initialize the settings section
+        setupAdminActionModals();
     } catch (error) {
         console.error("Initialization error:", error);
         showError("Failed to initialize the admin interface. Please try again.");
     }
+
+    // Load services after the admin interface is initialized
+    await loadGigs();
 });
 
 // Function to create the message container
@@ -56,147 +74,136 @@ function showSuccess(message) {
     showMessage(message, 'success', 'fa-check-circle');
 }
 
-// Initialize admin interface components
 function initializeAdminInterface() {
-    // Navigation
     const navItems = document.querySelectorAll('.nav-item[data-section]');
     navItems.forEach(item => {
-        item.addEventListener('click', (e) => {
+        item.addEventListener('click', async (e) => {
             e.preventDefault();
             const section = item.dataset.section;
             showSection(section);
-
-            // Update active state
             navItems.forEach(nav => nav.classList.remove('active'));
             item.classList.add('active');
+            
+            const searchBar = document.getElementById('admin-search-bar');
+            if (section === 'users') {
+                if(searchBar) searchBar.placeholder = "Search users...";
+                await loadUsers();
+            } else if (section === 'services') {
+                if(searchBar) searchBar.placeholder = "Search services (gigs)...";
+                await loadGigs();
+            } else if (section === 'reports') {
+                if(searchBar) searchBar.placeholder = "Search reports...";
+            } else if (section === 'settings') {
+                if(searchBar) searchBar.placeholder = "Search settings...";
+                await loadSettingsUsers();
+            } else {
+                if(searchBar) searchBar.placeholder = "Search...";
+            }
         });
     });
 
-    // Search functionality
-    const searchInput = document.getElementById('search-users');
-    searchInput.addEventListener('input', debounce(handleSearch, 300));
+    const searchInput = document.getElementById('admin-search-bar');
+    if (searchInput) searchInput.addEventListener('input', debounce(handleAdminSearch, 300));
 
-    // Status filter
-    const statusFilter = document.getElementById('status-filter');
-    statusFilter.addEventListener('change', () => loadUsers());
+    const userStatusFilter = document.getElementById('status-filter');
+    if (userStatusFilter) userStatusFilter.addEventListener('change', loadUsers);
 
-    // Logout
+    const gigStatusFilter = document.getElementById('gig-status-filter');
+    if (gigStatusFilter) gigStatusFilter.addEventListener('change', loadGigs);
+
     const logoutBtn = document.getElementById('logout-btn');
-    logoutBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            handleLogout();
-        });
+    if (logoutBtn) logoutBtn.addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
 
-        //  Event listeners for modal navigation
-        document.addEventListener('click', function (e) {
-            if ([
-                    'close-suspend-modal', 'cancel-suspend-btn',
-                    'close-unsuspend-modal', 'cancel-unsuspend-btn',
-                    'close-password-modal', 'cancel-password-btn',
-                    'close-modal', 'close-add-service-modal',
-                    'cancel-add-service-btn', 'close-edit-service-modal',
-                    'cancel-edit-service-btn', 'close-report-details-modal', 'close-user-details-modal'
-                ].includes(e.target.id)) {
-                hideAllModals();
+    //  Event listeners for modal navigation
+    document.addEventListener('click', function (e) {
+         const modalCloseButton = e.target.closest('.close-modal');
+        if (modalCloseButton) {
+            const modalId = modalCloseButton.dataset.modalId;
+            if (modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            } else {
+                 hideAllModals();
             }
+        }
 
-            if (e.target.id === 'suspend-modal' || e.target.id === 'unsuspend-modal' || e.target.id === 'admin-password-modal' || e.target.id === 'user-details-modal' || e.target.id === 'add-service-modal' || e.target.id === 'edit-service-modal' || e.target.id === 'report-details-modal') {
-                hideAllModals();
-            }
-        });
-}
 
-// Show selected section
-function showSection(sectionId) {
-    const sections = document.querySelectorAll('.content-section');
-    sections.forEach(section => {
-        section.classList.add('hidden');
+        if (e.target.id === 'suspend-modal' || e.target.id === 'unsuspend-modal' || e.target.id === 'admin-password-modal' || e.target.id === 'user-details-modal' || e.target.id === 'add-service-modal' || e.target.id === 'edit-service-modal' || e.target.id === 'report-details-modal' || e.target.id === 'gig-details-modal-admin') {
+            hideAllModals();
+        }
     });
-    document.getElementById(`${sectionId}-section`).classList.remove('hidden');
 }
 
-// Load users from the API
-async function loadUsers() {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/users', {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
+function showSection(sectionId) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+    const targetSection = document.getElementById(`${sectionId}-section`);
+    if (targetSection) {
+        targetSection.classList.remove('hidden');
+    } else {
+        console.warn(`Admin section with ID '${sectionId}-section' not found.`);
+    }
 
-        if (response.status === 401) {
-            // Token expired or invalid
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            window.location.href = 'login.html';
-            return;
-        }
-
-        if (!response.ok) {
-            // IMPORTANT:  Handle non-200 status codes
-            console.error(`API Error: ${response.status} - ${response.statusText}`);
-            showError(`Failed to load users.  API returned ${response.status} ${response.statusText}`);
-            return;  // Exit the function
-        }
-
-        const users = await response.json();
-        displayUsers(users);
-    } catch (error) {
-        console.error('Error loading users:', error);
-        showError('Failed to load users. Please try again.');
+    if(sectionId === 'services') {
+        loadGigs();
     }
 }
 
-// Display users in the table
+function handleAdminSearch() {
+    const searchBar = document.getElementById('admin-search-bar');
+    if (!searchBar) return;
+    const searchTerm = searchBar.value.toLowerCase();
+    const activeSection = document.querySelector('.nav-item.active')?.dataset.section;
+
+    let tableBodyId;
+    if (activeSection === 'users') tableBodyId = 'users-table-body';
+    else if (activeSection === 'services') tableBodyId = 'gigs-table-body';
+    else return;
+
+    const rows = document.querySelectorAll(`#${tableBodyId} tr`);
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(searchTerm) ? '' : 'none';
+    });
+}
+
+// --- User Management ---
+async function loadUsers() {
+    try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(`${API_BASE_URL}/api/users`, { headers: { 'Authorization': `Bearer ${token}` }});
+        if (response.status === 401) { handleLogout(); return; }
+        if (!response.ok) { const err = await response.json().catch(()=>({})); throw new Error(err.message || 'Failed to fetch users'); }
+        const users = await response.json();
+        displayUsers(users);
+    } catch (error) { console.error('Error loading users:', error); showError(`Failed to load users: ${error.message}`); }
+}
+
 function displayUsers(users) {
     const tbody = document.getElementById('users-table-body');
-    const statusFilter = document.getElementById('status-filter').value;
-
-    // Filter users based on status and exclude admins
-    const filteredUsers = (statusFilter === 'all'
-        ? users
-        : users.filter(user => user.status === statusFilter)
-    ).filter(user => user.role !== 'admin');
+    if (!tbody) return;
+    const userStatusFilterEl = document.getElementById('status-filter');
+    const statusFilter = userStatusFilterEl ? userStatusFilterEl.value : 'all';
+    
+    const filteredUsers = (statusFilter === 'all' ? users : users.filter(u => u.status === statusFilter))
+        .filter(u => u.role !== 'admin');
 
     tbody.innerHTML = filteredUsers.map(user => `
         <tr>
-            <td>${user.firstName} ${user.lastName}</td>
-            <td>${user.email}</td>
+            <td>${user.firstName || ''} ${user.lastName || ''}</td>
+            <td>${user.email || 'N/A'}</td>
+            <td><span class="status-badge status-${(user.status || 'unknown').toLowerCase()}">${user.status || 'Unknown'}</span></td>
+            <td><span class="status-badge ${user.isVerified ? 'status-active' : 'status-pending'}">${user.isVerified ? 'Verified' : 'Pending'}</span></td>
             <td>
-                <span class="status-badge status-${user.status}">
-                    ${user.status}
-                </span>
+                <button class="action-btn view-btn" onclick="viewUserDetails('${user._id}')">View</button>
+                ${!user.isVerified ? `<button class="action-btn verify-btn" onclick="verifyUser('${user._id}')">Verify</button>` : ''}
+                ${user.status === 'suspended' 
+                    ? `<button class="action-btn unsuspend-btn" onclick="showUnsuspendModal('${user._id}')">Unsuspend</button>`
+                    : `<button class="action-btn suspend-btn" onclick="showSuspendModal('${user._id}')">Suspend</button>`}
             </td>
-            <td>
-                <span class="status-badge ${user.isVerified ? 'status-active' : 'status-pending'}">
-                    ${user.isVerified ? 'Verified' : 'Pending'}
-                </span>
-            </td>
-            <td>
-                <button class="action-btn view-btn" onclick="viewUserDetails('${user._id}')">
-                    View
-                </button>
-                ${!user.isVerified ? `
-                    <button class="action-btn verify-btn" onclick="verifyUser('${user._id}')">
-                        Verify
-                    </button>
-                ` : ''}
-                ${user.status === 'suspended' ? `
-                    <button class="action-btn unsuspend-btn" onclick="showUnsuspendModal('${user._id}')">
-                        Unsuspend
-                    </button>
-                ` : `
-                    <button class="action-btn suspend-btn" onclick="showSuspendModal('${user._id}')">
-                        Suspend
-                    </button>
-                `}
-            </td>
-        </tr>
-    `).join('');
+        </tr>`).join('');
 }
 
-// Function to view user details
 async function viewUserDetails(userId) {
     try {
         const token = localStorage.getItem('token');
@@ -205,7 +212,7 @@ async function viewUserDetails(userId) {
             return;
         }
 
-        const response = await fetch(`http://localhost:3000/api/users/${userId}`, {
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}`, {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -227,7 +234,7 @@ async function viewUserDetails(userId) {
         const modalStudentId = document.getElementById('modal-student-id');
         const verifyBtn = document.getElementById('verify-user-btn');
         const suspendBtn = document.getElementById('suspend-user-btn');
-        const closeBtn = document.getElementById('close-user-details-modal'); // Get the close button
+        const closeBtn = document.querySelector('#user-details-modal .close-modal'); // Get the close button
 
         modalName.textContent = `${user.firstName} ${user.lastName}`;
         modalEmail.textContent = user.email;
@@ -266,31 +273,14 @@ async function viewUserDetails(userId) {
     }
 }
 
-// Verify user
 async function verifyUser(userId) {
-    if (confirm('Are you sure you want to verify this user?')) {
-        try {
-            const token = localStorage.getItem('token');
-            const response = await fetch(`http://localhost:3000/api/users/${userId}/verify`, {
-                method: 'PUT',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to verify user');
-            }
-
-            showSuccess('User verified successfully');
-            loadUsers();
-            hideAllModals();
-        } catch (error) {
-            console.error('Error verifying user:', error);
-            showError('Failed to verify user. Please try again.');
-        }
-    }
+     try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/verify`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}`}});
+        if (!response.ok) { const err = await response.json().catch(()=>({})); throw new Error(err.message || 'Failed to verify user'); }
+        showSuccess('User verified successfully'); loadUsers();
+        const modal = document.getElementById('user-details-modal'); if (modal) modal.style.display = 'none';
+    } catch (error) { console.error('Error verifying user:', error); showError(`Failed to verify user: ${error.message}`); }
 }
 
 // Suspend/Unsuspend user
@@ -300,7 +290,7 @@ async function suspendUser(userId) {
         if (!password) return;
 
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/users/${userId}/status`, {
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/status`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -330,7 +320,7 @@ async function unsuspendUser(userId) {
         if (!password) return;
 
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/users/${userId}/status`, {
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/status`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -353,6 +343,141 @@ async function unsuspendUser(userId) {
     }
 }
 
+// --- Gig (Service) Management Functions ---
+async function loadGigs() {
+    const token = localStorage.getItem('token');
+    const gigStatusFilterEl = document.getElementById('gig-status-filter');
+    const statusFilter = gigStatusFilterEl ? gigStatusFilterEl.value : 'all';
+    let url = `${API_BASE_URL}/api/services/admin/all`; 
+    if (statusFilter !== 'all') {
+        url += `?status=${encodeURIComponent(statusFilter)}`;
+    }
+
+    try {
+        const response = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+        if (response.status === 401) { handleLogout(); return; }
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.message || 'Failed to fetch gigs');
+        }
+        const data = await response.json();
+        displayGigsAdmin(data.gigs || []);
+    } catch (error) {
+        console.error('Error loading gigs for admin:', error);
+        showError(`Failed to load gigs: ${error.message}`);
+        const tbody = document.getElementById('gigs-table-body');
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="error-message" style="text-align:center;">${error.message}</td></tr>`;
+    }
+}
+
+function displayGigsAdmin(gigs) {
+    const tbody = document.getElementById('gigs-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = ''; 
+
+    if (gigs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No gigs found matching the criteria.</td></tr>';
+        return;
+    }
+    gigs.forEach(gig => {
+        const providerName = gig.user ? `${gig.user.firstName || ''} ${gig.user.lastName || ''}`.trim() : 'Unknown';
+        const row = `
+            <tr>
+                <td>${gig.name || 'N/A'}</td>
+                <td>${providerName}</td>
+                <td>${gig.type || 'N/A'}</td>
+                <td>${gig.rate !== undefined ? gig.rate : 'N/A'}</td>
+                <td><span class="status-badge status-${(gig.status || 'unknown').toLowerCase().replace(/\s+/g, '-')}">${gig.status || 'Unknown'}</span></td>
+                <td>${new Date(gig.createdAt).toLocaleDateString()}</td>
+                <td>
+                    <button class="action-btn view-btn" onclick="viewGigDetailsAdmin('${gig._id}')">View/Manage</button>
+                </td>
+            </tr> `;
+        tbody.innerHTML += row;
+    });
+}
+
+let currentlyViewedGigAdmin = null; 
+
+window.viewGigDetailsAdmin = async function(gigId) { // Attach to window to be callable from HTML onclick
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/services/admin/details/${gigId}`, {
+             headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.message || 'Failed to fetch gig details');
+        }
+        const gig = await response.json();
+        currentlyViewedGigAdmin = gig; 
+
+        const modal = document.getElementById('gig-details-modal-admin');
+        if (!modal) return;
+        
+        document.getElementById('admin-gig-title').textContent = gig.name || 'N/A';
+        const provider = gig.user ? `${gig.user.firstName || ''} ${gig.user.lastName || ''}`.trim() : 'N/A';
+        const providerEmail = gig.user ? gig.user.email : 'N/A';
+        document.getElementById('admin-gig-provider').textContent = provider;
+        document.getElementById('admin-gig-provider-email').textContent = providerEmail;
+        document.getElementById('admin-gig-category').textContent = gig.type || 'N/A';
+        document.getElementById('admin-gig-rate').textContent = gig.rate !== undefined ? gig.rate : 'N/A';
+        document.getElementById('admin-gig-description').textContent = gig.description || 'N/A';
+        document.getElementById('admin-gig-tags').textContent = gig.tags && gig.tags.length > 0 ? gig.tags.join(', ') : 'None';
+        document.getElementById('admin-gig-current-status').textContent = gig.status || 'Unknown';
+        
+        const imagesPreviewContainer = document.getElementById('admin-gig-images-preview');
+        imagesPreviewContainer.innerHTML = '';
+        if (gig.imageUrls && gig.imageUrls.length > 0) {
+            gig.imageUrls.forEach(url => {
+                const img = document.createElement('img');
+                let fullUrl = url;
+                if (!fullUrl.startsWith('http') && fullUrl.startsWith('/')) { fullUrl = `${API_BASE_URL}${fullUrl}`; }
+                else if (!fullUrl.startsWith('http') && !fullUrl.startsWith('/')) { fullUrl = `${API_BASE_URL}/${fullUrl}`; }
+                img.src = fullUrl;
+                img.alt = "Gig Image";
+                img.style.cssText = 'max-width: 80px; max-height: 80px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; object-fit: cover;';
+                img.onerror = () => { img.alt = "Not found"; img.src="images/default-avatar.png"; }; // Fallback
+                imagesPreviewContainer.appendChild(img);
+            });
+        } else {
+            imagesPreviewContainer.textContent = 'No images provided.';
+        }
+        
+        document.getElementById('admin-gig-change-status-select').value = ""; 
+        modal.style.display = 'flex';
+    } catch (error) {
+        console.error("Error fetching admin gig details:", error);
+        showError(error.message || "Could not load gig details.");
+    }
+}
+
+const confirmGigStatusChangeBtn = document.getElementById('admin-confirm-gig-status-change');
+if (confirmGigStatusChangeBtn) {
+    confirmGigStatusChangeBtn.addEventListener('click', async () => {
+        if (!currentlyViewedGigAdmin || !currentlyViewedGigAdmin._id) {
+            showError("No gig selected, or gig data is incomplete."); return;
+        }
+        const newStatus = document.getElementById('admin-gig-change-status-select').value;
+        if (!newStatus) { showError("Please select a new status."); return; }
+
+        const token = localStorage.getItem('token');
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/services/admin/status/${currentlyViewedGigAdmin._id}`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const result = await response.json();
+            if (!response.ok) { throw new Error(result.message || "Failed to update gig status."); }
+            showSuccess(result.message || "Gig status updated!");
+            document.getElementById('gig-details-modal-admin').style.display = 'none';
+            currentlyViewedGigAdmin = null;
+            loadGigs(); 
+        } catch (error) { console.error("Error updating gig status:", error); showError(error.message); }
+    });
+}
+
 async function getAdminPassword() {
     return new Promise((resolve) => {
         // Show password modal
@@ -361,7 +486,7 @@ async function getAdminPassword() {
         const confirmPasswordBtn = document.getElementById('confirm-password-btn');
         const cancelPasswordBtn = document.getElementById('cancel-password-btn');
                 //   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv  Add onclick here!  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-        const closePasswordModal = document.getElementById('close-password-modal'); // Get the close button
+        const closePasswordModal = document.querySelector('#admin-password-modal .close-modal'); // Get the close button
         closePasswordModal.onclick = () => {
           hideAllModals();
           resolve(null);
@@ -380,7 +505,7 @@ async function getAdminPassword() {
             const token = localStorage.getItem('token');
             const user = JSON.parse(localStorage.getItem('user'));
 
-            const verifyRes = await fetch('http://localhost:3000/api/admin/verify-password', {
+            const verifyRes = await fetch(`${API_BASE_URL}/api/admin/verify-password`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: user.email, password })
@@ -399,24 +524,6 @@ async function getAdminPassword() {
             resolve(null);
         };
     });
-}
-
-// Handle search
-function handleSearch(e) {
-    const searchTerm = e.target.value.toLowerCase();
-    const rows = document.querySelectorAll('#users-table-body tr');
-
-    rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(searchTerm) ? '' : 'none';
-    });
-}
-
-// Handle logout
-function handleLogout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = 'login.html';
 }
 
 let suspendUserId = null;
@@ -439,6 +546,18 @@ function showUnsuspendModal(userId) {
     document.getElementById('unsuspend-modal').style.display = 'flex';
 }
 
+// --- Utility and Modal Functions ---
+async function handleLogout() {
+    const token = localStorage.getItem('token');
+    if (token) {
+        try {
+            await fetch(`${API_BASE_URL}/api/auth/logout`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` }});
+        } catch (error) { console.error("Error calling logout API:", error); }
+    }
+    localStorage.removeItem('token'); localStorage.removeItem('user');
+    window.location.href = 'login.html';
+}
+
 // Hide all modals
 function hideAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
@@ -450,320 +569,18 @@ function hideAllModals() {
     suspendAction = null;
 }
 
-// Function to initialize services section
-async function initializeServicesSection() {
-    // Load services on section show
-    const servicesNavItem = document.querySelector('.nav-item[data-section="services"]');
-    servicesNavItem.addEventListener('click', () => {
-        loadServices();
-    });
-
-    // Add service button
-    const addServiceBtn = document.getElementById('add-service-btn');
-    addServiceBtn.addEventListener('click', () => {
-        openAddServiceModal();
-    });
-
-    // Add service modal close button
-    const closeAddServiceModalBtn = document.getElementById('close-add-service-modal');
-    closeAddServiceModalBtn.addEventListener('click', () => {
-        closeAddServiceModal();
-    });
-
-    // Add service modal cancel button
-    const cancelAddServiceBtn = document.getElementById('cancel-add-service-btn');
-    cancelAddServiceBtn.addEventListener('click', () => {
-        closeAddServiceModal();
-    });
-
-    // Add service modal save button
-    const saveServiceBtn = document.getElementById('save-service-btn');
-    saveServiceBtn.addEventListener('click', () => {
-        saveNewService();
-    });
-
-    // Edit service modal close button
-    const closeEditServiceModalBtn = document.getElementById('close-edit-service-modal');
-    closeEditServiceModalBtn.addEventListener('click', () => {
-        closeEditServiceModal();
-    });
-
-    // Edit service modal cancel button
-    const cancelEditServiceBtn = document.getElementById('cancel-edit-service-btn');
-    cancelEditServiceBtn.addEventListener('click', () => {
-        closeEditServiceModal();
-    });
-
-    // Edit service modal save button
-    const saveEditServiceBtn = document.getElementById('save-edited-service-btn');
-    saveEditServiceBtn.addEventListener('click', () => {
-        saveEditedService();
-    });
+// Utility function for debouncing
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
 }
-
-// Function to load services from the API
-async function loadServices() {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/services', {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to fetch services');
-        }
-
-        const services = await response.json();
-        displayServices(services);
-    } catch (error) {
-        console.error('Error loading services:', error);
-        showError('Failed to load services. Please try again.');
-    }
-}
-
-// Function to display services in the table
-function displayServices(services) {
-    const tbody = document.getElementById('services-table-body');
-    tbody.innerHTML = services.map(service => `
-        <tr>
-            <td>${service.name}</td>
-            <td>${service.description}</td>
-            <td>
-                <span class="status-badge status-${service.status === 'active' ? 'active' : 'disabled'}">
-                    ${service.status}
-                </span>
-            </td>
-            <td>
-                <div class="service-actions">
-                    <button class="edit-btn" onclick="openEditServiceModal('${service._id}')">Edit</button>
-                    <button class="delete-btn" onclick="deleteService('${service._id}')">Delete</button>
-                    <button class="disable-btn" onclick="disableService('${service._id}', '${service.status}')">${service.status === 'active' ? 'Disable' : 'Enable'}</button>
-                </div>
-            </td>
-        </tr>
-    `).join('');
-}
-
-// Function to open the add service modal
-function openAddServiceModal() {
-    document.getElementById('add-service-modal').style.display = 'flex';
-}
-
-// Function to close the add service modal
-function closeAddServiceModal() {
-    document.getElementById('add-service-modal').style.display = 'none';
-    // Clear input fields
-    document.getElementById('service-name').value = '';
-    document.getElementById('service-description').value = '';
-}
-
-// Function to save a new service
-async function saveNewService() {
-    const name = document.getElementById('service-name').value;
-    const description = document.getElementById('service-description').value;
-
-    if (!name || !description) {
-        showError('Please fill in all fields.');
-        return;
-    }
-
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/services', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ name, description })
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to save service');
-        }
-
-        showSuccess('Service saved successfully');
-        closeAddServiceModal();
-        loadServices();
-    } catch (error) {
-        console.error('Error saving service:', error);
-        showError('Failed to save service. Please try again.');
-    }
-}
-
-let currentServiceId = null;
-
-// Function to open the edit service modal
-async function openEditServiceModal(serviceId) {
-    currentServiceId = serviceId;
-    document.getElementById('edit-service-modal').style.display = 'flex';
-    // Load service details
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/services/${serviceId}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to fetch service details');
-        }
-
-        const service = await response.json();
-        document.getElementById('edit-service-name').value = service.name;
-        document.getElementById('edit-service-description').value = service.description;
-        document.getElementById('edit-service-status').value = service.status;
-    } catch (error) {
-        console.error('Error loading service details:', error);
-        showError('Failed to load service details. Please try again.');
-        return;
-    }
-}
-
-// Function to close the edit service modal
-function closeEditServiceModal() {
-    document.getElementById('edit-service-modal').style.display = 'none';
-    currentServiceId = null;
-    // Clear input fields
-    document.getElementById('edit-service-name').value = '';
-    document.getElementById('edit-service-description').value = '';
-    document.getElementById('edit-service-status').value = 'active';
-}
-
-// Function to save the edited service
-async function saveEditedService() {
-    const name = document.getElementById('edit-service-name').value;
-    const description = document.getElementById('edit-service-description').value;
-    const status = document.getElementById('edit-service-status').value;
-
-    if (!name || !description || !status) {
-        showError('Please fill in all fields.');
-        return;
-    }
-
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/services/${currentServiceId}`, {
-            method: 'PUT',
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ name, description, status })
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to save edited service');
-        }
-
-        showSuccess('Service saved successfully');
-        closeEditServiceModal();
-        loadServices();
-    } catch (error) {
-        console.error('Error saving edited service:', error);
-        showError('Failed to save edited service. Please try again.');
-    }
-}
-
-// Function to delete a service
-async function disableService(serviceId, currentStatus) {
-    const newStatus = currentStatus === 'active' ? 'disabled' : 'active';
-
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/services/${serviceId}`, {
-            method: 'PUT',
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ status: newStatus })
-        });
-
-        if (!response.ok) {
-            throw new Error(`Failed to ${newStatus} service`);
-        }
-
-        showSuccess(`Service ${newStatus} successfully`);
-        loadServices();
-    } catch (error) {
-        console.error(`Error ${newStatus} service:`, error);
-        showError(`Failed to ${newStatus} service. Please try again.`);
-    }
-}
-
-// Function to initialize reports section
-async function initializeReportsSection() {
-    // Load reports on section show
-    const reportsNavItem = document.querySelector('.nav-item[data-section="reports"]');
-    reportsNavItem.addEventListener('click', () => {
-        loadReports();
-    });
-}
-
-// Function to load reports from the API
-async function loadReports() {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/reports', {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to fetch reports');
-        }
-
-        const reports = await response.json();
-        displayReports(reports);
-    } catch (error) {
-        console.error('Error loading reports:', error);
-        showError('Failed to load reports. Please try again.');
-    }
-}
-
-// Function to display reports in the table
-function displayReports(reports) {
-    const tbody = document.getElementById('reports-table-body');
-    tbody.innerHTML = reports.map(report => `
-        <tr>
-            <td>${report.reportedUser.firstName} ${report.reportedUser.lastName}</td>
-            <td>${report.reporter.firstName} ${report.reporter.lastName}</td>
-            <td>${report.reason}</td>
-            <td>${new Date(report.dateReported).toLocaleDateString()}</td>
-            <td>
-                <div class="report-actions">
-                    <button class="view-btn" onclick="viewReportDetails('${report._id}')">View</button>
-                </div>
-            </td>
-        </tr>
-    `).join('');
-}
-
-document.addEventListener('DOMContentLoaded', async () => {
-    // Check if user is admin
-    const token = localStorage.getItem('token');
-    const user = JSON.parse(localStorage.getItem('user'));
-    
-    if (!token || !user || user.role !== 'admin') {
-        window.location.href = 'login.html';
-        return;
-    }
-
-    // Set admin name in the header
-    document.querySelector('.admin-name').textContent = `${user.firstName} ${user.lastName}`;
-
-    // Initialize the admin interface
-    initializeAdminInterface();
-    loadUsers();
-    initializeServicesSection();
-    initializeReportsSection();
-    initializeSettingsSection(); // Call to initialize the settings section
-});
 
 async function initializeSettingsSection() {
     // Load users on section show
@@ -781,7 +598,7 @@ async function loadSettingsUsers() {
     try {
         const token = localStorage.getItem('token');
         const applicantStatus = document.getElementById('applicant-status-filter').value;
-        let url = 'http://localhost:3000/api/users/settings';
+        let url = `${API_BASE_URL}/api/users/settings`;
 
         if (applicantStatus !== 'all') {
             url += `?applicantStatus=${applicantStatus}`;
@@ -836,7 +653,7 @@ function displaySettingsUsers(users) {
 async function banUser(userId) {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/users/${userId}/ban`, {
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/ban`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -860,7 +677,7 @@ async function banUser(userId) {
 async function unbanUser(userId) {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:3000/api/users/${userId}/unban`, {
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/unban`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -880,74 +697,111 @@ async function unbanUser(userId) {
     }
 }
 
-// Hide all modals
-function hideAllModals() {
-    document.querySelectorAll('.modal').forEach(modal => {
-        modal.style.display = 'none';
-    });
+// User Suspend/Unsuspend Modal Logic (Needs to be set up only once)
+function setupAdminActionModals() {
+    if (window._adminActionModalSetupDone) return; // Prevent re-binding
 
-    suspendUserId = null;
-    suspendReason = '';
-    suspendAction = null;
-}
+    let suspendActionUserId = null;
+    let suspendActionReason = '';
+    let currentSuspendActionType = null; // 'suspend' or 'unsuspend'
 
-// Utility function for debouncing
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
+    // Create modals if they don't exist (from admin.html, simplified for brevity)
+    // Ensure IDs used below match your actual modal HTML (close-suspend-modal, cancel-suspend-btn, etc.)
+    // For this example, assume they are in admin.html or created like your previous complex modal code.
+
+    window.showSuspendModal = (userId) => {
+        suspendActionUserId = userId; currentSuspendActionType = 'suspend';
+        const modal = document.getElementById('suspend-modal');
+        if (modal) {
+            document.getElementById('suspend-reason').value = 'Suspicious activity';
+            document.getElementById('suspend-other-reason').style.display = 'none';
+            document.getElementById('suspend-other-reason').value = '';
+            modal.style.display = 'flex';
+        } else console.error("Suspend modal not found");
     };
-}
+    window.showUnsuspendModal = (userId) => {
+        suspendActionUserId = userId; currentSuspendActionType = 'unsuspend';
+        const modal = document.getElementById('unsuspend-modal');
+        if (modal) {
+            document.getElementById('unsuspend-note').value = '';
+            modal.style.display = 'flex';
+        } else console.error("Unsuspend modal not found");
+    };
+    
+    function hideAllActionModals() {
+        ['suspend-modal', 'unsuspend-modal', 'admin-password-modal', 'user-details-modal'].forEach(id => {
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'none';
+        });
+        suspendActionUserId = null; suspendActionReason = ''; currentSuspendActionType = null;
+    }
 
-async function getAdminPassword() {
-    return new Promise((resolve) => {
-        // Show password modal
-        document.getElementById('admin-password-modal').style.display = 'flex';
-
-        const confirmPasswordBtn = document.getElementById('confirm-password-btn');
-        const cancelPasswordBtn = document.getElementById('cancel-password-btn');
-        const closePasswordModal = document.getElementById('close-password-modal');
-        closePasswordModal.onclick = () => {
-          hideAllModals();
-          resolve(null);
-        };
-
-        const passwordInput = document.getElementById('admin-password-input');
-
-        confirmPasswordBtn.onclick = async () => {
-            const password = passwordInput.value;
-            if (!password) {
-                showError('Please enter your password.');
-                return;
-            }
-
-            // Security check: verify admin password
-            const token = localStorage.getItem('token');
-            const user = JSON.parse(localStorage.getItem('user'));
-
-            const verifyRes = await fetch('http://localhost:3000/api/admin/verify-password', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: user.email, password })
-            });
-            if (!verifyRes.ok) {
-                showError('Incorrect admin password.');
-                resolve(null);
-                return;
-            }
-            hideAllModals();
-            resolve(password);
-        };
-
-        cancelPasswordBtn.onclick = () => {
-            hideAllModals();
-            resolve(null);
-        };
-
+    document.getElementById('suspend-reason')?.addEventListener('change', function(e) {
+        const otherInput = document.getElementById('suspend-other-reason');
+        if (otherInput) otherInput.style.display = e.target.value === 'Other' ? 'block' : 'none';
+        if (e.target.value !== 'Other' && otherInput) otherInput.value = '';
     });
+
+    document.getElementById('next-suspend-btn')?.addEventListener('click', function() {
+        const reasonEl = document.getElementById('suspend-reason');
+        const otherReasonEl = document.getElementById('suspend-other-reason');
+        suspendActionReason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
+        if (currentSuspendActionType === 'suspend' && !suspendActionReason) { showError('Reason is required for suspension.'); return; }
+        hideAllActionModals();
+        const adminPassModal = document.getElementById('admin-password-modal');
+        if(adminPassModal) {
+            document.getElementById('admin-password-input').value = '';
+            adminPassModal.style.display = 'flex';
+            document.getElementById('admin-password-input').focus();
+        }
+    });
+    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function() {
+        suspendActionReason = document.getElementById('unsuspend-note').value.trim();
+        hideAllActionModals();
+        const adminPassModal = document.getElementById('admin-password-modal');
+        if(adminPassModal) {
+            document.getElementById('admin-password-input').value = '';
+            adminPassModal.style.display = 'flex';
+            document.getElementById('admin-password-input').focus();
+        }
+    });
+
+    document.getElementById('confirm-password-btn')?.addEventListener('click', async function() {
+        const password = document.getElementById('admin-password-input').value;
+        if (!password) { showError('Admin password is required.'); return; }
+        const token = localStorage.getItem('token');
+        const adminUserString = localStorage.getItem('user');
+        let adminUser = null;
+        if(adminUserString) try { adminUser = JSON.parse(adminUserString); } catch(e){showError("Admin session error."); return;}
+
+        if(!adminUser || !adminUser.email){ showError('Admin user data error. Please re-login.'); return; }
+
+                try {
+            const verifyRes = await fetch(`${API_BASE_URL}/api/auth/login`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: adminUser.email, password })
+            });
+            if (!verifyRes.ok) { showError('Incorrect admin password.'); return; }
+
+            let endpoint = `${API_BASE_URL}/api/users/${suspendActionUserId}/status`;
+            let body = {}; let successMessage = '';
+
+            if (currentSuspendActionType === 'suspend') {
+                body = { status: 'suspended', reason: suspendActionReason }; successMessage = 'User suspended.';
+            } else if (currentSuspendActionType === 'unsuspend') {
+                body = { status: 'active', note: suspendActionReason }; successMessage = 'User unsuspended.';
+            } else { showError('Invalid action type.'); return; }
+
+            const response = await fetch(endpoint, {
+                method: 'PUT', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const result = await response.json();
+            if (!response.ok) { throw new Error(result.message || `Failed to ${currentSuspendActionType} user`); }
+            showSuccess(successMessage); loadUsers();
+        } catch (error) { showError(`Operation failed: ${error.message}`);
+        } finally { hideAllActionModals(); }
+    });
+    window._adminActionModalSetupDone = true; // Set flag
 }
+// Note: CSS for .error-message and .success-message should be defined in admin.css
