@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Messages</title>
+  <link rel="stylesheet" href="css/messages.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <header>
+      <span class="material-icons">menu</span> 
+      <h1>Messages</h1>
+      <span class="material-icons">more_vert</span>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <span class="material-icons">search</span>
+      <input type="text" placeholder="Search" />
+    </div>
+
+    <!-- Message List -->
+    <main>
+      <div id="message-list" class="message-list"></div>
+    </main>
+
+    <!-- Conversation View (hidden by default) -->
+    <div id="conversation-view" style="display:none; flex-direction:column; height:100vh;">
+      <div class="conversation-header">
+        <span class="material-icons back-arrow" id="back-btn">arrow_back</span>
+        <img id="conv-avatar" class="avatar" src="" alt="" />
+        <span id="conv-name" class="conv-name"></span>
+      </div>
+      <div id="conversation-messages" class="conversation-messages"></div>
+      <div class="conversation-input">
+        <span class="material-icons">add</span>
+        <input type="text" id="chat-input" placeholder="Type a message..." />
+        <span class="material-icons">sentiment_satisfied_alt</span>
+        <span class="material-icons" id="send-btn" style="cursor:pointer;">send</span>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+  <a href="index.html"><span class="material-icons">home</span></a>
+  <span class="material-icons active">mail</span>
+  <a href="orders_client.html"><span class="material-icons">assignment</span></a>
+  <a href="signup.html"><span class="material-icons">person</span></a>
+</nav>
+  </div>
+
+  <script>
+const currentUserId = localStorage.getItem('userId'); // Set this after login
+const otherUserId = 'PUT_THE_OTHER_USER_ID_HERE'; // Set this based on the selected conversation
+
+const messageList = document.getElementById("message-list");
+const conversationView = document.getElementById("conversation-view");
+const conversationMessages = document.getElementById("conversation-messages");
+const backBtn = document.getElementById("back-btn");
+const convAvatar = document.getElementById("conv-avatar");
+const convName = document.getElementById("conv-name");
+
+// Load conversation messages
+function loadConversation() {
+  fetch(`/api/messages?user1=${currentUserId}&user2=${otherUserId}`)
+    .then(res => res.json())
+    .then(messages => {
+      conversationMessages.innerHTML = '';
+      messages.forEach(msg => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = msg.text;
+        bubble.style.alignSelf = msg.senderId === currentUserId ? 'flex-end' : 'flex-start';
+        conversationMessages.appendChild(bubble);
+
+        const time = document.createElement('div');
+        time.className = 'bubble-time';
+        time.textContent = new Date(msg.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        conversationMessages.appendChild(time);
+      });
+      conversationMessages.scrollTop = conversationMessages.scrollHeight;
+    })
+    .catch(err => {
+      conversationMessages.innerHTML = "<p style='color: red; text-align: center;'>Failed to load conversation.</p>";
+    });
+}
+
+// Send a new message
+function sendMessage() {
+  const chatInput = document.getElementById("chat-input");
+  const text = chatInput.value.trim();
+  if (text) {
+    fetch('/api/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        senderId: currentUserId,
+        receiverId: otherUserId,
+        text
+      })
+    })
+    .then(res => res.json())
+    .then(() => {
+      chatInput.value = '';
+      loadConversation();
+    });
+  }
+}
+
+document.getElementById("send-btn").addEventListener('click', sendMessage);
+document.getElementById("chat-input").addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') sendMessage();
+});
+
+// Back button to return to message list
+backBtn.addEventListener('click', () => {
+  conversationView.style.display = 'none';
+  document.querySelector('main').style.display = 'block';
+});
+
+// You can call loadConversation() when a conversation is selected
+</script>
+</body>
+</html>
