@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account - Tasker - TUP GrayHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" /> <!-- Global styles -->
+    <link rel="stylesheet" href="css/account_tasker.css" /> <!-- Will use styles from your account_user.css -->
+    <script src="js/script.js" defer></script>
+    <script src="js/account_tasker.js" defer></script>
+</head>
+<body>
+    <div class="page-wrapper"> <!-- Matching your account_user.html -->
+        <header class="main-header"> <!-- Matching your account_user.html -->
+            <h1>TUP GrayHub</h1>
+            <div class="desktop-nav-icons">
+                 <a href="index.html" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+                <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
+                <a href="#" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
+                <a href="orders_taskers.html" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a> <!-- Link to tasker orders -->
+                <a href="account_tasker.html" aria-label="Profile" class="active"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </header>
+
+        <main class="profile-page-layout"> <!-- Matching your account_user.html -->
+            <!-- Row 1: Profile Summary -->
+            <div class="profile-card profile-summary-card">
+                <div class="profile-banner-image"></div>
+                <div class="profile-picture-wrapper">
+                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Tasker Profile Picture" class="profile-picture" id="taskerProfilePic">
+                    <button class="edit-profile-pic-btn" aria-label="Edit profile picture">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                </div>
+                <h2 class="user-name-display" id="taskerName">Michael Cruz</h2> <!-- Tasker Name -->
+            </div>
+
+            <!-- Row 2: Contact Information -->
+            <div class="profile-card contact-info-card">
+                <h3 class="card-title">Contact Information</h3>
+                <div class="info-item">
+                    <span class="info-label">Phone Number</span>
+                    <span class="info-value" id="taskerPhoneNumber">0923-456-7890 <i class="fas fa-phone-alt fa-xs"></i></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email Address</span>
+                    <span class="info-value" id="taskerEmailAddress">michael.c@example.com <i class="fas fa-envelope fa-xs"></i></span>
+                </div>
+                <button class="btn btn-edit-contact">Edit Contact Info</button>
+            </div>
+
+            <!-- Row 3: My Account (Left) - Tasker Specific -->
+            <div class="profile-card menu-card my-account-card">
+                <h3 class="card-title">My Account</h3>
+                <ul>
+                    <li><a href="#" class="menu-link">
+                        <i class="fas fa-star menu-icon"></i> My Reviews
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                    <li><a href="#" class="menu-link"> <!-- My Services -->
+                        <i class="fas fa-tools menu-icon"></i> My Services
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                     <li><a href="#" class="menu-link"> <!-- Earnings -->
+                        <i class="fas fa-wallet menu-icon"></i> Earnings
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                    <li><a href="#" class="menu-link">
+                        <i class="fas fa-key menu-icon"></i> Change Password
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Row 3: General (Right) -->
+            <div class="profile-card menu-card general-card">
+                <h3 class="card-title">General</h3>
+                <ul>
+                    <li><a href="#" class="menu-link">
+                        <i class="fas fa-question-circle menu-icon"></i> Customer Support
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                    <li><a href="#" class="menu-link">
+                        <i class="fas fa-file-contract menu-icon"></i> Terms of Use
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                    <li><a href="#" class="menu-link">
+                        <i class="fas fa-user-shield menu-icon"></i> Privacy Policy
+                        <i class="fas fa-chevron-right arrow-icon"></i>
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Row 4: Opportunities - REMOVED FOR TASKER -->
+            <!--
+            <div class="profile-card menu-card opportunities-card">
+                <h3 class="card-title">Opportunities</h3>
+                ...
+            </div>
+            -->
+            <!-- To maintain the grid structure if needed, or adjust CSS grid-template-areas -->
+            <!-- For simplicity, if Opportunities is removed, adjust grid-template-areas in CSS -->
+
+
+            <!-- Row 5: Logout Button -->
+            <div class="logout-button-container">
+                <button class="btn btn-logout" id="logoutButton">
+                    <i class="fas fa-sign-out-alt"></i> Logout Account
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals (Logout, Edit Contact) - Identical structure to account_user.html -->
+    <div class="modal-overlay hidden" id="logoutConfirmModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Logout</h2>
+            <p class="modal-description">Are you sure you want to logout?</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="logoutCancelBtn">Cancel</button>
+                <button class="btn-modal btn-modal-confirm btn-logout-confirm" id="logoutConfirmBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay hidden" id="editContactModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Edit Contact Information</h2>
+            <form id="editContactForm">
+                <div class="form-group">
+                    <label for="editPhoneNumber">Phone Number:</label>
+                    <input type="tel" id="editPhoneNumber" name="phoneNumber" value="0923-456-7890">
+                </div>
+                <div class="form-group">
+                    <label for="editEmailAddress">Email Address:</label>
+                    <input type="email" id="editEmailAddress" name="emailAddress" value="michael.c@example.com">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal btn-modal-cancel" id="editContactCancelBtn">Cancel</button>
+                    <button type="submit" class="btn-modal btn-modal-confirm">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

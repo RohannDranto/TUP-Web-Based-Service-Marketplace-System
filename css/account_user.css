@@ -1,0 +1,307 @@
+/* css/account_user.css - Corrected Header */
+:root {
+    --theme-color: #8D2828; /* Maroon from profile cards */
+    --header-bg-color: #800000; /* Maroon from your orders_client header (assuming this is --primary-color) */
+    --header-text-color: #ffffff;
+    /* ... other variables from the previous correct version ... */
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --bg-main: #f0f2f5;
+    --bg-card: #FFFFFF;
+    --border-color-soft: #e9ecef;
+    --border-radius-card: 10px;
+    --border-radius-button: 6px;
+    --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.06);
+    --input-border-color: #ced4da;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* CORRECTED HEADER STYLES - To match orders_client.html / orders_taskers.html header */
+.main-header {
+    background-color: var(--header-bg-color); /* Use consistent header color */
+    color: var(--header-text-color);
+    padding: 15px 25px; /* Adjust padding to match other headers */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky; /* Or fixed, depending on your preference */
+    top: 0;
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+.main-header h1 {
+    font-size: 1.6rem; /* Adjust to match other headers */
+    margin: 0;
+    font-weight: 700; /* Adjust to match other headers */
+}
+
+.main-header .desktop-nav-icons { /* Assuming this class is used for the icons */
+    display: flex;
+    gap: 20px; /* Adjust gap to match other headers */
+}
+
+.main-header .desktop-nav-icons a {
+    color: var(--header-text-color);
+    font-size: 1.2rem; /* Adjust to match other headers */
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+.main-header .desktop-nav-icons a:hover,
+.main-header .desktop-nav-icons a.active {
+    opacity: 1;
+}
+.profile-page-layout {
+    max-width: 1000px; /* Max width from reference seems around this */
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns for the third row */
+    /* Define grid template areas based on the new understanding */
+    grid-template-areas:
+        "profile-summary profile-summary"   /* Row 1 */
+        "contact-info    contact-info"      /* Row 2 */
+        "my-account      general"           /* Row 3 */
+        "opportunities   opportunities"     /* Row 4 */
+        "logout          logout";            /* Row 5 */
+    gap: 20px;
+}
+
+/* Assign grid areas to the direct children of profile-page-layout */
+.profile-summary-card { grid-area: profile-summary; }
+.contact-info-card { grid-area: contact-info; }
+.my-account-card { grid-area: my-account; }
+.general-card { grid-area: general; }
+.opportunities-card { grid-area: opportunities; }
+.logout-button-container { grid-area: logout; text-align: center; margin-top: 10px; }
+
+
+.profile-card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-card);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+}
+
+.profile-summary-card {
+    text-align: center;
+    position: relative;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 260px;
+}
+
+.profile-banner-image {
+    background-color: var(--theme-color);
+    height: 90px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top-left-radius: var(--border-radius-card);
+    border-top-right-radius: var(--border-radius-card);
+}
+
+.profile-picture-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    border: 4px solid var(--bg-card);
+    background-color: var(--bg-main);
+    z-index: 1;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+.profile-picture { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.edit-profile-pic-btn {
+    position: absolute; bottom: -4px; right: -4px; background-color: var(--theme-color);
+    color: white; border: 2px solid white; border-radius: 50%; width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+    cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.user-name-display { font-size: 1.4rem; font-weight: 600; margin: 0; color: var(--text-primary); }
+
+.card-title {
+    font-size: 1.05rem; font-weight: 600; margin-top: 0; margin-bottom: 18px;
+    color: var(--text-primary); padding-bottom: 8px; border-bottom: 1px solid var(--border-color-soft);
+}
+
+.contact-info-card .info-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border-color-soft); font-size: 0.85rem;
+}
+.contact-info-card .info-item:last-of-type { border-bottom: none; margin-bottom: 15px; }
+.contact-info-card .info-label { color: var(--text-secondary); }
+.contact-info-card .info-value { color: var(--text-primary); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.contact-info-card .info-value .fa-xs { color: var(--text-secondary); }
+
+.btn-edit-contact {
+    background-color: transparent; color: var(--theme-color); border: 1px solid var(--theme-color);
+    padding: 7px 15px; border-radius: var(--border-radius-button); font-weight: 500;
+    font-size: 0.85rem; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+    display: inline-block; margin-top: 10px;
+}
+.btn-edit-contact:hover { background-color: var(--theme-color); color: white; }
+
+.menu-card ul { list-style: none; padding: 0; margin: 0; }
+.menu-card .menu-link {
+    display: flex; align-items: center; padding: 10px 0px; text-decoration: none;
+    color: var(--text-light); border-bottom: 1px solid var(--border-color-soft);
+    transition: color 0.2s ease; font-weight: 500; font-size: 0.9rem;
+}
+.menu-card li:last-child .menu-link { border-bottom: none; }
+.menu-card .menu-link:hover { color: var(--theme-color); }
+.menu-card .menu-link:hover .menu-icon, .menu-card .menu-link:hover .arrow-icon { color: var(--theme-color); }
+.menu-icon { font-size: 0.9rem; width: 20px; margin-right: 10px; color: var(--text-secondary); text-align: center; }
+.menu-link .apply-tasker-icon, .menu-link .apply-tasker-text { color: var(--theme-color); font-weight: 600; }
+.menu-link .arrow-icon { margin-left: auto; font-size: 0.75rem; color: var(--text-secondary); }
+
+.btn-logout {
+    background-color: var(--theme-color); color: white; border: none; padding: 9px 22px;
+    border-radius: var(--border-radius-button); font-weight: 500; font-size: 0.9rem;
+    cursor: pointer; transition: background-color 0.2s ease; display: inline-flex;
+    align-items: center; gap: 8px;
+}
+.btn-logout:hover { background-color: var(--theme-color-dark); }
+
+/* Modal Styles - (Copied and verified from previous version) */
+/* Modal Styles - Ensure these are present and correct */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65); /* Semi-transparent background */
+    display: flex; /* Enables centering */
+    align-items: center; /* Vertical centering */
+    justify-content: center; /* Horizontal centering */
+    z-index: 1050; /* High z-index to be on top */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s; /* Smooth fade */
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 25px 30px;
+    border-radius: var(--border-radius-card, 10px); /* Use card radius or a specific modal radius */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    text-align: center; /* Center text inside modal, can be overridden */
+    max-width: 400px; /* Max width for the modal popup */
+    width: 100%;
+    transform: translateY(-20px) scale(0.95); /* Initial state for animation */
+    opacity: 0; /* Initial state for animation */
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.modal-overlay.visible .modal-content {
+    transform: translateY(0) scale(1); /* Final state for animation */
+    opacity: 1; /* Final state for animation */
+}
+
+.modal-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary, #212529);
+    margin-top: 0;
+    margin-bottom: 15px; /* Space below title */
+    text-align: center;
+}
+
+.modal-description {
+    font-size: 1rem;
+    color: var(--text-secondary, #6c757d);
+    line-height: 1.6;
+    margin-bottom: 25px; /* Space below description */
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center; /* Center buttons for simple confirm/cancel */
+    /* or justify-content: flex-end; for right-aligned buttons */
+    gap: 15px; /* Space between buttons */
+    margin-top: 20px;
+}
+
+.btn-modal {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius-button, 6px);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    min-width: 100px; /* Ensure buttons have some minimum width */
+}
+
+.btn-modal-cancel {
+    background-color: #6c757d; /* Grey for cancel */
+    color: white;
+}
+.btn-modal-cancel:hover {
+    background-color: #5a6268;
+}
+
+.btn-modal-confirm.btn-logout-confirm { /* Specific for logout confirm button */
+    background-color: #dc3545; /* Red for logout action */
+    color: white;
+}
+.btn-modal-confirm.btn-logout-confirm:hover {
+    background-color: #c82333; /* Darker red */
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+
+/* Responsive adjustments for the layout */
+@media (max-width: 767px) { /* Mobile: Stack everything */
+    .profile-page-layout {
+        grid-template-columns: 1fr; /* Single column for all items */
+        grid-template-areas:
+            "profile-summary"
+            "contact-info"
+            "my-account"
+            "general"
+            "opportunities"
+            "logout";
+        margin: 20px 15px;
+        padding: 0;
+    }
+    .main-app-header { padding: 10px 15px; }
+    .header-brand h1 { font-size: 1.2rem; }
+    .header-nav-icons { gap: 15px; }
+    .header-nav-icons a { font-size: 1.1rem; }
+    .profile-card { padding: 15px; }
+    /* ... other mobile specific refinements from previous CSS can be re-added here if needed ... */
+}

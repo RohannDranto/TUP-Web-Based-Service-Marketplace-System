@@ -292,6 +292,62 @@
 }
 .btn-modal:active { transform: scale(0.97); }
 
+/* ==================== Success Modal Specific Styles ==================== */
+.modal-content.success-modal-content {
+    max-width: 340px; /* Adjusted for a slightly more compact look */
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.success-icon-container {
+    width: 70px; /* Adjusted size */
+    height: 70px;
+    /* The color from the image is a bit brighter red than --order-accent-color */
+    /* You can use --order-danger-color or a new specific color if needed */
+    background-color: var(--order-accent-color); /* Or #D8433C if you want closer to image */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.success-icon-container .fas.fa-check {
+    color: white;
+    font-size: 2.2rem; /* Adjusted size */
+    font-weight: bold;
+}
+
+.modal-title.success-title {
+    font-size: 1.5rem; /* Adjusted */
+    font-weight: 700; /* Ensure it's bold */
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-description.success-description {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.btn-modal.btn-modal-ok {
+    background-color: var(--order-accent-color); /* Or #D8433C */
+    color: var(--status-button-text-color);
+    width: 100%;
+    max-width: 180px; /* Button width */
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-weight: 600;
+    /* border-radius is already var(--modal-button-border-radius) */
+}
+.btn-modal.btn-modal-ok:hover {
+    background-color: var(--order-accent-color-dark); /* Or a darker shade of #D8433C */
+}
+
 /* ==================== Invoice Modal Styles (Refined) ==================== */
 .modal-overlay.visible .invoice-modal-content { /* Apply only when modal is visible */
     max-width: 380px; /* Optimized for mobile-first view, can be wider for desktop via media query */

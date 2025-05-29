@@ -17,10 +17,11 @@
     <header class="main-header">
         <h1>TUP GrayHub</h1>
         <div class="desktop-nav-icons">
+            
             <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
             <a href="#" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
-            <a href="#" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a>
-            <a href="#" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+             <a href="orders_client.html" aria-label="Orders" class="active"><i class="fa-solid fa-clipboard-list"></i></a>
+             <a href="account_user.html" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
         </div>
     </header>
 
@@ -29,15 +30,17 @@
         <nav class="order-tabs">
             <a href="#" class="tab-item active" data-category="all">All</a>
             <a href="#" class="tab-item" data-category="active">Active</a>
-            <a href="#" class="tab-item" data-category="pending">Pending</a>
             <a href="#" class="tab-item" data-category="completed">Completed</a>
             <a href="#" class="tab-item" data-category="cancelled">Cancelled</a>
         </nav>
 
-        <section class="order-content">
-            <div class="empty-orders-message hidden">
-                <div class="empty-orders-icon-container"><i class="fa-solid fa-list-check"></i></div>
-                <p class="empty-orders-text">No orders placed yet.</p>
+         <section class="order-content">
+            <div class="empty-orders-message hidden"> <!-- Initial state: hidden -->
+                <div class="empty-orders-icon-container">
+                    <i class="fa-solid fa-list-check"></i> <!-- You can change this icon if desired -->
+                </div>
+                <p class="empty-orders-text">You haven't made any orders yet.</p>
+                <button class="btn btn-order-now hidden">Order Now</button> <!-- NEW BUTTON, initially hidden -->
             </div>
 
             <div class="order-list">
@@ -83,51 +86,55 @@
                     <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
                 </div>
 
-                <!-- === Example Client Order Card 2 (Pending) === -->
+              <!-- === Example Client Order Card 2 (NOW ACTIVE) === -->
                 <div class="order-card"
                      data-id="clientOrder2"
-                     data-status="pending"
+                     data-status="active"
                      data-service="Tutoring - Math"
                      data-total-amount="₱350.00"
                      data-category-type="Academic Support"
                      data-payment-method="Cash"
-                     data-payment-status="Pending Payment"
                      data-tasker-name="Maria Clara"
                      data-tasker-phone="09587621877"
-                     data-tasker-image="https://via.placeholder.com/150/ffc107/000000?text=MC"
+                     data-tasker-image="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop&crop=faces"
                      data-date="28-April-2024, Sunday"
                      data-time="10:00 AM"
-                     data-hours-worked="1.0"
+                     data-hours-worked="1.0" 
                      data-rate-per-hour="350.00"
                      data-other-expenses="0.00">
+                    
+                    <!-- THIS IS THE VISIBLE CONTENT SECTION -->
                     <div class="card-main-content">
-                        <div class="service-provider-image-container"><img src="https://via.placeholder.com/150/ffc107/000000?text=MC" alt="Maria Clara Profile Picture"></div>
+                        <div class="service-provider-image-container">
+                            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop&crop=faces" alt="Maria Clara Profile Picture">
+                        </div>
                         <div class="service-provider-details-text">
-                            <p class="service-provider-label">Service Provider</p><h3 class="service-provider-name">Maria Clara</h3><p class="service-provider-phone">09587621877</p>
+                            <p class="service-provider-label">Service Provider</p>
+                            <h3 class="service-provider-name">Maria Clara</h3>
+                            <p class="service-provider-phone">09587621877</p>
                             <div class="booking-details">
-                                <div class="detail-item"><p class="detail-label">Date</p><p class="detail-value">28-April-2024, Sunday</p></div>
-                                <div class="detail-item"><p class="detail-label">Time</p><p class="detail-value">10:00 AM</p></div>
+                                <div class="detail-item">
+                                    <p class="detail-label">Date</p>
+                                    <p class="detail-value">28-April-2024, Sunday</p>
+                                </div>
+                                <div class="detail-item">
+                                    <p class="detail-label">Time</p>
+                                    <p class="detail-value">10:00 AM</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <button class="status-button pending">Pending</button>
+                    <!-- END OF VISIBLE CONTENT SECTION -->
+
+                    <button class="status-button active">Active</button>
                     <i class="fa-solid fa-xmark close-icon"></i>
+                    
                     <div class="order-details-expanded">
-                        <div class="job-details-pending">
-                            <div class="detail-group">
-                                <div class="detail-line"><span class="jdp-label">Service Provider</span><span class="jdp-value">Maria Clara</span></div>
-                                <div class="detail-line"><span class="jdp-label">Services</span><span class="jdp-value">Tutoring - Math</span></div>
-                                <div class="detail-line"><span class="jdp-label">Category</span><span class="jdp-value">Academic Support</span></div>
-                                <div class="detail-line"><span class="jdp-label">Date & Time</span><span class="jdp-value">28-April-2024 | 10:00 AM</span></div>
-                            </div>
-                            <div class="detail-group">
-                                <h4 class="details-section-title payment-title">Payment Method</h4>
-                                <div class="detail-line"><span class="jdp-label">Method</span><span class="jdp-value">Cash</span></div>
-                                <div class="detail-line"><span class="jdp-label">Status</span><span class="jdp-value payment-status-pending">Pending Payment</span></div>
-                            </div>
-                        </div>
-                        <div class="action-buttons pending-actions">
-                            <button class="btn btn-secondary-custom" data-action="close-expanded">Back</button>
+                        <h4 class="details-section-title">Price Detail</h4>
+                        <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">Tutoring - Math</span></div>
+                        <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱350.00</span></div>
+                        <div class="action-buttons">
+                            <button class="btn btn-outline-danger btn-cancel-booking">Cancel Booking</button>
                             <button class="btn btn-primary btn-message-provider">Message Provider</button>
                         </div>
                     </div>
@@ -135,7 +142,7 @@
                 </div>
 
                 <!-- === Example Client Order Card 3 (Completed) === -->
-                <div class="order-card"
+                 <div class="order-card"
                      data-id="clientOrder3"
                      data-status="completed"
                      data-service="Logo Design"
@@ -144,14 +151,15 @@
                      data-payment-method="Bank Transfer"
                      data-tasker-name="Andres Bonifacio"
                      data-tasker-phone="09987654321"
-                     data-tasker-image="https://via.placeholder.com/150/4caf50/ffffff?text=AB"
+                     data-tasker-image="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop&crop=faces"
                      data-date="01-May-2024, Wednesday"
                      data-time="11:00 AM"
                      data-hours-worked="5.0"
                      data-rate-per-hour="240.00"
-                     data-other-expenses="0.00">
+                     data-other-expenses="0.00"
+                     data-job-confirmed="false"> <!-- Added for state tracking -->
                     <div class="card-main-content">
-                        <div class="service-provider-image-container"><img src="https://via.placeholder.com/150/4caf50/ffffff?text=AB" alt="Andres Bonifacio Profile Picture"></div>
+                        <div class="service-provider-image-container"><img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop&crop=faces" alt="Andres Bonifacio Profile Picture"></div>
                         <div class="service-provider-details-text">
                             <p class="service-provider-label">Service Provider</p><h3 class="service-provider-name">Andres Bonifacio</h3><p class="service-provider-phone">09987654321</p>
                             <div class="booking-details">
@@ -163,15 +171,15 @@
                     <button class="status-button completed">Completed</button>
                     <i class="fa-solid fa-xmark close-icon"></i>
                     <div class="order-details-expanded">
-                        <div class="job-details-completed-view">
+                        <div class="job-details-completed-view"> <!-- This outer div might be redundant if we replace innerHTML of action-buttons parent -->
                             <h4 class="details-section-title">Price Detail</h4>
                             <div class="price-detail-item"><span class="price-label">Hours of Worked</span><span class="price-value">5.00</span></div>
                             <div class="price-detail-item"><span class="price-label">Rate per hour</span><span class="price-value">₱240.00</span></div>
                             <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱1200.00</span></div>
+                            <!-- MODIFIED INITIAL BUTTONS FOR COMPLETED ORDERS -->
                             <div class="action-buttons completed-actions">
-                                <button class="btn btn-outline-primary btn-check-invoice">Check Invoice</button>
                                 <button class="btn btn-primary btn-message-provider">Message</button>
-                                <button class="btn btn-primary btn-rate-service">Rate Service</button>
+                                <button class="btn btn-primary btn-job-confirm">Job Confirm</button>
                             </div>
                         </div>
                     </div>
@@ -188,14 +196,14 @@
                      data-payment-method="Cash"
                      data-tasker-name="Jose Rizal"
                      data-tasker-phone="09112233445"
-                     data-tasker-image="https://via.placeholder.com/150/f44336/ffffff?text=JR"
+                     data-tasker-image="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop&crop=faces"
                      data-date="10-June-2024, Monday"
                      data-time="2:00 PM"
                      data-hours-worked="3.0"
                      data-rate-per-hour="250.00"
                      data-other-expenses="50.00">
                     <div class="card-main-content">
-                        <div class="service-provider-image-container"><img src="https://via.placeholder.com/150/f44336/ffffff?text=JR" alt="Jose Rizal Profile Picture"></div>
+                        <div class="service-provider-image-container"><img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop&crop=faces" alt="Jose Rizal Profile Picture"></div>
                         <div class="service-provider-details-text">
                             <p class="service-provider-label">Service Provider</p><h3 class="service-provider-name">Jose Rizal</h3><p class="service-provider-phone">09112233445</p>
                             <div class="booking-details">
@@ -211,12 +219,12 @@
                          <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">Architectural Sketch</span></div>
                          <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱800.00</span></div>
                          <div class="action-buttons">
-                            <button class="btn btn-secondary" disabled>View Details</button>
+                            <button class="btn btn-outline-primary btn-book-again">Book Again</button>
+                            <button class="btn btn-primary btn-message-provider">Message Provider</button>
                         </div>
                     </div>
                     <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
                 </div>
-            </div>
         </section>
     </main>
 
@@ -289,5 +297,32 @@
         </div>
     </div>
 
+
+    <div class="modal-overlay hidden" id="clientCancellationSuccessModal"> <!-- Note: Unique ID -->
+        <div class="modal-content success-modal-content">
+            <div class="success-icon-container">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="modal-title success-title">Order Cancellation Successful!</h2> <!-- Slightly different title -->
+            <p class="modal-description success-description">Your order has been cancelled and the service provider will be notified.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-ok" id="clientCancellationSuccessOkBtn">OK</button> <!-- Note: Unique ID -->
+            </div>
+        </div>
+    </div>
+
+ <!-- NEW MODAL: Job Confirmation -->
+    <div class="modal-overlay hidden" id="jobConfirmationModal">
+        <div class="modal-content"> <!-- Standard modal content class -->
+            <h2 class="modal-title">Job Confirmation</h2>
+            <p class="modal-description">Please confirm that the service has been completed to your satisfaction and payment has been settled as per your agreement with the provider.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="jobConfirmModalCancelBtn">Cancel</button>
+                <button class="btn-modal btn-modal-confirm" id="jobConfirmModalConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
+

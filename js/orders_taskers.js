@@ -1,4 +1,4 @@
-// js/orders.js
+// js/orders_taskers.js
 document.addEventListener('DOMContentLoaded', () => {
     // --- DOM Element Selections ---
     const orderTabs = document.querySelectorAll('.order-tabs .tab-item');
@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Modal Elements - IDs should match your HTML
     const startJobModal = document.getElementById('startJobModal');
-    const modalCancelBtnStart = document.getElementById('modalCancelBtnStart'); // CORRECTED ID
+    const modalCancelBtnStart = document.getElementById('modalCancelBtnStart');
     const modalConfirmStartBtn = document.getElementById('modalConfirmStartBtn');
 
     const cancelBookingModal = document.getElementById('cancelBookingModal');
-    const modalBackBtnCancel = document.getElementById('modalBackBtnCancel'); // CORRECTED ID
+    const modalBackBtnCancel = document.getElementById('modalBackBtnCancel');
     const modalConfirmCancelBtn = document.getElementById('modalConfirmCancelBtn');
 
     const serviceCompleteModal = document.getElementById('serviceCompleteModal');
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Spans for dynamic data in invoice
     const invService = document.getElementById('invService');
     const invCategory = document.getElementById('invCategory');
-    const invServiceProvider = document.getElementById('invServiceProvider');
+    const invServiceProvider = document.getElementById('invServiceProvider'); // Remember to populate this correctly
     const invDateTime = document.getElementById('invDateTime');
     const invHoursWorked = document.getElementById('invHoursWorked');
     const invRatePerHour = document.getElementById('invRatePerHour');
@@ -32,6 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const invSubtotal = document.getElementById('invSubtotal');
     const invOtherExpenses = document.getElementById('invOtherExpenses');
     const invGrandTotal = document.getElementById('invGrandTotal');
+
+    // New Modal: Cancellation Success
+    const cancellationSuccessModal = document.getElementById('cancellationSuccessModal');
+    const cancellationSuccessOkBtn = document.getElementById('cancellationSuccessOkBtn');
 
     // Optional: Toggle for pricing details in invoice
     const pricingHeader = document.querySelector('.pricing-details-section .pricing-header');
@@ -61,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.warn("Attempted to open a non-existent modal.");
             return;
         }
-        currentCardContext = cardElement;
+        currentCardContext = cardElement; // Can be null if modal doesn't need a card context
         modalElement.classList.remove('hidden');
         setTimeout(() => modalElement.classList.add('visible'), 10);
     }
@@ -72,7 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         modalElement.classList.remove('visible');
-        currentCardContext = null;
+        // Only nullify currentCardContext if the modal being closed is not the success modal
+        // Or, more generally, if the context was set (i.e., not already null)
+        if (currentCardContext && modalElement !== cancellationSuccessModal) {
+            currentCardContext = null;
+        }
     }
 
     // --- Tab Filtering and Display Logic ---
@@ -85,25 +93,23 @@ document.addEventListener('DOMContentLoaded', () => {
         let cardsArray = Array.from(allOrderCardsNodeList);
         let visibleCardsCount = 0;
 
-        let cardsToProcess = cardsArray.filter(card => {
-            if (category === 'all') return true;
-            return card.dataset.status === category;
-        });
-
-        if (category === 'all' && cardsToProcess.length > 0) {
-            cardsToProcess.sort((cardA, cardB) => {
+        // Sorting logic for 'all' tab
+        if (category === 'all' && cardsArray.length > 0) {
+            cardsArray.sort((cardA, cardB) => {
                 const dateA = parseDateFromCard(cardA);
                 const dateB = parseDateFromCard(cardB);
                 if (!dateA && !dateB) return 0;
-                if (!dateA) return 1;
+                if (!dateA) return 1; // Push cards with unparseable dates to the end
                 if (!dateB) return -1;
-                return dateA - dateB;
+                return dateA - dateB; // Sort by date ascending
             });
+            // Re-append sorted cards to the DOM for the 'all' tab
             allOrderCardsNodeList.forEach(card => card.remove());
-            cardsToProcess.forEach(card => orderList.appendChild(card));
+            cardsArray.forEach(card => orderList.appendChild(card));
         }
 
-        const currentCardsInDOM = orderList.querySelectorAll('.order-card');
+        // Filter visibility based on category
+        const currentCardsInDOM = orderList.querySelectorAll('.order-card'); // Get cards again if sorted
         currentCardsInDOM.forEach(card => {
             const cardStatus = card.dataset.status;
             let showCard = (category === 'all') || (cardStatus === category);
@@ -194,11 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
                 }
                 const activeFilter = document.querySelector('.order-tabs .tab-item.active')?.dataset.category;
-                if (activeFilter && activeFilter !== 'all' && activeFilter !== 'pending') {
-                     filterAndDisplayOrders(activeFilter);
-                } else if (activeFilter === 'pending') {
-                    filterAndDisplayOrders('pending');
-                }
+                filterAndDisplayOrders(activeFilter || 'all'); // Refresh current filter
             }
             closeModal(startJobModal);
         });
@@ -210,33 +212,68 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- "Cancel Booking" Modal Logic ---
     if (cancelBookingModal && modalBackBtnCancel && modalConfirmCancelBtn) {
         modalBackBtnCancel.addEventListener('click', () => closeModal(cancelBookingModal));
+
         modalConfirmCancelBtn.addEventListener('click', () => {
-            if (currentCardContext) {
-                console.log("Confirmed: Cancelling booking for card:", currentCardContext.dataset.id || 'Unknown ID');
-                const statusBtn = currentCardContext.querySelector('.status-button');
+            const cardToUpdate = currentCardContext; // Store context before it's nulled by closeModal
+
+            if (cardToUpdate) {
+                console.log("Confirmed: Cancelling booking for card:", cardToUpdate.dataset.id || 'Unknown ID');
+
+                // 1. Update the card's appearance and data
+                const statusBtn = cardToUpdate.querySelector('.status-button');
                 if (statusBtn) {
                     statusBtn.textContent = 'Cancelled';
                     statusBtn.className = 'status-button cancelled';
                 }
-                currentCardContext.dataset.status = 'cancelled';
-                currentCardContext.querySelectorAll('.action-buttons .btn').forEach(b => b.disabled = true);
+                cardToUpdate.dataset.status = 'cancelled';
 
-                if (currentCardContext.classList.contains('expanded')) {
-                    currentCardContext.classList.remove('expanded');
-                    currentCardContext.querySelector('.toggle-details-icon')?.classList.remove('rotated');
+                // Update the expanded details section to reflect cancellation
+                const expandedDetails = cardToUpdate.querySelector('.order-details-expanded');
+                if (expandedDetails) {
+                    const serviceName = cardToUpdate.dataset.service || 'N/A';
+                    const totalAmount = cardToUpdate.dataset.totalAmount || 'N/A';
+                    // MODIFIED INNERHTML FOR CANCELLED STATE
+                    expandedDetails.innerHTML = `
+                        <h4 class="details-section-title">Price Detail</h4>
+                        <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">${serviceName}</span></div>
+                        <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">${totalAmount}</span></div>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-message-customer">Message Customer</button>
+                        </div>
+                    `;
                 }
+
+                if (cardToUpdate.classList.contains('expanded')) {
+                    cardToUpdate.querySelector('.toggle-details-icon')?.classList.remove('rotated');
+                }
+
+                closeModal(cancelBookingModal); // This will set currentCardContext to null
+
                 const activeFilter = document.querySelector('.order-tabs .tab-item.active')?.dataset.category;
-                 if (activeFilter && activeFilter !== 'all' && activeFilter !== 'cancelled') {
-                     filterAndDisplayOrders(activeFilter);
-                } else if (activeFilter === 'cancelled') {
-                    filterAndDisplayOrders('cancelled');
+                filterAndDisplayOrders(activeFilter || 'all'); // Refresh current filter
+
+                if (cancellationSuccessModal) {
+                    openModal(cancellationSuccessModal, null); // Pass null, success modal doesn't need card context for its display
+                } else {
+                    console.warn("Cancellation success modal not found.");
                 }
+            } else {
+                closeModal(cancelBookingModal);
             }
-            closeModal(cancelBookingModal);
         });
         cancelBookingModal.addEventListener('click', (e) => { if (e.target === cancelBookingModal) closeModal(cancelBookingModal); });
     } else {
         console.warn("'Cancel Booking' modal elements not found or button IDs mismatched. Check HTML IDs: modalBackBtnCancel, modalConfirmCancelBtn");
+    }
+
+    // --- "Cancellation Successful" Modal Logic ---
+    if (cancellationSuccessModal && cancellationSuccessOkBtn) {
+        cancellationSuccessOkBtn.addEventListener('click', () => closeModal(cancellationSuccessModal));
+        cancellationSuccessModal.addEventListener('click', (e) => {
+            if (e.target === cancellationSuccessModal) closeModal(cancellationSuccessModal);
+        });
+    } else {
+        console.warn("'Cancellation Success' modal elements not found. Check HTML IDs: cancellationSuccessModal, cancellationSuccessOkBtn");
     }
 
     // --- "Service Complete" Modal Logic ---
@@ -254,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const expandedDetailsSection = currentCardContext.querySelector('.order-details-expanded');
                 if (expandedDetailsSection) {
                     const hoursWorked = currentCardContext.dataset.hoursWorked || "1.00";
-                    const ratePerHourVal = currentCardContext.dataset.ratePerHour || "0.00"; // Get value as string
+                    const ratePerHourVal = currentCardContext.dataset.ratePerHour || "0.00";
                     const ratePerHourText = ratePerHourVal.startsWith('₱') ? ratePerHourVal : `₱${parseFloat(ratePerHourVal).toFixed(2)}`;
                     const totalAmount = currentCardContext.dataset.totalAmount || "₱0.00";
 
@@ -263,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <h4 class="details-section-title">Price Detail</h4>
                             <div class="price-detail-item">
                                 <span class="price-label">Hours of Worked</span>
-                                <span class="price-value">${hoursWorked}</span>
+                                <span class="price-value">${parseFloat(hoursWorked).toFixed(2)}</span>
                             </div>
                             <div class="price-detail-item">
                                 <span class="price-label">Rate per hour</span>
@@ -281,11 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
                 }
                 const activeFilter = document.querySelector('.order-tabs .tab-item.active')?.dataset.category;
-                if (activeFilter && activeFilter !== 'all' && activeFilter !== 'completed') {
-                     filterAndDisplayOrders(activeFilter);
-                } else if (activeFilter === 'completed') {
-                     filterAndDisplayOrders('completed');
-                }
+                filterAndDisplayOrders(activeFilter || 'all'); // Refresh current filter
             }
             closeModal(serviceCompleteModal);
         });
@@ -297,7 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Invoice Modal Logic & Population ---
     if (pricingHeader && pricingBody && pricingToggleIcon) {
         pricingHeader.addEventListener('click', () => {
-            // Toggle display; ensure it correctly shows/hides
             const isHidden = pricingBody.style.display === 'none' || getComputedStyle(pricingBody).display === 'none';
             pricingBody.style.display = isHidden ? 'block' : 'none';
             pricingToggleIcon.classList.toggle('rotated', !isHidden);
@@ -312,12 +344,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const service = cardElement.dataset.service || "N/A";
         const category = cardElement.dataset.categoryType || "N/A";
-        // For "Service Provider" - if this page is for the TASKER, it's their own name.
-        // If it's for the CLIENT, it's the tasker's name associated with the order.
-        // We need a consistent way to get the correct "Service Provider" name.
-        // For now, using customer name as a placeholder for "Service Provider" if tasker name isn't available.
-        const serviceProviderName = cardElement.dataset.taskerName || cardElement.querySelector('.customer-name')?.textContent || "Tasker Name Unavailable";
-        const customerNameForInvoice = cardElement.querySelector('.customer-name')?.textContent || "N/A"; // This is the client
+
+        // !!! IMPORTANT: Replace "Tasker's Actual Name" with how you get the logged-in tasker's name !!!
+        const loggedInTaskerName = "Tasker's Actual Name"; // e.g., from a global JS object or session data
+        const serviceProviderName = loggedInTaskerName; // For tasker's view, they are the provider
 
         const dateVal = cardElement.querySelector('.booking-details .detail-item:nth-child(1) .detail-value')?.textContent.split(',')[0].trim() || "N/A";
         const timeVal = cardElement.querySelector('.booking-details .detail-item:nth-child(2) .detail-value')?.textContent || "N/A";
@@ -331,20 +361,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // Populate Invoice Fields
         if(invService) invService.textContent = service;
         if(invCategory) invCategory.textContent = category;
-        // Assuming the invoice always shows the SERVICE PROVIDER (Tasker)
         if(invServiceProvider) invServiceProvider.textContent = serviceProviderName;
         if(invDateTime) invDateTime.textContent = `${dateVal} | ${timeVal}`;
         if(invHoursWorked) invHoursWorked.textContent = hoursWorked;
         if(invRatePerHour) invRatePerHour.textContent = `₱${ratePerHourRaw.toFixed(2)}`;
-        if(invSubtotalCalc) invSubtotalCalc.textContent = `(${hoursWorked}*${ratePerHourRaw.toFixed(2)})`;
+        if(invSubtotalCalc) invSubtotalCalc.textContent = `(${hoursWorked} × ₱${ratePerHourRaw.toFixed(2)})`;
         if(invSubtotal) invSubtotal.textContent = `₱${subtotal.toFixed(2)}`;
         if(invOtherExpenses) invOtherExpenses.textContent = `₱${otherExpensesRaw.toFixed(2)}`;
         if(invGrandTotal) invGrandTotal.textContent = `₱${grandTotal.toFixed(2)}`;
 
-        // Ensure pricing body is visible when invoice is opened
         if (pricingBody) pricingBody.style.display = 'block';
         if (pricingToggleIcon) pricingToggleIcon.classList.remove('rotated');
-
 
         openModal(invoiceModal, cardElement);
     }
@@ -372,22 +399,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            // Handle "x" close icon on cards if you implement its functionality
+            const closeCardIcon = targetElement.closest('.close-icon');
+            if (closeCardIcon) {
+                const orderCard = closeCardIcon.closest('.order-card');
+                if (orderCard) {
+                    console.log("Close icon clicked on card:", orderCard.dataset.id);
+                    // Implement functionality: e.g., visually hide, or prompt for archive/delete
+                    // For now, let's just log it. If it's meant to be a permanent removal,
+                    // it would likely trigger a modal similar to "Cancel Booking".
+                    // If it's just a client-side dismiss, you could do:
+                    // orderCard.classList.add('hidden');
+                    // filterAndDisplayOrders(document.querySelector('.order-tabs .tab-item.active')?.dataset.category || 'all');
+                }
+                return;
+            }
+
+
             const actionButton = targetElement.closest('.action-buttons .btn');
             if (actionButton && !actionButton.disabled) {
                 const card = actionButton.closest('.order-card');
                 if (!card) return;
 
                 const buttonText = actionButton.textContent.trim().toLowerCase();
+                const buttonClasses = actionButton.classList; // Use classList for more specific checks
                 const buttonAction = actionButton.dataset.action;
+
 
                 if (buttonText === 'start job') {
                     openModal(startJobModal, card);
                 } else if (buttonText === 'cancel booking') {
                     openModal(cancelBookingModal, card);
-                } else if (buttonText === 'service complete' && actionButton.classList.contains('btn-service-complete')) {
+                } else if (buttonText === 'service complete' && buttonClasses.contains('btn-service-complete')) {
                     openModal(serviceCompleteModal, card);
-                } else if (buttonText === 'check invoice' && actionButton.classList.contains('btn-check-invoice')) {
+                } else if (buttonText === 'check invoice' && buttonClasses.contains('btn-check-invoice')) {
                     populateAndOpenInvoiceModal(card);
+                } else if ((buttonText === 'message' || buttonText === 'message customer') && buttonClasses.contains('btn-message-customer')) { // MODIFIED THIS CONDITION
+                    console.log('Message button clicked for card:', card.dataset.id);
+                    alert(`Initiate message with customer for order ${card.dataset.id}. (Implement messaging)`);
+                    // TODO: Integrate with your messaging module/system
                 } else if (buttonAction === 'close-expanded') {
                      if (card.classList.contains('expanded')) {
                         card.classList.remove('expanded');

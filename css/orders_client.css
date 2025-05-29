@@ -530,3 +530,119 @@
 .hidden {
     display: none !important;
 }
+
+/* ==================== Success Modal Specific Styles ==================== */
+/* (This can be shared between client and tasker if in a global CSS, 
+   or copied into orders_client.css if not) */
+.modal-content.success-modal-content {
+    max-width: 340px;
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.success-icon-container {
+    width: 70px;
+    height: 70px;
+    background-color: var(--order-accent-color); /* Or your preferred red like #D8433C */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.success-icon-container .fas.fa-check {
+    color: white;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.modal-title.success-title { /* This class is used by the new modal */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-description.success-description { /* This class is used by the new modal */
+    font-size: 0.9rem;
+    color: var(--text-light); /* Using text-light as per previous design for general modal descriptions */
+    line-height: 1.5;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.btn-modal.btn-modal-ok { /* This class is used by the new modal's OK button */
+    background-color: var(--order-accent-color); /* Or your preferred red */
+    color: var(--status-button-text-color);
+    width: 100%;
+    max-width: 180px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-weight: 600;
+}
+.btn-modal.btn-modal-ok:hover {
+    background-color: var(--order-accent-color-dark); /* Or a darker shade of your red */
+}
+
+/* ==================== Orders Page Specific Styles (Client) ==================== */
+/* ... (existing :root and other styles) ... */
+
+.empty-orders-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Adjusted gap */
+    max-width: 300px;
+    margin: 50px auto;
+    text-align: center;
+    min-height: 400px;
+    justify-content: center;
+    color: var(--text-dark); /* Default text color */
+}
+.empty-orders-icon-container {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    /* To match reference image (maroon color) */
+    border: 2px solid var(--order-accent-color); /* Assuming --order-accent-color is your maroon */
+    color: var(--order-accent-color);           /* Assuming --order-accent-color is your maroon */
+    border-radius: 15px;
+    font-size: 50px;
+}
+.empty-orders-text {
+    font-size: 1.2rem; /* Slightly larger as per reference */
+    color: var(--text-dark);
+    font-weight: 600; /* Bolder as per reference */
+    margin: 0;
+    margin-top: 10px; /* Add some space above if icon and text are close */
+    margin-bottom: 25px; /* Space before the button */
+}
+
+/* New Button Style */
+.btn-order-now {
+    background-color: var(--order-accent-color); /* Maroon background */
+    color: var(--status-button-text-color);      /* White text (defined in your :root) */
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--modal-button-border-radius); /* Pill shape, assuming this var is defined */
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    min-width: 180px; /* Give it some decent width */
+    line-height: 1.5; /* Adjust for better text centering if needed */
+}
+
+.btn-order-now:hover {
+    background-color: var(--order-accent-color-dark); /* Darker maroon on hover */
+}
+.btn-order-now:active {
+    transform: scale(0.97);
+}
+
+.hidden {
+    display: none !important;
+}

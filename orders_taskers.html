@@ -17,10 +17,12 @@
     <header class="main-header">
         <h1>TUP GrayHub</h1>
         <div class="desktop-nav-icons">
+             <a href="index.html" aria-label="Home"><i class="fa-solid fa-house"></i></a>
             <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
             <a href="#" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
-            <a href="#" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a>
-            <a href="#" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+            <a href="orders_taskers.html" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a>
+             <a href="account_tasker.html" aria-label="Profile" class="active"><i class="fa-solid fa-user"></i></a>
+            </div>
         </div>
     </header>
 
@@ -152,7 +154,7 @@
                     <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
                 </div>
 
-                <!-- === Example Order Card 4 (Cancelled) === -->
+                                <!-- === Example Order Card 4 (Cancelled) === -->
                 <div class="order-card"
                      data-id="order4"
                      data-status="cancelled"
@@ -160,8 +162,8 @@
                      data-total-amount="₱800.00"
                      data-category-type="Design"
                      data-payment-method="Cash"
-                     data-hours-worked="3.0"  
-                     data-rate-per-hour="250.00" 
+                     data-hours-worked="3.0"
+                     data-rate-per-hour="250.00"
                      data-other-expenses="50.00">
                     <div class="card-main-content">
                         <div class="customer-image-container"><img src="https://via.placeholder.com/150/ff0000/ffffff?text=AS" alt="Alex Smith Profile Picture"></div>
@@ -180,14 +182,12 @@
                          <div class="price-detail-item"><span class="price-label">Service</span><span class="price-value service-name">Architectural Sketch</span></div>
                          <div class="price-detail-item"><span class="price-label">Total Amount</span><span class="price-value total-amount">₱800.00</span></div>
                          <div class="action-buttons">
-                            <button class="btn btn-secondary" disabled>View Details</button>
+                            <!-- MODIFIED HERE -->
+                            <button class="btn btn-primary btn-message-customer">Message Customer</button>
                         </div>
                     </div>
                     <div class="card-footer"><i class="fa-solid fa-chevron-down toggle-details-icon"></i></div>
                 </div>
-            </div>
-        </section>
-    </main>
 
     <nav class="bottom-nav">
         <a href="#" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
@@ -264,5 +264,19 @@
         </div>
     </div>
 
+    <div class="modal-overlay hidden" id="cancellationSuccessModal">
+        <div class="modal-content success-modal-content">
+            <div class="success-icon-container">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="modal-title success-title">Booking Cancellation Successful!</h2>
+            <p class="modal-description success-description">The booking has been cancelled and the client will be notified.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-ok" id="cancellationSuccessOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
+
