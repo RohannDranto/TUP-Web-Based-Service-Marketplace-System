@@ -293,8 +293,16 @@ async function verifyUser(userId) {
 // Suspend/Unsuspend user
 async function suspendUser(userId) {
     try {
-        const password = await getAdminPassword();
-        if (!password) return;
+        // Get suspension details from modal
+        const reasonEl = document.getElementById('suspend-reason');
+        const otherReasonEl = document.getElementById('suspend-other-reason');
+        const durationEl = document.getElementById('suspend-duration');
+        const notesEl = document.getElementById('suspend-notes');
+        let reason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
+        let duration = durationEl ? durationEl.value : 'permanent';
+        let notes = notesEl ? notesEl.value.trim() : '';
+        let reasonsList = reason;
+        if (notes) reasonsList += (', ' + notes);
 
         const token = localStorage.getItem('token');
         const response = await fetch(`${API_BASE_URL}/api/users/${userId}/status`, {
@@ -303,17 +311,45 @@ async function suspendUser(userId) {
                 'Authorization': `Bearer ${token}`,
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ status: 'suspended' })
+            body: JSON.stringify({ status: 'suspended', duration, reason, notes })
         });
 
         if (!response.ok) {
             throw new Error('Failed to update user status');
         }
 
-        showSuccess('User status updated successfully');
-        loadUsers();
-        hideAllModals();
+        // Send notification to the user
+        const notifMessage = `Your account has been suspended due to multiple verified reports from users, including ${reasonsList}.`;
+        await fetch(`${API_BASE_URL}/api/notifications`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ userId, message: notifMessage, type: 'suspension' })
+        });
 
+        // Update the UI for the user row
+        const row = document.querySelector(`#users-table-body tr button.suspend-btn[onclick*="${userId}"]`)?.closest('tr');
+        if (row) {
+            // Update status badge
+            const statusCell = row.querySelector('td:nth-child(3) .status-badge');
+            if (statusCell) {
+                statusCell.textContent = 'Suspended';
+                statusCell.className = 'status-badge status-suspended';
+            }
+            // Change Suspend button to Unsuspend
+            const actionsCell = row.querySelector('td:last-child');
+            if (actionsCell) {
+                actionsCell.innerHTML = `
+                    <button class="action-btn view-btn" onclick="viewUserDetails('${userId}')">View</button>
+                    <button class="action-btn unsuspend-btn" onclick="showUnsuspendModal('${userId}')">Unsuspend</button>
+                `;
+            }
+        }
+
+        showSuccess('User status updated successfully');
+        hideAllModals();
     } catch (error) {
         console.error('Error updating user status:', error);
         showError('Failed to update user status. Please try again.');
@@ -323,9 +359,8 @@ async function suspendUser(userId) {
 // Unsuspend user
 async function unsuspendUser(userId) {
     try {
-        const password = await getAdminPassword();
-        if (!password) return;
-
+        const noteEl = document.getElementById('unsuspend-note');
+        let note = noteEl ? noteEl.value.trim() : '';
         const token = localStorage.getItem('token');
         const response = await fetch(`${API_BASE_URL}/api/users/${userId}/status`, {
             method: 'PUT',
@@ -333,7 +368,7 @@ async function unsuspendUser(userId) {
                 'Authorization': `Bearer ${token}`,
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ status: 'active' })
+            body: JSON.stringify({ status: 'active', note })
         });
 
         if (!response.ok) {
@@ -717,7 +752,8 @@ function setupAdminActionModals() {
     // For this example, assume they are in admin.html or created like your previous complex modal code.
 
     window.showSuspendModal = (userId) => {
-        suspendActionUserId = userId; currentSuspendActionType = 'suspend';
+        suspendUserId = userId;
+        suspendAction = 'suspend';
         const modal = document.getElementById('suspend-modal');
         if (modal) {
             document.getElementById('suspend-reason').value = 'Suspicious activity';
@@ -727,7 +763,8 @@ function setupAdminActionModals() {
         } else console.error("Suspend modal not found");
     };
     window.showUnsuspendModal = (userId) => {
-        suspendActionUserId = userId; currentSuspendActionType = 'unsuspend';
+        suspendUserId = userId;
+        suspendAction = 'unsuspend';
         const modal = document.getElementById('unsuspend-modal');
         if (modal) {
             document.getElementById('unsuspend-note').value = '';
@@ -749,21 +786,24 @@ function setupAdminActionModals() {
         if (e.target.value !== 'Other' && otherInput) otherInput.value = '';
     });
 
-    const nextSuspendBtn = document.getElementById('next-suspend-btn');
-    if(nextSuspendBtn){
-    nextSuspendBtn.addEventListener('click', function() {
-        const reasonEl = document.getElementById('suspend-reason');
-        const otherReasonEl = document.getElementById('suspend-other-reason');
-        suspendActionReason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
-        if (currentSuspendActionType === 'suspend' && !suspendActionReason) { showError('Reason is required for suspension.'); return; }
-        hideAllActionModals();
-        const adminPassModal = document.getElementById('admin-password-modal');
-        if(adminPassModal) {
-            document.getElementById('admin-password-input').value = '';
-            adminPassModal.style.display = 'flex';
-            document.getElementById('admin-password-input').focus();
-        }
-    });
+    // Confirm suspend button
+    const confirmSuspendBtn = document.getElementById('confirm-suspend-btn');
+    if (confirmSuspendBtn) {
+        confirmSuspendBtn.addEventListener('click', async function() {
+            if (!suspendUserId) return;
+            await suspendUser(suspendUserId);
+            hideAllModals();
+        });
+    }
+
+    // Confirm unsuspend button
+    const confirmUnsuspendBtn = document.getElementById('confirm-unsuspend-btn');
+    if (confirmUnsuspendBtn) {
+        confirmUnsuspendBtn.addEventListener('click', async function() {
+            if (!suspendUserId) return;
+            await unsuspendUser(suspendUserId);
+            hideAllModals();
+        });
     }
 
     document.getElementById('next-unsuspend-btn')?.addEventListener('click', function() {

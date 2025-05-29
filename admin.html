@@ -307,6 +307,58 @@
         </div>
     </div>
 
+    <!-- Suspend User Modal -->
+    <div class="modal" id="suspend-modal" style="display:none;">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header">
+          <h3>Suspend User</h3>
+          <button class="close-modal" data-modal-id="suspend-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="suspend-reason">Reason for suspension:</label>
+          <select id="suspend-reason">
+            <option value="Suspicious activity">Suspicious activity</option>
+            <option value="Violation of terms">Violation of terms</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="text" id="suspend-other-reason" placeholder="Enter other reason" style="display:none; margin-top:10px;" />
+
+          <label style="margin-top:1.2rem;display:block;">Suspension Duration:</label>
+          <select id="suspend-duration" style="margin-bottom:1rem;width:100%;padding:0.5rem 1rem;border-radius:6px;border:1px solid #dfe6e9;">
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+            <option value="permanent">Permanent</option>
+          </select>
+
+          <label for="suspend-notes" style="margin-top:0.7rem;display:block;">Additional Notes (Optional):</label>
+          <textarea id="suspend-notes" rows="3" placeholder="E.g. User was reported 5 times for suspicious login attempts." style="width:100%;margin-top:0.3rem;padding:0.5rem 1rem;border-radius:6px;border:1px solid #dfe6e9;"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn cancel-btn close-modal" data-modal-id="suspend-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
+          <button class="action-btn" id="confirm-suspend-btn" style="background:#b53f42;color:#fff;font-size:1rem;">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unsuspend User Modal -->
+    <div class="modal" id="unsuspend-modal" style="display:none;">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header">
+          <h3>Unsuspend User</h3>
+          <button class="close-modal" data-modal-id="unsuspend-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="unsuspend-note">Reason for unsuspension (optional):</label>
+          <textarea id="unsuspend-note" rows="3" placeholder="E.g. User appeal accepted, error in previous reports, etc." style="width:100%;margin-top:0.3rem;padding:0.5rem 1rem;border-radius:6px;border:1px solid #dfe6e9;"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn cancel-btn close-modal" data-modal-id="unsuspend-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
+          <button class="action-btn" id="confirm-unsuspend-btn" style="background:#43a047;color:#fff;font-size:1rem;">Confirm</button>
+        </div>
+      </div>
+    </div>
+
     <script src="js/admin.js"></script>
 </body>
 </html>
