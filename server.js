@@ -20,6 +20,7 @@ app.use('/api/users', require('./routes/users'));
 app.use('/api/services', require('./routes/services'));
 app.use('/api/reports', require('./routes/reports'));
 app.use('/api/orders', require('./routes/orders'));
+app.use('/api/profile', require('./routes/profileRoutes'));
 
 // Serve index.html for frontend routing in production
 if (process.env.NODE_ENV === 'production') {

@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema({
         lowercase: true,
         match: [/^[a-zA-Z0-9._%+-]+@tup\.edu\.ph$/, 'Please enter a valid TUP email address']
     },
-    phone: {
+    phone: { // Ensure this is named 'phone' to match the model
         type: String,
         required: true,
         trim: true
@@ -29,6 +29,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         minlength: 6
+    },
+    profilePictureUrl: { // <<< --- ADDED THIS FIELD
+        type: String,
+        default: null // Or a path to a default image e.g., '/uploads/default_avatar.png'
     },
     studentIdUrl: {
         type: String,
@@ -45,8 +49,8 @@ const userSchema = new mongoose.Schema({
         default: 'pending'
     },
     suspension: {
-        reason: {type: String}, //Hold the reason for suspension
-        suspendedUntil: {type: Date} //Hold the date the suspension is lifted
+        reason: {type: String},
+        suspendedUntil: {type: Date}
     },
     isVerified: {
         type: Boolean,
@@ -66,8 +70,8 @@ const userSchema = new mongoose.Schema({
     },
     applicantStatus: {
         type: String,
-        enum: ['pending', 'approved', 'declined'], // Define the allowed statuses
-        default: 'pending' // Set a default status
+        enum: ['pending', 'approved', 'declined'],
+        default: 'pending'
     }
 });
 
