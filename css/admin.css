@@ -220,7 +220,7 @@ body {
     color: #fff;
 }
 
-.verify-btn {
+.verify-button {
     background-color: #00b894;
     color: #fff;
 }
@@ -570,14 +570,18 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.4);
     /* Semi-transparent background */
     z-index: 1000;
     /* Ensure it's on top */
     overflow: auto;
     /* Scroll if content overflows */
+    display: flex;
+    /* Use flexbox for centering */
     justify-content: center;
+    /* Center horizontally */
     align-items: center;
+    /* Center vertically */
 }
 
 .modal.active {
@@ -589,12 +593,36 @@ body {
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    width: 90%;
-    /* Adjust as needed */
-    max-width: 600px;
-    /* Maximum width */
-    margin: 20px auto;
-    /* Center horizontally and add some top/bottom margin */
+    max-width: 750px;  
+    width: auto; 
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+    border-radius: 5px;
+}
+
+/*  Responsive width  */
+@media screen and (max-width: 768px) {
+    /* Adjust breakpoint as needed */
+    .modal-content {
+        max-width: 95%; 
+        margin: auto;
+    }
+}
+
+/* Add Animation */
+@keyframes animatetop {
+    from {
+        top: -300px;
+        opacity: 0
+    }
+
+    to {
+        top: 0;
+        opacity: 1
+    }
 }
 
 .modal-header {
@@ -687,13 +715,15 @@ body {
 #user-details-modal .user-info {
     display: flex;
     flex-direction: column;
-    gap: 1rem; /* Added gap for better spacing */
+    gap: 1rem;
+    /* Added gap for better spacing */
 }
 
 #user-details-modal .info-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 0; /* Removed default margin */
+    margin-bottom: 0;
+    /* Removed default margin */
 }
 
 #user-details-modal .info-group label {
@@ -717,7 +747,8 @@ body {
 #user-details-modal .modal-actions {
     text-align: center;
     /* Center the buttons */
-    margin-top: 1.5rem; /* Add margin above the action buttons */
+    margin-top: 1.5rem;
+    /* Add margin above the action buttons */
 }
 
 #user-details-modal .btn {
@@ -729,7 +760,8 @@ body {
     font-size: 1rem;
     font-weight: 500;
     transition: background-color 0.2s;
-    display: inline-block; /* Ensure proper spacing */
+    display: inline-block;
+    /* Ensure proper spacing */
 }
 
 #user-details-modal .btn-verify {
@@ -750,11 +782,14 @@ body {
     background-color: #c82333;
 }
 
- /*  --- General Button Styling (Consistent Across Site) --- */
+/*  --- General Button Styling (Consistent Across Site) --- */
 .btn,
-button, /* Targets standard <button> elements */
-input[type="submit"], /* Targets <input type="submit"> */
-.action-btn,  /*For general action buttons in tables */
+button,
+/* Targets standard <button> elements */
+input[type="submit"],
+/* Targets <input type="submit"> */
+.action-btn,
+/*For general action buttons in tables */
 .modal-actions .save-btn {
     padding: 0.75rem 1.25rem;
     border: none;
@@ -763,11 +798,16 @@ input[type="submit"], /* Targets <input type="submit"> */
     font-size: 1rem;
     font-weight: 500;
     transition: background-color 0.2s;
-    display: inline-block; /* Helps with spacing/alignment */
-    font-family: 'Poppins', sans-serif; /* Ensure consistent font */
-    text-decoration: none; /* Remove underlines from links styled as buttons */
-    color: #fff;  /*Default Text color*/
-    background-color: #b53f42; /* TUP Maroon */
+    display: inline-block;
+    /* Helps with spacing/alignment */
+    font-family: 'Poppins', sans-serif;
+    /* Ensure consistent font */
+    text-decoration: none;
+    /* Remove underlines from links styled as buttons */
+    color: #fff;
+    /*Default Text color*/
+    background-color: #b53f42;
+    /* TUP Maroon */
 }
 
 .btn:hover,
@@ -775,18 +815,9 @@ button:hover,
 input[type="submit"]:hover,
 .action-btn:hover,
 .modal-actions .save-btn:hover {
-    background-color: #943235;  /*Darker shade of Maroon for hover*/
+    background-color: #943235;
+    /*Darker shade of Maroon for hover*/
 }
-
-/* --- Specific Button Overrides (If Needed) --- */
-
-/* Example: If you want to change the hover state for *only* the "Add Service" button */
-/*.add-service-btn:hover {
-    background-color: #7a282b;  An even darker maroon just for this button
-}*/
-
-
-/* --- Special buttons that still want their unique colour --- */
 
 /*---User Details modal buttons---*/
 #user-details-modal .btn-verify {
@@ -813,34 +844,40 @@ input[type="submit"]:hover,
     color: #fff;
 }
 
-.view-btn:hover{
-   background-color: #0970c1;
+.view-btn:hover {
+    background-color: #0970c1;
 }
 
 /*Specific buttons for the "Add Service" modal */
 .add-service-btn {
-    background-color: #007bff; /* Blue */
+    background-color: #007bff;
+    /* Blue */
 }
 
 .add-service-btn:hover {
-    background-color: #0056b3; /* Darker Blue */
+    background-color: #0056b3;
+    /* Darker Blue */
 }
 
 #add-service-modal .modal-actions .cancel-btn {
-    background-color: #bbb; /* Gray */
+    background-color: #bbb;
+    /* Gray */
     color: #fff;
 }
 
 #add-service-modal .modal-actions .cancel-btn:hover {
-    background-color: #999; /* Darker Gray */
+    background-color: #999;
+    /* Darker Gray */
 }
 
 #add-service-modal .modal-actions .save-btn {
-    background-color: #b53f42; /* TUP Maroon */
+    background-color: #b53f42;
+    /* TUP Maroon */
 }
 
 #add-service-modal .modal-actions .save-btn:hover {
-    background-color: #943235; /* Darker TUP Maroon */
+    background-color: #943235;
+    /* Darker TUP Maroon */
 }
 
 /*Modal actions*/
