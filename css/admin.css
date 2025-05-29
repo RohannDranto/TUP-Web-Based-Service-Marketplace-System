@@ -412,7 +412,7 @@ body {
 /* Responsive Modal */
 @media (max-width: 600px) {
     .modal-content {
-        width: 98vw;
+        max-width: 98vw;
     }
 
     .modal-header,
@@ -537,7 +537,7 @@ body {
     border-radius: 10px;
     box-shadow: 0 2px 12px rgba(44, 62, 80, 0.08);
     /* max-width: 100px;  */
-    width: 100%;
+    max-width: 50%;
     margin: 0 auto;
     padding: 0;
     overflow: hidden;

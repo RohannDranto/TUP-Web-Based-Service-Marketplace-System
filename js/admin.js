@@ -711,7 +711,10 @@ function setupAdminActionModals() {
     let suspendActionReason = '';
     let currentSuspendActionType = null; // 'suspend' or 'unsuspend'
 
-    // Create modals if they don't exist (admin.html)
+    // Create modals if they don't exist (admin.html, simplified for brevity)
+    // Ensure IDs used below match your actual modal HTML (close-suspend-modal, cancel-suspend-btn, etc.)
+    // For this example, assume they are in admin.html or created like your previous complex modal code.
+
     window.showSuspendModal = (userId) => {
         suspendActionUserId = userId; currentSuspendActionType = 'suspend';
         const modal = document.getElementById('suspend-modal');
@@ -730,7 +733,7 @@ function setupAdminActionModals() {
             modal.style.display = 'flex';
         } else console.error("Unsuspend modal not found");
     };
-
+    
     function hideAllActionModals() {
         ['suspend-modal', 'unsuspend-modal', 'admin-password-modal', 'user-details-modal'].forEach(id => {
             const modal = document.getElementById(id);
@@ -739,47 +742,49 @@ function setupAdminActionModals() {
         suspendActionUserId = null; suspendActionReason = ''; currentSuspendActionType = null;
     }
 
-    document.getElementById('suspend-reason')?.addEventListener('change', function (e) {
+    document.getElementById('suspend-reason')?.addEventListener('change', function(e) {
         const otherInput = document.getElementById('suspend-other-reason');
         if (otherInput) otherInput.style.display = e.target.value === 'Other' ? 'block' : 'none';
         if (e.target.value !== 'Other' && otherInput) otherInput.value = '';
     });
 
-    document.getElementById('next-suspend-btn')?.addEventListener('click', function () {
+    const nextSuspendBtn = document.getElementById('next-suspend-btn');
+    if(nextSuspendBtn){
+    nextSuspendBtn.addEventListener('click', function() {
         const reasonEl = document.getElementById('suspend-reason');
         const otherReasonEl = document.getElementById('suspend-other-reason');
         suspendActionReason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
-        if (currentSuspendActionType === 'suspend' && !suspendActionReason) {
-            showError('Reason is required for suspension.'); return;
-        }
+        if (currentSuspendActionType === 'suspend' && !suspendActionReason) { showError('Reason is required for suspension.'); return; }
         hideAllActionModals();
         const adminPassModal = document.getElementById('admin-password-modal');
-        if (adminPassModal) {
+        if(adminPassModal) {
             document.getElementById('admin-password-input').value = '';
             adminPassModal.style.display = 'flex';
             document.getElementById('admin-password-input').focus();
         }
     });
-    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function () {
+    }
+
+    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function() {
         suspendActionReason = document.getElementById('unsuspend-note').value.trim();
         hideAllActionModals();
         const adminPassModal = document.getElementById('admin-password-modal');
-        if (adminPassModal) {
+        if(adminPassModal) {
             document.getElementById('admin-password-input').value = '';
             adminPassModal.style.display = 'flex';
             document.getElementById('admin-password-input').focus();
         }
     });
 
-    document.getElementById('confirm-password-btn')?.addEventListener('click', async function () {
+    document.getElementById('confirm-password-btn')?.addEventListener('click', async function() {
         const password = document.getElementById('admin-password-input').value;
         if (!password) { showError('Admin password is required.'); return; }
         const token = localStorage.getItem('token');
         const adminUserString = localStorage.getItem('user');
         let adminUser = null;
-        if (adminUserString) try { adminUser = JSON.parse(adminUserString); } catch (e) { showError("Admin session error."); return; }
+        if(adminUserString) try { adminUser = JSON.parse(adminUserString); } catch(e){showError("Admin session error."); return;}
 
-        if (!adminUser || !adminUser.email) { showError('Admin user data error. Please re-login.'); return; }
+        if(!adminUser || !adminUser.email){ showError('Admin user data error. Please re-login.'); return; }
 
         try {
             const verifyRes = await fetch(`${API_BASE_URL}/api/auth/login`, {
@@ -789,9 +794,7 @@ function setupAdminActionModals() {
             if (!verifyRes.ok) { showError('Incorrect admin password.'); return; }
 
             let endpoint = `${API_BASE_URL}/api/users/${suspendActionUserId}/status`;
-
-            let body = {}; 
-            let successMessage = '';
+            let body = {}; let successMessage = '';
 
             if (currentSuspendActionType === 'suspend') {
                 body = { status: 'suspended', reason: suspendActionReason }; successMessage = 'User suspended.';
@@ -806,12 +809,12 @@ function setupAdminActionModals() {
             const result = await response.json();
             if (!response.ok) { throw new Error(result.message || `Failed to ${currentSuspendActionType} user`); }
             showSuccess(successMessage); loadUsers();
-        } catch (error) {
-            showError(`Operation failed: ${error.message}`);
+        } catch (error) { showError(`Operation failed: ${error.message}`);
         } finally { hideAllActionModals(); }
     });
     window._adminActionModalSetupDone = true; // Set flag
 }
+
 
 // Function to load reports from the API
 async function loadReports() {
