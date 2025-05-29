@@ -3,11 +3,39 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const orderSchema = new Schema({
+    // Relationships
     client: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     tasker: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     gig: { type: Schema.Types.ObjectId, ref: 'Gig', required: true },
-    price: { type: Number, required: true },
+
+    // General Info
+    service: { type: String },
+    categoryType: { type: String },
     requirements: { type: String, trim: true },
+
+    // Tasker Info
+    taskerName: { type: String },
+    taskerPhone: { type: String },
+    taskerImage: { type: String },
+
+    // Scheduling Info
+    date: { type: String },
+    time: { type: String },
+    hoursWorked: { type: Number },
+    ratePerHour: { type: Number },
+    otherExpenses: { type: Number },
+
+    // Pricing & Payment
+    price: { type: Number, required: true },
+    paymentMethod: { type: String },
+    paymentId: { type: String },
+    paymentStatus: {
+        type: String,
+        enum: ['pending', 'paid', 'failed', 'refunded'],
+        default: 'pending'
+    },
+
+    // Order Status
     status: {
         type: String,
         enum: [
@@ -25,12 +53,18 @@ const orderSchema = new Schema({
         default: 'pending_acceptance',
         required: true
     },
+
+    // Dates
     orderDate: { type: Date, default: Date.now },
     acceptedDate: { type: Date },
     expectedDeliveryDate: { type: Date },
     submittedDate: { type: Date },
     completionDate: { type: Date },
+
+    // Cancellation
     cancellationReason: { type: String, trim: true },
+
+    // Reviews
     clientReview: {
         rating: { type: Number, min: 1, max: 5 },
         comment: { type: String, trim: true },
@@ -40,15 +74,11 @@ const orderSchema = new Schema({
         rating: { type: Number, min: 1, max: 5 },
         comment: { type: String, trim: true },
         date: { type: Date }
-    },
-    paymentId: { type: String },
-    paymentStatus: {
-        type: String,
-        enum: ['pending', 'paid', 'failed', 'refunded'],
-        default: 'pending'
     }
+
 }, { timestamps: true });
 
+// Indexes for query optimization
 orderSchema.index({ client: 1, orderDate: -1 });
 orderSchema.index({ tasker: 1, orderDate: -1 });
 orderSchema.index({ gig: 1 });

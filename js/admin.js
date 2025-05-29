@@ -29,11 +29,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         createMessageContainer();
         initializeAdminInterface();
+        initializeReportsSection();
         hideAllModals(); // Hide all modals on page load
         showSection('users'); // Show users section by default
         await loadUsers();
         await initializeSettingsSection(); // Call to initialize the settings section
-        setupAdminActionModals();
+        if (typeof window.setupAdminActionModals === 'function') {
+            window.setupAdminActionModals(); // Call function that sets up these modals and their listeners
+        } else {
+             console.error("setupAdminActionModals is not a function");
+        }
          await initializeReportsSection();// call report initialize
     } catch (error) {
         console.error("Initialization error:", error);
@@ -351,6 +356,8 @@ async function unsuspendUser(userId) {
 
 // --- Gig (Service) Management Functions ---
 async function loadGigs() {
+    console.log("loadGigs() called"); // Add this line
+
     const token = localStorage.getItem('token');
     const gigStatusFilterEl = document.getElementById('gig-status-filter');
     const statusFilter = gigStatusFilterEl ? gigStatusFilterEl.value : 'all';
@@ -360,14 +367,19 @@ async function loadGigs() {
     }
 
     try {
+        console.log("Fetching URL:", url); // Add this line
         const response = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+        console.log("Fetch Response:", response); // Add this line
+
         if (response.status === 401) { handleLogout(); return; }
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
             throw new Error(errorData.message || 'Failed to fetch gigs');
         }
         const data = await response.json();
+        console.log("Fetched Gigs Data:", data); // Add this line
         displayGigsAdmin(data.gigs || []);
+        console.log("loadGigs() completed successfully"); // Add this line
     } catch (error) {
         console.error('Error loading gigs for admin:', error);
         showError(`Failed to load gigs: ${error.message}`);
@@ -408,7 +420,7 @@ let currentlyViewedGigAdmin = null;
 window.viewGigDetailsAdmin = async function (gigId) { // Attach to window to be callable from HTML onclick
     const token = localStorage.getItem('token');
     try {
-        const response = await fetch(`${API_BASE_URL}/api/services/admin/details/${gigId}`, {
+    const response = await fetch(`${API_BASE_URL}/api/services/admin/details/${gigId}`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) {
@@ -538,12 +550,19 @@ let suspendAction = null; // 'suspend' or 'unsuspend'
 
 // Show suspend modal
 function showSuspendModal(userId) {
-    suspendUserId = userId;
+    console.log("showSuspendModal() called with userId:", userId);
+    suspendActionUserId = userId;
     suspendAction = 'suspend';
-    document.getElementById('suspend-modal').style.display = 'flex';
-    document.getElementById('suspend-reason').value = 'Suspicious activity';
-    document.getElementById('suspend-other-reason').style.display = 'none';
-    document.getElementById('suspend-other-reason').value = '';
+    const modal = document.getElementById('suspend-modal');
+    if (modal) {
+        document.getElementById('suspend-reason').value = 'Suspicious activity';
+        document.getElementById('suspend-other-reason').style.display = 'none';
+        document.getElementById('suspend-other-reason').value = '';
+        document.getElementById('next-suspend-btn').onclick = confirmSuspendAction;
+        modal.style.display = 'flex';
+    } else {
+        console.error("Suspend modal not found");
+    }
 }
 // Show unsuspend modal
 function showUnsuspendModal(userId) {
@@ -704,112 +723,150 @@ async function unbanUser(userId) {
 }
 
 // User Suspend/Unsuspend Modal Logic (Needs to be set up only once)
-function setupAdminActionModals() {
+window.setupAdminActionModals = function() {
+    console.log("setupAdminActionModals() called");
     if (window._adminActionModalSetupDone) return; // Prevent re-binding
 
     let suspendActionUserId = null;
     let suspendActionReason = '';
+    let suspendActionDuration = 3; // Default to 3 days
     let currentSuspendActionType = null; // 'suspend' or 'unsuspend'
 
-    // Create modals if they don't exist (admin.html)
-    window.showSuspendModal = (userId) => {
-        suspendActionUserId = userId; currentSuspendActionType = 'suspend';
+    // Functions to show and hide modals must be in scope
+    function showSuspendModal(userId) {
+        console.log("showSuspendModal() called with userId:", userId);
+        suspendActionUserId = userId;
+        currentSuspendActionType = 'suspend';
         const modal = document.getElementById('suspend-modal');
         if (modal) {
             document.getElementById('suspend-reason').value = 'Suspicious activity';
             document.getElementById('suspend-other-reason').style.display = 'none';
             document.getElementById('suspend-other-reason').value = '';
+            // Removed nextSuspendBtn.onclick to attach it directly
             modal.style.display = 'flex';
-        } else console.error("Suspend modal not found");
-    };
-    window.showUnsuspendModal = (userId) => {
-        suspendActionUserId = userId; currentSuspendActionType = 'unsuspend';
+        } else {
+            console.error("Suspend modal not found");
+        }
+    }
+
+    function showUnsuspendModal(userId) {
+        suspendActionUserId = userId;
+        currentSuspendActionType = 'unsuspend';
         const modal = document.getElementById('unsuspend-modal');
         if (modal) {
             document.getElementById('unsuspend-note').value = '';
             modal.style.display = 'flex';
-        } else console.error("Unsuspend modal not found");
-    };
-
-    function hideAllActionModals() {
-        ['suspend-modal', 'unsuspend-modal', 'admin-password-modal', 'user-details-modal'].forEach(id => {
-            const modal = document.getElementById(id);
-            if (modal) modal.style.display = 'none';
-        });
-        suspendActionUserId = null; suspendActionReason = ''; currentSuspendActionType = null;
+        } else {
+            console.error("Unsuspend modal not found");
+        }
     }
 
-    document.getElementById('suspend-reason')?.addEventListener('change', function (e) {
+    function hideAllActionModals() {
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.style.display = 'none';
+        });
+        suspendActionUserId = null;
+        suspendActionReason = '';
+        currentSuspendActionType = null;
+    }
+
+    // Attach to window so they can be called from HTML
+    window.showSuspendModal = showSuspendModal;
+    window.showUnsuspendModal = showUnsuspendModal;
+
+    document.getElementById('suspend-reason')?.addEventListener('change', function(e) {
         const otherInput = document.getElementById('suspend-other-reason');
         if (otherInput) otherInput.style.display = e.target.value === 'Other' ? 'block' : 'none';
         if (e.target.value !== 'Other' && otherInput) otherInput.value = '';
     });
 
-    document.getElementById('next-suspend-btn')?.addEventListener('click', function () {
-        const reasonEl = document.getElementById('suspend-reason');
-        const otherReasonEl = document.getElementById('suspend-other-reason');
-        suspendActionReason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
-        if (currentSuspendActionType === 'suspend' && !suspendActionReason) {
-            showError('Reason is required for suspension.'); return;
-        }
-        hideAllActionModals();
-        const adminPassModal = document.getElementById('admin-password-modal');
-        if (adminPassModal) {
-            document.getElementById('admin-password-input').value = '';
-            adminPassModal.style.display = 'flex';
-            document.getElementById('admin-password-input').focus();
-        }
-    });
-    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function () {
+    const nextSuspendBtn = document.getElementById('next-suspend-btn');
+    if (nextSuspendBtn) {
+        nextSuspendBtn.addEventListener('click', function() {
+            console.log("Next Suspend Button clicked");
+            const reasonEl = document.getElementById('suspend-reason');
+            const otherReasonEl = document.getElementById('suspend-other-reason');
+            suspendActionReason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
+            if (currentSuspendActionType === 'suspend' && !suspendActionReason) {
+                showError('Reason is required for suspension.');
+                return;
+            }
+            suspendActionDuration = document.getElementById('suspend-duration').value;
+            //hideAllActionModals(); //  Remove this to keep the values
+            confirmSuspendAction();
+        });
+    } else {
+        console.warn("Element with ID 'next-suspend-btn' not found.");
+    }
+
+    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function() {
         suspendActionReason = document.getElementById('unsuspend-note').value.trim();
-        hideAllActionModals();
-        const adminPassModal = document.getElementById('admin-password-modal');
-        if (adminPassModal) {
-            document.getElementById('admin-password-input').value = '';
-            adminPassModal.style.display = 'flex';
-            document.getElementById('admin-password-input').focus();
-        }
+        //hideAllActionModals(); //  Remove this to keep the values
+        confirmUnsuspendAction();
     });
+    
+    async function confirmSuspendAction() {
+      console.log("confirmSuspendAction triggered with userId:", suspendActionUserId, "and type:", currentSuspendActionType);
 
-    document.getElementById('confirm-password-btn')?.addEventListener('click', async function () {
-        const password = document.getElementById('admin-password-input').value;
-        if (!password) { showError('Admin password is required.'); return; }
+        if (!suspendActionUserId) {
+            console.error("No user ID set for suspension.  This is a critical error.");
+            showError("No user selected for suspension.");
+            return;
+        }
+
         const token = localStorage.getItem('token');
-        const adminUserString = localStorage.getItem('user');
-        let adminUser = null;
-        if (adminUserString) try { adminUser = JSON.parse(adminUserString); } catch (e) { showError("Admin session error."); return; }
-
-        if (!adminUser || !adminUser.email) { showError('Admin user data error. Please re-login.'); return; }
-
         try {
-            const verifyRes = await fetch(`${API_BASE_URL}/api/auth/login`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: adminUser.email, password })
-            });
-            if (!verifyRes.ok) { showError('Incorrect admin password.'); return; }
-
             let endpoint = `${API_BASE_URL}/api/users/${suspendActionUserId}/status`;
-
-            let body = {}; 
-            let successMessage = '';
-
-            if (currentSuspendActionType === 'suspend') {
-                body = { status: 'suspended', reason: suspendActionReason }; successMessage = 'User suspended.';
-            } else if (currentSuspendActionType === 'unsuspend') {
-                body = { status: 'active', note: suspendActionReason }; successMessage = 'User unsuspended.';
-            } else { showError('Invalid action type.'); return; }
+             console.log("Suspending user ID:", suspendActionUserId); // Add this line
+            let body = {
+                status: 'suspended',
+                reason: suspendActionReason,
+                duration: suspendActionDuration //Include duration
+            };
+            let successMessage = 'User suspended.';
 
             const response = await fetch(endpoint, {
-                method: 'PUT', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
             });
             const result = await response.json();
-            if (!response.ok) { throw new Error(result.message || `Failed to ${currentSuspendActionType} user`); }
-            showSuccess(successMessage); loadUsers();
+            if (!response.ok) { throw new Error(result.message || `Failed to suspend user`); }
+            showSuccess(successMessage);
+            loadUsers();
         } catch (error) {
             showError(`Operation failed: ${error.message}`);
-        } finally { hideAllActionModals(); }
-    });
+        } finally {
+            hideAllActionModals(); // Close it after the operations
+        }
+    };
+
+    async function confirmUnsuspendAction() {
+        const token = localStorage.getItem('token');
+        try {
+            let endpoint = `${API_BASE_URL}/api/users/${suspendActionUserId}/status`;
+            let body = {
+                status: 'active',
+                note: suspendActionReason
+            };
+            let successMessage = 'User unsuspended.';
+
+            const response = await fetch(endpoint, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const result = await response.json();
+            if (!response.ok) { throw new Error(result.message || `Failed to unsuspend user`); }
+            showSuccess(successMessage);
+            loadUsers();
+        } catch (error) {
+            showError(`Operation failed: ${error.message}`);
+        } finally {
+            hideAllActionModals(); // Close it after the operations
+        }
+    };
+
     window._adminActionModalSetupDone = true; // Set flag
 }
 
@@ -897,7 +954,7 @@ async function viewReportDetails(reportId) {
 async function initializeReportsSection() {
     // Load reports on section show
     const reportsNavItem = document.querySelector('.nav-item[data-section="reports"]');
-    reportsNavItem.addEventListener('click', () => {
-        loadReports();
+    reportsNavItem.addEventListener('click', async () => {
+       await loadReports();
     });
 }

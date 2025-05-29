@@ -9,7 +9,7 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public'))); // Unified static middleware
 
 // MongoDB Atlas Connection
 mongoose.connect(process.env.MONGODB_URI)
@@ -21,11 +21,10 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/services', require('./routes/services'));
 app.use('/api/reports', require('./routes/reports'));
-app.use('/api/orders', require('./routes/orders'));     
+app.use('/api/orders', require('./routes/orders'));
 
-// Serve static files in production
+// Serve index.html for any other route in production
 if (process.env.NODE_ENV === 'production') {
-  app.use(express.static('public'));
   app.get('*', (req, res) => {
     res.sendFile(path.resolve(__dirname, 'public', 'index.html'));
   });
