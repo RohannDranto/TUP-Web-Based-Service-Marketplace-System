@@ -8,10 +8,11 @@ const Gig = require('../models/Gig');
 // Multer config for gig images
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        cb(null, 'uploads/gig_images');
+        cb(null, path.join(__dirname, '../uploads/gig_images')); // **Corrected Destination**
     },
     filename: function (req, file, cb) {
-        cb(null, Date.now() + path.extname(file.originalname));
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname));
     }
 });
 const upload = multer({
@@ -55,19 +56,29 @@ router.post('/', auth, upload.single('image'), async (req, res) => {
         if (!type || !name || !rate || !description) {
             return res.status(400).json({message: 'All fields except image are required.'});
         }
+
+        // Use req.file to get file information
+        let imageUrls = []; // Initialize array
+
+        if (req.file) { // **Check if a file was uploaded**
+           const imagePath = `/uploads/gig_images/${req.file.filename}`; //Create url path for img
+           imageUrls = [imagePath]; // set imageUrls value to the path
+        }
+
         const gig = new Gig({
             user: req.user._id,
             type,
             name,
             rate,
             description,
-            imageUrl: req.file ? `/uploads/gig_images/${req.file.filename}` : undefined
+            imageUrls: imageUrls //**Important: Set value to Image Urls**
         });
+
         await gig.save();
         res.status(201).json({message: 'Gig created successfully', gig});
     } catch (error) {
         console.error('Error creating gig:', error);
-        res.status(500).json({message: 'Error creating gig'});
+        res.status(500).json({message: 'Error creating gig', error: error.message});
     }
 });
 
@@ -82,7 +93,11 @@ router.put('/:id', auth, upload.single('image'), async (req, res) => {
         if (name) gig.name = name;
         if (rate) gig.rate = rate;
         if (description) gig.description = description;
-        if (req.file) gig.imageUrl = `/uploads/gig_images/${req.file.filename}`;
+
+        if (req.file) {
+            gig.imageUrls = [`/uploads/gig_images/${req.file.filename}`];
+        } //Make sure the image URL is set here
+
         await gig.save();
         res.json({message: 'Gig updated successfully', gig});
     } catch (error) {
@@ -103,23 +118,18 @@ router.delete('/:id', auth, async (req, res) => {
     }
 });
 
-// GET /api/services/admin/all - Get all gigs (for admins) - **ADD THIS ROUTE**
-router.get('/admin/all', auth, async (req, res) => {  // Added auth middleware
+// GET /api/services/admin/all - Get all gigs (for admins)
+router.get('/admin/all', auth, async (req, res) => {
     try {
-        // Check if the user is an admin (assuming you have a user.role property)
         if (req.user.role !== 'admin') {
             return res.status(403).json({message: 'Not authorized. Admin only.'});
         }
 
-        let query = {}; // Base query - get all
-
-        //Conditionally filter by status.
+        let query = {};
         if (req.query.status) {
             query.status = req.query.status;
         }
 
-        // Fetch all gigs and populate the 'user' field to get user details
-        // sort by date created
         const gigs = await Gig.find(query)
             .populate('user', 'firstName lastName email')
             .sort({createdAt: -1});
@@ -134,7 +144,6 @@ router.get('/admin/all', auth, async (req, res) => {  // Added auth middleware
 // GET /api/services/admin/details/:id - Get details of a specific gig (for admins)
 router.get('/admin/details/:id', auth, async (req, res) => {
     try {
-        // Check if the user is an admin
         if (req.user.role !== 'admin') {
             return res.status(403).json({message: 'Not authorized. Admin only.'});
         }
@@ -144,12 +153,10 @@ router.get('/admin/details/:id', auth, async (req, res) => {
         // Fetch the gig by ID and populate the user details
         const gig = await Gig.findById(gigId).populate('user', 'firstName lastName email');
 
-        // If the gig is not found, return a 404 error
         if (!gig) {
             return res.status(404).json({message: 'Gig not found'});
         }
 
-        // Send the gig data as a JSON response
         res.json(gig);
     } catch (error) {
         console.error('Error fetching gig details for admin:', error);
@@ -167,7 +174,7 @@ router.put('/admin/status/:id', auth, async (req, res) => {
         }
 
         const gigId = req.params.id;
-        const {status} = req.body; // The new status will be in the request body
+        const {status} = req.body;
 
         console.log("Gig ID:", gigId);
         console.log("New Status:", status);

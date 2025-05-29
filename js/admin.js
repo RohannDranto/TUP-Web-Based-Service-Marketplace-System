@@ -417,10 +417,10 @@ function displayGigsAdmin(gigs) {
 
 let currentlyViewedGigAdmin = null;
 
-window.viewGigDetailsAdmin = async function (gigId) { // Attach to window to be callable from HTML onclick
+window.viewGigDetailsAdmin = async function (gigId) {
     const token = localStorage.getItem('token');
     try {
-    const response = await fetch(`${API_BASE_URL}/api/services/admin/details/${gigId}`, {
+        const response = await fetch(`${API_BASE_URL}/api/services/admin/details/${gigId}`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) {
@@ -446,19 +446,39 @@ window.viewGigDetailsAdmin = async function (gigId) { // Attach to window to be 
 
         const imagesPreviewContainer = document.getElementById('admin-gig-images-preview');
         imagesPreviewContainer.innerHTML = '';
+
         if (gig.imageUrls && gig.imageUrls.length > 0) {
+            console.log("Image URLs found:", gig.imageUrls);
+
             gig.imageUrls.forEach(url => {
+                console.log("Processing image URL:", url);
                 const img = document.createElement('img');
-                let fullUrl = url;
-                if (!fullUrl.startsWith('http') && fullUrl.startsWith('/')) { fullUrl = `${API_BASE_URL}${fullUrl}`; }
-                else if (!fullUrl.startsWith('http') && !fullUrl.startsWith('/')) { fullUrl = `${API_BASE_URL}/${fullUrl}`; }
-                img.src = fullUrl;
-                img.alt = "Gig Image";
+
+                // Check if the URL is valid, if not, assign the default avatar URL
+                if (url && url.trim() !== "") {
+                   img.src = url;
+                   img.alt = "Gig Image";
+
+                } else {
+
+                   img.src = `${API_BASE_URL}/images/default-avatar.png`;
+                   img.alt = "Default Avatar";
+                   console.warn("Invalid Image URL, loading default avatar instead.");
+                }
+
                 img.style.cssText = 'max-width: 80px; max-height: 80px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; object-fit: cover;';
-                img.onerror = () => { img.alt = "Not found"; img.src = "images/default-avatar.png"; }; // Fallback
+                img.onerror = (error) => {
+                   console.warn("Error loading image:", url, "Using default avatar.", error);  // Log error message
+                   img.alt = "Not found";
+                   img.src = `${API_BASE_URL}/images/default-avatar.png`;
+                   //Prevent looping with onerror check
+                   img.onerror = null;
+                };
+
                 imagesPreviewContainer.appendChild(img);
             });
         } else {
+            console.log("No image URLs found for this gig.");
             imagesPreviewContainer.textContent = 'No images provided.';
         }
 
@@ -468,7 +488,7 @@ window.viewGigDetailsAdmin = async function (gigId) { // Attach to window to be 
         console.error("Error fetching admin gig details:", error);
         showError(error.message || "Could not load gig details.");
     }
-}
+};
 
 const confirmGigStatusChangeBtn = document.getElementById('admin-confirm-gig-status-change');
 if (confirmGigStatusChangeBtn) {

@@ -6,27 +6,30 @@ const path = require('path');
 
 const app = express();
 
-// Import Routes - **Crucial: Import the services routes**
-const servicesRoutes = require('./routes/services'); // Assuming your file is named services.js
+// Import Routes
+const servicesRoutes = require('./routes/services');
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
-// Routes - **Ensure these are defined *before* the static route in production**
+// **NEW: Serve static files from the 'uploads' directory**
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); //Important: Before defining other routes
+
+// Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
-app.use('/api/services', servicesRoutes); // **Crucial: Use the imported services routes**
+app.use('/api/services', servicesRoutes);
 app.use('/api/reports', require('./routes/reports'));
 
-// Serve static files in production - **Conditional static serving**
+// Serve static files in production
 if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.join(__dirname, 'public'))); // Serve static files from 'public'
+    app.use(express.static(path.join(__dirname, 'public')));
     app.get('*', (req, res) => {
-      res.sendFile(path.resolve(__dirname, 'public', 'index.html'));
+        res.sendFile(path.resolve(__dirname, 'public', 'index.html'));
     });
 } else {
-    // Serve static files in development - **Important for development!**
+    // Serve static files in development
     app.use(express.static(path.join(__dirname, 'public')));
 }
 
