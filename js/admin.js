@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
     }
-    
+
     if (!token || !user || user.role !== 'admin') {
         window.location.href = 'login.html';
         return;
@@ -24,16 +24,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Populate admin header info
     const adminNameElement = document.querySelector('.admin-name');
     if (adminNameElement) adminNameElement.textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim();
-    
+
     // Initialize the admin interface
     try {
         createMessageContainer();
         initializeAdminInterface();
-		hideAllModals(); // Hide all modals on page load
+        hideAllModals(); // Hide all modals on page load
         showSection('users'); // Show users section by default
         await loadUsers();
         await initializeSettingsSection(); // Call to initialize the settings section
         setupAdminActionModals();
+         await initializeReportsSection();// call report initialize
     } catch (error) {
         console.error("Initialization error:", error);
         showError("Failed to initialize the admin interface. Please try again.");
@@ -83,21 +84,21 @@ function initializeAdminInterface() {
             showSection(section);
             navItems.forEach(nav => nav.classList.remove('active'));
             item.classList.add('active');
-            
+
             const searchBar = document.getElementById('admin-search-bar');
             if (section === 'users') {
-                if(searchBar) searchBar.placeholder = "Search users...";
+                if (searchBar) searchBar.placeholder = "Search users...";
                 await loadUsers();
             } else if (section === 'services') {
-                if(searchBar) searchBar.placeholder = "Search services (gigs)...";
+                if (searchBar) searchBar.placeholder = "Search services (gigs)...";
                 await loadGigs();
             } else if (section === 'reports') {
-                if(searchBar) searchBar.placeholder = "Search reports...";
+                if (searchBar) searchBar.placeholder = "Search reports...";
             } else if (section === 'settings') {
-                if(searchBar) searchBar.placeholder = "Search settings...";
+                if (searchBar) searchBar.placeholder = "Search settings...";
                 await loadSettingsUsers();
             } else {
-                if(searchBar) searchBar.placeholder = "Search...";
+                if (searchBar) searchBar.placeholder = "Search...";
             }
         });
     });
@@ -116,7 +117,7 @@ function initializeAdminInterface() {
 
     //  Event listeners for modal navigation
     document.addEventListener('click', function (e) {
-         const modalCloseButton = e.target.closest('.close-modal');
+        const modalCloseButton = e.target.closest('.close-modal');
         if (modalCloseButton) {
             const modalId = modalCloseButton.dataset.modalId;
             if (modalId) {
@@ -125,7 +126,7 @@ function initializeAdminInterface() {
                     modal.style.display = 'none';
                 }
             } else {
-                 hideAllModals();
+                hideAllModals();
             }
         }
 
@@ -145,8 +146,12 @@ function showSection(sectionId) {
         console.warn(`Admin section with ID '${sectionId}-section' not found.`);
     }
 
-    if(sectionId === 'services') {
+    if (sectionId === 'services') {
         loadGigs();
+    }
+
+    if (sectionId === 'reports') {
+        loadReports();
     }
 }
 
@@ -159,6 +164,7 @@ function handleAdminSearch() {
     let tableBodyId;
     if (activeSection === 'users') tableBodyId = 'users-table-body';
     else if (activeSection === 'services') tableBodyId = 'gigs-table-body';
+    else if (activeSection === 'reports') tableBodyId = 'reports-table-body';
     else return;
 
     const rows = document.querySelectorAll(`#${tableBodyId} tr`);
@@ -171,7 +177,7 @@ function handleAdminSearch() {
 async function loadUsers() {
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE_URL}/api/users`, { headers: { 'Authorization': `Bearer ${token}` }});
+        const response = await fetch(`${API_BASE_URL}/api/users`, { headers: { 'Authorization': `Bearer ${token}` } });
         if (response.status === 401) { handleLogout(); return; }
         if (!response.ok) { const err = await response.json().catch(()=>({})); throw new Error(err.message || 'Failed to fetch users'); }
         const users = await response.json();
@@ -184,7 +190,7 @@ function displayUsers(users) {
     if (!tbody) return;
     const userStatusFilterEl = document.getElementById('status-filter');
     const statusFilter = userStatusFilterEl ? userStatusFilterEl.value : 'all';
-    
+
     const filteredUsers = (statusFilter === 'all' ? users : users.filter(u => u.status === statusFilter))
         .filter(u => u.role !== 'admin');
 
@@ -197,7 +203,7 @@ function displayUsers(users) {
             <td>
                 <button class="action-btn view-btn" onclick="viewUserDetails('${user._id}')">View</button>
                 ${!user.isVerified ? `<button class="action-btn verify-btn" onclick="verifyUser('${user._id}')">Verify</button>` : ''}
-                ${user.status === 'suspended' 
+                ${user.status === 'suspended'
                     ? `<button class="action-btn unsuspend-btn" onclick="showUnsuspendModal('${user._id}')">Unsuspend</button>`
                     : `<button class="action-btn suspend-btn" onclick="showSuspendModal('${user._id}')">Suspend</button>`}
             </td>
@@ -264,8 +270,8 @@ async function viewUserDetails(userId) {
 
         // Add event listener for modal close button
         closeBtn.addEventListener('click', () => {
-        document.getElementById('user-details-modal').style.display = 'none';
-         });
+            document.getElementById('user-details-modal').style.display = 'none';
+        });
 
     } catch (error) {
         console.error('Error viewing user:', error);
@@ -274,9 +280,9 @@ async function viewUserDetails(userId) {
 }
 
 async function verifyUser(userId) {
-     try {
+    try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/verify`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}`}});
+        const response = await fetch(`${API_BASE_URL}/api/users/${userId}/verify`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } });
         if (!response.ok) { const err = await response.json().catch(()=>({})); throw new Error(err.message || 'Failed to verify user'); }
         showSuccess('User verified successfully'); loadUsers();
         const modal = document.getElementById('user-details-modal'); if (modal) modal.style.display = 'none';
@@ -348,7 +354,7 @@ async function loadGigs() {
     const token = localStorage.getItem('token');
     const gigStatusFilterEl = document.getElementById('gig-status-filter');
     const statusFilter = gigStatusFilterEl ? gigStatusFilterEl.value : 'all';
-    let url = `${API_BASE_URL}/api/services/admin/all`; 
+    let url = `${API_BASE_URL}/api/services/admin/all`;
     if (statusFilter !== 'all') {
         url += `?status=${encodeURIComponent(statusFilter)}`;
     }
@@ -373,7 +379,7 @@ async function loadGigs() {
 function displayGigsAdmin(gigs) {
     const tbody = document.getElementById('gigs-table-body');
     if (!tbody) return;
-    tbody.innerHTML = ''; 
+    tbody.innerHTML = '';
 
     if (gigs.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No gigs found matching the criteria.</td></tr>';
@@ -397,24 +403,24 @@ function displayGigsAdmin(gigs) {
     });
 }
 
-let currentlyViewedGigAdmin = null; 
+let currentlyViewedGigAdmin = null;
 
-window.viewGigDetailsAdmin = async function(gigId) { // Attach to window to be callable from HTML onclick
+window.viewGigDetailsAdmin = async function (gigId) { // Attach to window to be callable from HTML onclick
     const token = localStorage.getItem('token');
     try {
         const response = await fetch(`${API_BASE_URL}/api/services/admin/details/${gigId}`, {
-             headers: { 'Authorization': `Bearer ${token}` }
+            headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
             throw new Error(errorData.message || 'Failed to fetch gig details');
         }
         const gig = await response.json();
-        currentlyViewedGigAdmin = gig; 
+        currentlyViewedGigAdmin = gig;
 
         const modal = document.getElementById('gig-details-modal-admin');
         if (!modal) return;
-        
+
         document.getElementById('admin-gig-title').textContent = gig.name || 'N/A';
         const provider = gig.user ? `${gig.user.firstName || ''} ${gig.user.lastName || ''}`.trim() : 'N/A';
         const providerEmail = gig.user ? gig.user.email : 'N/A';
@@ -425,7 +431,7 @@ window.viewGigDetailsAdmin = async function(gigId) { // Attach to window to be c
         document.getElementById('admin-gig-description').textContent = gig.description || 'N/A';
         document.getElementById('admin-gig-tags').textContent = gig.tags && gig.tags.length > 0 ? gig.tags.join(', ') : 'None';
         document.getElementById('admin-gig-current-status').textContent = gig.status || 'Unknown';
-        
+
         const imagesPreviewContainer = document.getElementById('admin-gig-images-preview');
         imagesPreviewContainer.innerHTML = '';
         if (gig.imageUrls && gig.imageUrls.length > 0) {
@@ -437,14 +443,14 @@ window.viewGigDetailsAdmin = async function(gigId) { // Attach to window to be c
                 img.src = fullUrl;
                 img.alt = "Gig Image";
                 img.style.cssText = 'max-width: 80px; max-height: 80px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; object-fit: cover;';
-                img.onerror = () => { img.alt = "Not found"; img.src="images/default-avatar.png"; }; // Fallback
+                img.onerror = () => { img.alt = "Not found"; img.src = "images/default-avatar.png"; }; // Fallback
                 imagesPreviewContainer.appendChild(img);
             });
         } else {
             imagesPreviewContainer.textContent = 'No images provided.';
         }
-        
-        document.getElementById('admin-gig-change-status-select').value = ""; 
+
+        document.getElementById('admin-gig-change-status-select').value = "";
         modal.style.display = 'flex';
     } catch (error) {
         console.error("Error fetching admin gig details:", error);
@@ -473,7 +479,7 @@ if (confirmGigStatusChangeBtn) {
             showSuccess(result.message || "Gig status updated!");
             document.getElementById('gig-details-modal-admin').style.display = 'none';
             currentlyViewedGigAdmin = null;
-            loadGigs(); 
+            loadGigs();
         } catch (error) { console.error("Error updating gig status:", error); showError(error.message); }
     });
 }
@@ -488,8 +494,8 @@ async function getAdminPassword() {
                 //   vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv  Add onclick here!  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
         const closePasswordModal = document.querySelector('#admin-password-modal .close-modal'); // Get the close button
         closePasswordModal.onclick = () => {
-          hideAllModals();
-          resolve(null);
+            hideAllModals();
+            resolve(null);
         };
 
         const passwordInput = document.getElementById('admin-password-input');
@@ -551,7 +557,7 @@ async function handleLogout() {
     const token = localStorage.getItem('token');
     if (token) {
         try {
-            await fetch(`${API_BASE_URL}/api/auth/logout`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` }});
+            await fetch(`${API_BASE_URL}/api/auth/logout`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
         } catch (error) { console.error("Error calling logout API:", error); }
     }
     localStorage.removeItem('token'); localStorage.removeItem('user');
@@ -579,7 +585,7 @@ function debounce(func, wait) {
         };
         clearTimeout(timeout);
         timeout = setTimeout(later, wait);
-    };
+    }
 }
 
 async function initializeSettingsSection() {
@@ -705,10 +711,7 @@ function setupAdminActionModals() {
     let suspendActionReason = '';
     let currentSuspendActionType = null; // 'suspend' or 'unsuspend'
 
-    // Create modals if they don't exist (from admin.html, simplified for brevity)
-    // Ensure IDs used below match your actual modal HTML (close-suspend-modal, cancel-suspend-btn, etc.)
-    // For this example, assume they are in admin.html or created like your previous complex modal code.
-
+    // Create modals if they don't exist (admin.html)
     window.showSuspendModal = (userId) => {
         suspendActionUserId = userId; currentSuspendActionType = 'suspend';
         const modal = document.getElementById('suspend-modal');
@@ -727,7 +730,7 @@ function setupAdminActionModals() {
             modal.style.display = 'flex';
         } else console.error("Unsuspend modal not found");
     };
-    
+
     function hideAllActionModals() {
         ['suspend-modal', 'unsuspend-modal', 'admin-password-modal', 'user-details-modal'].forEach(id => {
             const modal = document.getElementById(id);
@@ -736,47 +739,49 @@ function setupAdminActionModals() {
         suspendActionUserId = null; suspendActionReason = ''; currentSuspendActionType = null;
     }
 
-    document.getElementById('suspend-reason')?.addEventListener('change', function(e) {
+    document.getElementById('suspend-reason')?.addEventListener('change', function (e) {
         const otherInput = document.getElementById('suspend-other-reason');
         if (otherInput) otherInput.style.display = e.target.value === 'Other' ? 'block' : 'none';
         if (e.target.value !== 'Other' && otherInput) otherInput.value = '';
     });
 
-    document.getElementById('next-suspend-btn')?.addEventListener('click', function() {
+    document.getElementById('next-suspend-btn')?.addEventListener('click', function () {
         const reasonEl = document.getElementById('suspend-reason');
         const otherReasonEl = document.getElementById('suspend-other-reason');
         suspendActionReason = reasonEl.value === 'Other' ? otherReasonEl.value.trim() : reasonEl.value;
-        if (currentSuspendActionType === 'suspend' && !suspendActionReason) { showError('Reason is required for suspension.'); return; }
+        if (currentSuspendActionType === 'suspend' && !suspendActionReason) {
+            showError('Reason is required for suspension.'); return;
+        }
         hideAllActionModals();
         const adminPassModal = document.getElementById('admin-password-modal');
-        if(adminPassModal) {
+        if (adminPassModal) {
             document.getElementById('admin-password-input').value = '';
             adminPassModal.style.display = 'flex';
             document.getElementById('admin-password-input').focus();
         }
     });
-    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function() {
+    document.getElementById('next-unsuspend-btn')?.addEventListener('click', function () {
         suspendActionReason = document.getElementById('unsuspend-note').value.trim();
         hideAllActionModals();
         const adminPassModal = document.getElementById('admin-password-modal');
-        if(adminPassModal) {
+        if (adminPassModal) {
             document.getElementById('admin-password-input').value = '';
             adminPassModal.style.display = 'flex';
             document.getElementById('admin-password-input').focus();
         }
     });
 
-    document.getElementById('confirm-password-btn')?.addEventListener('click', async function() {
+    document.getElementById('confirm-password-btn')?.addEventListener('click', async function () {
         const password = document.getElementById('admin-password-input').value;
         if (!password) { showError('Admin password is required.'); return; }
         const token = localStorage.getItem('token');
         const adminUserString = localStorage.getItem('user');
         let adminUser = null;
-        if(adminUserString) try { adminUser = JSON.parse(adminUserString); } catch(e){showError("Admin session error."); return;}
+        if (adminUserString) try { adminUser = JSON.parse(adminUserString); } catch (e) { showError("Admin session error."); return; }
 
-        if(!adminUser || !adminUser.email){ showError('Admin user data error. Please re-login.'); return; }
+        if (!adminUser || !adminUser.email) { showError('Admin user data error. Please re-login.'); return; }
 
-                try {
+        try {
             const verifyRes = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: adminUser.email, password })
@@ -784,7 +789,9 @@ function setupAdminActionModals() {
             if (!verifyRes.ok) { showError('Incorrect admin password.'); return; }
 
             let endpoint = `${API_BASE_URL}/api/users/${suspendActionUserId}/status`;
-            let body = {}; let successMessage = '';
+
+            let body = {}; 
+            let successMessage = '';
 
             if (currentSuspendActionType === 'suspend') {
                 body = { status: 'suspended', reason: suspendActionReason }; successMessage = 'User suspended.';
@@ -799,9 +806,98 @@ function setupAdminActionModals() {
             const result = await response.json();
             if (!response.ok) { throw new Error(result.message || `Failed to ${currentSuspendActionType} user`); }
             showSuccess(successMessage); loadUsers();
-        } catch (error) { showError(`Operation failed: ${error.message}`);
+        } catch (error) {
+            showError(`Operation failed: ${error.message}`);
         } finally { hideAllActionModals(); }
     });
     window._adminActionModalSetupDone = true; // Set flag
 }
+
+// Function to load reports from the API
+async function loadReports() {
+    try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(`${API_BASE_URL}/api/reports`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to fetch reports');
+        }
+
+        const reports = await response.json();
+        displayReports(reports);
+    } catch (error) {
+        console.error('Error loading reports:', error);
+        showError('Failed to load reports. Please try again.');
+    }
+}
+
+// Function to display reports in the table
+function displayReports(reports) {
+    const tbody = document.getElementById('reports-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = reports.map(report => `
+        <tr>
+            <td>${report.reportedUser.firstName} ${report.reportedUser.lastName}</td>
+            <td>${report.reporter.firstName} ${report.reporter.lastName}</td>
+            <td>${report.reason}</td>
+            <td>${new Date(report.dateReported).toLocaleDateString()}</td>
+            <td>
+                <div class="report-actions">
+                    <button class="action-btn view-btn report-view-btn" data-report-id="${report._id}">View</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+
+    // Add event listeners to the view buttons
+    const reportViewButtons = document.querySelectorAll('.report-view-btn');
+    reportViewButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const reportId = button.dataset.reportId;
+            viewReportDetails(reportId);
+        });
+    });
+}
+
+async function viewReportDetails(reportId) {
+    try {
+
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE_URL}/api/reports/${reportId}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        if (!response.ok) {
+            throw new Error('Failed to load report details');
+        }
+
+    const selectedReport = await response.json();
+
+    // Get all report's info
+    document.getElementById('report-details-reported-user').textContent = `${selectedReport.reportedUser.firstName} ${selectedReport.reportedUser.lastName}`;
+    document.getElementById('report-details-reporter').textContent = `${selectedReport.reporter.firstName} ${selectedReport.reporter.lastName}`;
+    document.getElementById('report-details-reason').textContent = selectedReport.reason;
+    document.getElementById('report-details-date').textContent = new Date(selectedReport.dateReported).toLocaleDateString();
+    document.getElementById('report-details-details').textContent = selectedReport.details;
+
+    document.getElementById('report-details-modal').style.display = 'flex';
+    }
+    catch (error) {
+        console.error('Error Viewing report:', error);
+        showError('Failed to show the report details. Please try again.');
+    }
+}
 // Note: CSS for .error-message and .success-message should be defined in admin.css
+
+async function initializeReportsSection() {
+    // Load reports on section show
+    const reportsNavItem = document.querySelector('.nav-item[data-section="reports"]');
+    reportsNavItem.addEventListener('click', () => {
+        loadReports();
+    });
+}

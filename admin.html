@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
+
 <body>
     <div class="admin-container">
         <!-- Sidebar -->
@@ -22,7 +24,8 @@
                     <span>Users</span>
                 </a>
                 <a href="#" class="nav-item" data-section="services">
-                    <i class="fas fa-concierge-bell"></i> <!-- Changed icon for services -->
+                    <i class="fas fa-concierge-bell"></i>
+                    <!-- Changed icon for services -->
                     <span>Services</span>
                 </a>
                 <a href="#" class="nav-item" data-section="reports">
@@ -46,7 +49,8 @@
         <main class="main-content">
             <header class="admin-header">
                 <div class="header-search">
-                    <input type="search" placeholder="Search users or services..." id="admin-search-bar"> <!-- More generic ID -->
+                    <input type="search" placeholder="Search users or services..." id="admin-search-bar">
+                    <!-- More generic ID -->
                     <i class="fas fa-search"></i>
                 </div>
                 <div class="header-actions">
@@ -107,8 +111,10 @@
                         </select>
                     </div>
                 </div>
-                <div class="gigs-table-container"> <!-- Use a similar class for consistency -->
-                    <table class="users-table"> <!-- Can reuse table styles -->
+                <div class="gigs-table-container">
+                    <!-- Use a similar class for consistency -->
+                    <table class="users-table">
+                        <!-- Can reuse table styles -->
                         <thead>
                             <tr>
                                 <th>Gig Title</th>
@@ -149,6 +155,42 @@
                         </tbody>
                     </table>
                 </div>
+
+            <!-- View Report Details Modal -->
+            <div class="modal" id="report-details-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Report Details</h3>
+                <button class="close-modal" data-modal-id="report-details-modal">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="report-info">
+                            <div class="info-group">
+                                <label>Reported User:</label>
+                                <span id="report-details-reported-user"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Reporter:</label>
+                                <span id="report-details-reporter"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Reason:</label>
+                                <span id="report-details-reason"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Date Reported:</label>
+                                <span id="report-details-date"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Additional Details:</label>
+                                <span id="report-details-details"></span>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="modal-actions">
+                        </div>
+                </div>
+            </div>
             </section>
 
             <!-- Settings Section (Hidden by default) -->
@@ -191,7 +233,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3>User Details</h3>
-                <button class="close-modal" id="close-user-details-modal">×</button>
+                <button class="close-modal" data-modal-id="user-details-modal">×</button>
             </div>
             <div class="modal-body">
                 <div class="user-info">
@@ -226,7 +268,8 @@
 
     <!-- Gig Details Modal (NEW) -->
     <div class="modal" id="gig-details-modal-admin" style="display: none;">
-        <div class="modal-content admin-modal-content"> <!-- Use admin-modal-content for consistent styling -->
+        <div class="modal-content admin-modal-content">
+            <!-- Use admin-modal-content for consistent styling -->
             <div class="modal-header">
                 <h3 id="admin-gig-modal-title">Gig Details</h3>
                 <button class="close-modal" data-modal-id="gig-details-modal-admin">×</button>
@@ -234,21 +277,25 @@
             <div class="modal-body" id="admin-gig-modal-body">
                 <!-- Gig details will be populated here by JS -->
                 <p><strong>Title:</strong> <span id="admin-gig-title"></span></p>
-                <p><strong>Provider:</strong> <span id="admin-gig-provider"></span> (<span id="admin-gig-provider-email"></span>)</p>
+                <p><strong>Provider:</strong> <span id="admin-gig-provider"></span> (<span
+                        id="admin-gig-provider-email"></span>)</p>
                 <p><strong>Category:</strong> <span id="admin-gig-category"></span></p>
                 <p><strong>Rate:</strong> PHP <span id="admin-gig-rate"></span></p>
                 <p><strong>Description:</strong></p>
-                <div id="admin-gig-description" style="white-space: pre-wrap; background: #f0f0f0; padding: 10px; border-radius: 4px; max-height: 150px; overflow-y: auto;"></div>
+                <div id="admin-gig-description"
+                    style="white-space: pre-wrap; background: #f0f0f0; padding: 10px; border-radius: 4px; max-height: 150px; overflow-y: auto;">
+                </div>
                 <p><strong>Tags:</strong> <span id="admin-gig-tags"></span></p>
                 <p><strong>Current Status:</strong> <span id="admin-gig-current-status"></span></p>
                 <p><strong>Images:</strong></p>
-                <div id="admin-gig-images-preview" class="gig-previews-container" style="justify-content: flex-start;">
+                <div id="admin-gig-images-preview" class="gig-previews-container"
+                    style="justify-content: flex-start;">
                     <!-- Images here -->
                 </div>
             </div>
             <div class="modal-actions" id="admin-gig-modal-actions">
                 <!-- Action buttons like Approve, Deny, Request Changes will go here -->
-                 <select id="admin-gig-change-status-select" style="margin-right: 10px;">
+                <select id="admin-gig-change-status-select" style="margin-right: 10px;">
                     <option value="">Change Status To...</option>
                     <option value="active">Approve (Active)</option>
                     <option value="denied">Deny</option>
