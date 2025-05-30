@@ -3,6 +3,7 @@ const User = require('../models/User');
 require('dotenv').config(); // Ensure .env variables are loaded
 
 // Connect to MongoDB
+<<<<<<< HEAD
 if (!process.env.MONGODB_URI) {
   console.error('Error: MONGODB_URI is not defined in your .env file.');
   process.exit(1);
@@ -14,6 +15,11 @@ mongoose.connect(process.env.MONGODB_URI)
     console.error('MongoDB connection error:', err);
     process.exit(1);
   });
+=======
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('Connected to MongoDB Atlas'))
+  .catch(err => console.error('MongoDB connection error:', err));
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6
 
 // Create admin user
 async function createAdmin() {

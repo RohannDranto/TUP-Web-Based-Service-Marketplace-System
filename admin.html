@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TUP GrayHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="images/tup_logo.png" alt="TUP Logo" class="logo">
+                <span class="app-name">GrayHub Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item" data-section="services">
+                    <i class="fas fa-concierge-bell"></i>
+                    <!-- Changed icon for services -->
+                    <span>Services</span>
+                </a>
+                <a href="#" class="nav-item" data-section="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-section="account">
+                    <i class="fas fa-cog"></i>
+                    <span>Account Management</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="admin-header">
+                <div class="header-search">
+                    <input type="search" placeholder="Search users or services..." id="admin-search-bar">
+                    <!-- More generic ID -->
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-actions">
+                    <div class="admin-profile">
+                        <img src="images/admin.jpg" alt="Admin" class="admin-avatar" id="admin-header-avatar">
+                        <span class="admin-name" id="admin-header-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Users Section -->
+            <section class="content-section" id="users-section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                    <div class="section-filters">
+                        <label for="status-filter">Filter by Status:</label>
+                        <select id="status-filter">
+                            <option value="all">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="active">Active</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Verification</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- User rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Services Section (Updated Structure) -->
+            <section class="content-section hidden" id="services-section">
+                <div class="section-header">
+                    <h2>Service (Gig) Management</h2>
+                    <div class="section-filters">
+                        <label for="gig-status-filter">Filter by Status:</label>
+                        <select id="gig-status-filter">
+                            <option value="all">All Gigs</option>
+                            <option value="pending-approval">Pending Approval</option>
+                            <option value="active">Active</option>
+                            <option value="paused">Paused</option>
+                            <option value="denied">Denied</option>
+                            <option value="requires-changes">Requires Changes</option>
+                            <option value="draft">Drafts</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="gigs-table-container">
+                    <!-- Use a similar class for consistency -->
+                    <table class="users-table">
+                        <!-- Can reuse table styles -->
+                        <thead>
+                            <tr>
+                                <th>Gig Title</th>
+                                <th>Provider</th>
+                                <th>Category</th>
+                                <th>Rate (PHP)</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gigs-table-body">
+                            <!-- Gig rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section (Hidden by default) -->
+            <section class="content-section hidden" id="reports-section">
+                <div class="section-header">
+                    <h2>Reports</h2>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table reports-table">
+                        <thead>
+                            <tr>
+                                <th>Reported User</th>
+                                <th>Reporter</th>
+                                <th>Reason</th>
+                                <th>Date Reported</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body">
+                            <!-- Report rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+            <!-- View Report Details Modal -->
+            <div class="modal" id="report-details-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Report Details</h3>
+                <button class="close-modal" data-modal-id="report-details-modal">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="report-info">
+                            <div class="info-group">
+                                <label>Reported User:</label>
+                                <span id="report-details-reported-user"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Reporter:</label>
+                                <span id="report-details-reporter"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Reason:</label>
+                                <span id="report-details-reason"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Date Reported:</label>
+                                <span id="report-details-date"></span>
+                            </div>
+                            <div class="info-group">
+                                <label>Additional Details:</label>
+                                <span id="report-details-details"></span>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="modal-actions">
+                        </div>
+                </div>
+            </div>
+            </section>
+
+            <!-- Settings Section (Hidden by default) -->
+            <section class="content-section hidden" id="account-section">
+                <div class="section-header">
+                    <h2>User Account Management</h2>
+                    <div class="section-filters">
+                        <label for="account-role-filter">Filter by Role:</label>
+                        <select id="account-role-filter">
+                            <option value="all">All Roles</option>
+                            <option value="buyer">Buyer</option>
+                            <option value="tasker">Tasker</option>
+                            <option value="both">Both</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="users-table-container">
+                    <table class="table users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Tasker Type / Buyer Category</th>
+                                <th>Total Gigs / Orders</th>
+                                <th>Change Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="account-table-body">
+                            <!-- User rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal" id="user-details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Details</h3>
+                <button class="close-modal" data-modal-id="user-details-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-info">
+                    <div class="info-group">
+                        <label>Name:</label>
+                        <span id="modal-user-name"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>Email:</label>
+                        <span id="modal-user-email"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>Phone:</label>
+                        <span id="modal-user-phone"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>Status:</label>
+                        <span id="modal-user-status"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>Student ID:</label>
+                        <img id="modal-student-id" src="" alt="Student ID">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-verify" id="verify-user-btn">Verify User</button>
+                    <button class="btn btn-suspend" id="suspend-user-btn">Suspend User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gig Details Modal (NEW) -->
+    <div class="modal" id="gig-details-modal-admin" style="display: none;">
+        <div class="modal-content admin-modal-content">
+            <!-- Use admin-modal-content for consistent styling -->
+            <div class="modal-header">
+                <h3 id="admin-gig-modal-title">Gig Details</h3>
+                <button class="close-modal" data-modal-id="gig-details-modal-admin">×</button>
+            </div>
+            <div class="modal-body" id="admin-gig-modal-body">
+                <!-- Gig details will be populated here by JS -->
+                <p><strong>Title:</strong> <span id="admin-gig-title"></span></p>
+                <p><strong>Provider:</strong> <span id="admin-gig-provider"></span> (<span
+                        id="admin-gig-provider-email"></span>)</p>
+                <p><strong>Category:</strong> <span id="admin-gig-category"></span></p>
+                <p><strong>Rate:</strong> PHP <span id="admin-gig-rate"></span></p>
+                <p><strong>Description:</strong></p>
+                <div id="admin-gig-description"
+                    style="white-space: pre-wrap; background: #f0f0f0; padding: 10px; border-radius: 4px; max-height: 150px; overflow-y: auto;">
+                </div>
+                <p><strong>Tags:</strong> <span id="admin-gig-tags"></span></p>
+                <p><strong>Current Status:</strong> <span id="admin-gig-current-status"></span></p>
+                <p><strong>Images:</strong></p>
+                <div id="admin-gig-images-preview" class="gig-previews-container"
+                    style="justify-content: flex-start;">
+                    <!-- Images here -->
+                </div>
+            </div>
+            <div class="modal-actions" id="admin-gig-modal-actions">
+                <!-- Action buttons like Approve, Deny, Request Changes will go here -->
+                <select id="admin-gig-change-status-select" style="margin-right: 10px;">
+                    <option value="">Change Status To...</option>
+                    <option value="active">Approve (Active)</option>
+                    <option value="denied">Deny</option>
+                    <option value="requires-changes">Request Changes</option>
+                    <option value="paused">Pause</option>
+                </select>
+                <button class="action-btn" id="admin-confirm-gig-status-change">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+ <!-- Suspend User Modal -->
+    <div class="modal" id="suspend-modal" style="display:none;">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header">
+          <h3>Suspend User</h3>
+          <button class="close-modal" data-modal-id="suspend-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <label for="suspend-reason">Reason for suspension:</label>
+          <select id="suspend-reason">
+            <option value="Suspicious activity">Suspicious activity</option>
+            <option value="Violation of terms">Violation of terms</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="text" id="suspend-other-reason" placeholder="Enter other reason" style="display:none; margin-top:10px;" />
+
+          <label style="margin-top:1.2rem;display:block;">Suspension Duration:</label>
+          <select id="suspend-duration" style="margin-bottom:1rem;width:100%;padding:0.5rem 1rem;border-radius:6px;border:1px solid #dfe6e9;">
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+            <option value="permanent">Permanent</option>
+          </select>
+
+          <label for="suspend-notes" style="margin-top:0.7rem;display:block;">Additional Notes (Optional):</label>
+          <textarea id="suspend-notes" rows="3" placeholder="E.g. User was reported 5 times for suspicious login attempts." style="width:100%;margin-top:0.3rem;padding:0.5rem 1rem;border-radius:6px;border:1px solid #dfe6e9;"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn cancel-btn close-modal" data-modal-id="suspend-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
+          <button class="action-btn" id="next-suspend-btn" style="background:#b53f42;color:#fff;font-size:1rem;">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unsuspend User Modal -->
+    <div class="modal" id="unsuspend-modal" style="display:none;">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header">
+          <h3>Unsuspend User</h3>
+          <button class="close-modal" data-modal-id="unsuspend-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="unsuspend-note">Reason for unsuspension (optional):</label>
+          <textarea id="unsuspend-note" rows="3" placeholder="E.g. User appeal accepted, error in previous reports, etc." style="width:100%;margin-top:0.3rem;padding:0.5rem 1rem;border-radius:6px;border:1px solid #dfe6e9;"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn cancel-btn close-modal" data-modal-id="unsuspend-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
+          <button class="action-btn" id="next-unsuspend-btn" style="background:#43a047;color:#fff;font-size:1rem;">Confirm</button></div>
+      </div>
+    </div>
+
+    <!-- Change Role Modal -->
+    <div class="modal" id="change-role-modal" style="display:none;">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header">
+          <h3>Change User Role</h3>
+          <button class="close-modal" data-modal-id="change-role-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <label for="change-role-select">Select new role:</label>
+          <select id="change-role-select">
+            <option value="buyer">Buyer</option>
+            <option value="tasker">Tasker</option>
+            <option value="both">Both</option>
+            <option value="admin">Admin</option>
+          </select>
+          <div id="buyer-category-group" style="display:none; margin-top:1rem;">
+            <label for="buyer-category-select">Buyer Category:</label>
+            <select id="buyer-category-select">
+              <option value="">Select category</option>
+              <option value="student">Freelance Student</option>
+              <option value="faculty">Faculty</option>
+              <option value="staff">Staff</option>
+              <option value="external">External</option>
+            </select>
+          </div>
+          <div id="tasker-type-group" style="display:none; margin-top:1rem;">
+            <label for="tasker-type-select">Tasker Type:</label>
+            <select id="tasker-type-select">
+              <option value="">Select type</option>
+              <option value="academic">Academic</option>
+              <option value="technical">Technical</option>
+              <option value="creative">Creative</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn cancel-btn close-modal" data-modal-id="change-role-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
+          <button class="action-btn" id="confirm-change-role-btn" style="background:#0984e3;color:#fff;font-size:1rem;">Change Role</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

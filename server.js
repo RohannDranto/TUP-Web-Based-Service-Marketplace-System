@@ -30,12 +30,35 @@ app.use(cors({
     credentials: true
 }));
 app.use(express.json());
+<<<<<<< HEAD
 app.use(express.urlencoded({ extended: true }));
+=======
+
+// Serve static files
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Serve uploaded files
+
+// Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/users', require('./routes/users'));
+app.use('/api/services', require('./routes/services'));
+app.use('/api/reports', require('./routes/reports'));
+app.use('/api/order', require('./routes/order'));
+app.use('/api/profile', require('./routes/profileRoutes'));
+
+// Serve index.html for frontend routing in production
+if (process.env.NODE_ENV === 'production') {
+  app.get('*', (req, res) => {
+    res.sendFile(path.resolve(__dirname, 'public', 'index.html'));
+  });
+}
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6
 
 // --- Static File Serving ---
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+<<<<<<< HEAD
 // --- Environment Variable Checks ---
 if (!process.env.JWT_SECRET) {
     console.error("FATAL ERROR: JWT_SECRET is not defined in .env file. Server cannot start.");
@@ -293,3 +316,10 @@ process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 
 startServer();
+=======
+// Start server
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6

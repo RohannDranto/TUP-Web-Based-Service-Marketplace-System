@@ -64,7 +64,8 @@ body {
     transition: all 0.3s ease;
 }
 
-.nav-item:hover, .nav-item.active {
+.nav-item:hover,
+.nav-item.active {
     background-color: #0984e3;
     color: #fff;
 }
@@ -156,28 +157,40 @@ body {
 }
 
 /* Table Styles */
-.users-table-container {
+.users-table-container,
+.reports-table-container,
+.settings-table-container {
     overflow-x: auto;
 }
 
-.users-table {
+.users-table,
+.reports-table,
+.settings-table {
     width: 100%;
     border-collapse: collapse;
 }
 
 .users-table th,
-.users-table td {
-    padding: 1rem;
+.users-table td,
+.reports-table th,
+.reports-table td,
+.settings-table th,
+.settings-table td {
+    padding: 1rem; /* Increased padding for better spacing */
     text-align: left;
     border-bottom: 1px solid #dfe6e9;
 }
 
-.users-table th {
+.users-table th,
+.reports-table th,
+.settings-table th {
     font-weight: 600;
     color: #636e72;
 }
 
-.users-table tbody tr:hover {
+.users-table tbody tr:hover,
+.reports-table tbody tr:hover,
+.settings-table tbody tr:hover {
     background-color: #f8f9fa;
 }
 
@@ -203,6 +216,26 @@ body {
 .status-suspended {
     background-color: #ff7675;
     color: #fff; /* #d63031 */
+}
+
+.status-paused {
+    background-color: #a5b1c2;
+    color: #fff;
+}
+
+.status-denied {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.status-requires-changes {
+    background-color: #f39c12;
+    color: #fff;
+}
+
+.status-draft {
+    background-color: #34495e;
+    color: #fff;
 }
 
 /* Action Buttons */
@@ -241,16 +274,20 @@ body {
     border: none;
 }
 
-.unsuspend-btn:hover, .unsuspend-btn:focus {
+.unsuspend-btn:hover,
+.unsuspend-btn:focus {
     background-color: #388e3c;
     box-shadow: 0 4px 12px rgba(67, 160, 71, 0.15);
 }
 
 /* Modal Styles */
 .modal {
-    display: flex;                /* Enables flexbox */
-    justify-content: center;     /* Center horizontally */
-    align-items: center;         /* Center vertically */
+    display: flex;
+    /* Enables flexbox */
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
     position: fixed;
     top: 0;
     left: 0;
@@ -282,6 +319,7 @@ body {
     justify-content: space-between;
     margin-bottom: 0;
 }
+
 .modal-header h3 {
     margin: 0;
     font-size: 1.25rem;
@@ -289,6 +327,7 @@ body {
     color: #fff;
     letter-spacing: 0.01em;
 }
+
 .close-modal {
     background: none;
     border: none;
@@ -299,6 +338,7 @@ body {
     margin-right: 1rem;
     transition: color 0.2s;
 }
+
 .close-modal:hover {
     color: #ffd6d6;
 }
@@ -309,12 +349,14 @@ body {
     padding: 2rem 2rem 1rem 2rem;
     text-align: left;
 }
+
 .modal-body label,
 .modal-body p {
     color: #b53f42;
     font-weight: 600;
     margin-bottom: 0.5rem;
 }
+
 .modal-body input,
 .modal-body select {
     margin-bottom: 1rem;
@@ -326,6 +368,7 @@ body {
     background: #fff;
     transition: border 0.2s;
 }
+
 .modal-body input:focus,
 .modal-body select:focus {
     border: 1.5px solid #b53f42;
@@ -342,6 +385,10 @@ body {
     justify-content: flex-end;
     padding: 1.2rem 2rem !important;
 }
+<<<<<<< HEAD:public/css/admin.css
+=======
+
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6:css/admin.css
 .modal-actions button {
     padding: 0.7rem 1.5rem;
     border: none;
@@ -349,6 +396,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s;
+<<<<<<< HEAD:public/css/admin.css
 }
 .modal-actions button:hover {
     opacity: 0.9;
@@ -366,8 +414,33 @@ body {
 @media (max-width: 600px) {
     .modal-content {
         width: 98vw;
+=======
+}
+
+.modal-actions button:hover {
+    opacity: 0.9;
+}
+
+.modal-actions .confirm-btn {
+    background: #b53f42;
+    color: #fff;
+}
+
+.modal-actions .cancel-btn {
+    background: #ececec;
+    color: #636e72;
+}
+
+/* Responsive Modal */
+@media (max-width: 600px) {
+    .modal-content {
+        max-width: 98vw;
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6:css/admin.css
     }
-    .modal-header, .modal-body, .modal-actions {
+
+    .modal-header,
+    .modal-body,
+    .modal-actions {
         padding-left: 0.7rem !important;
         padding-right: 0.7rem !important;
     }
@@ -431,16 +504,19 @@ body {
     justify-content: flex-start;
     align-items: flex-start;
 }
+
 #user-details-modal .close-modal {
     margin-right: 1rem;
     margin-left: 0;
     align-self: flex-start;
 }
+
 #user-details-modal .modal-header h3 {
     flex: unset;
     width: 100%;
     text-align: center;
 }
+
 #user-details-modal .modal-body,
 #user-details-modal .user-info,
 #user-details-modal .info-group {
@@ -451,7 +527,7 @@ body {
 .modal-content.admin-modal-content {
     background: #fff;
     border-radius: 14px;
-    box-shadow: 0 4px 24px rgba(181,63,66,0.13);
+    box-shadow: 0 4px 24px rgba(181, 63, 66, 0.13);
     min-width: 320px;
     max-width: 95vw;
     margin: 0 auto;
@@ -459,15 +535,21 @@ body {
     text-align: left;
     position: relative;
 }
+
 .modal-content.admin-modal-content .modal-header,
 .modal-content.admin-modal-content .modal-body,
 .modal-content.admin-modal-content .modal-actions {
     padding: 1.2rem 2rem !important;
 }
+
 @media (max-width: 600px) {
     .modal-content.admin-modal-content {
         max-width: 98vw;
     }
+<<<<<<< HEAD:public/css/admin.css
+=======
+
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6:css/admin.css
     .modal-content.admin-modal-content .modal-header,
     .modal-content.admin-modal-content .modal-body,
     .modal-content.admin-modal-content .modal-actions {
@@ -479,13 +561,20 @@ body {
 #user-details-modal .modal-content {
     background: #fff;
     border-radius: 10px;
+<<<<<<< HEAD:public/css/admin.css
     box-shadow: 0 2px 12px rgba(44,62,80,0.08);
     /* max-width: 100px;  */
     width: 100%;
+=======
+    box-shadow: 0 2px 12px rgba(44, 62, 80, 0.08);
+    /* max-width: 100px;  */
+    max-width: 50%;
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6:css/admin.css
     margin: 0 auto;
     padding: 0;
     overflow: hidden;
 }
+
 #user-details-modal .modal-header {
     background: none;
     border: none;
@@ -496,6 +585,7 @@ body {
     justify-content: space-between;
     margin-bottom: 0.5rem;
 }
+
 #user-details-modal .modal-header h3 {
     margin: 0;
     font-size: 1.1rem;
@@ -505,6 +595,7 @@ body {
     text-align: left;
     flex: 1;
 }
+
 #user-details-modal .close-modal {
     background: none;
     border: none;
@@ -515,9 +606,11 @@ body {
     padding: 0;
     margin-left: 1rem;
 }
+
 #user-details-modal .close-modal:hover {
     color: #b53f42;
 }
+
 #user-details-modal .modal-body {
     background: #fff;
     width: 100%;
@@ -526,12 +619,14 @@ body {
     flex-direction: column;
     gap: 0.7rem;
 }
+
 #user-details-modal .user-info {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0;
 }
+
 #user-details-modal .info-group {
     display: flex;
     flex-direction: column;
@@ -541,6 +636,7 @@ body {
     padding: 0;
     margin-bottom: 0.2rem;
 }
+
 #user-details-modal .info-group label {
     font-size: 0.97rem;
     color: #b53f42;
@@ -549,6 +645,7 @@ body {
     text-transform: none;
     letter-spacing: 0.01em;
 }
+
 #user-details-modal .info-group span {
     font-size: 1.01rem;
     color: #636e72;
@@ -559,6 +656,7 @@ body {
     padding: 0;
     display: inline-block;
 }
+
 #user-details-modal #modal-student-id {
     display: block;
     max-width: 100%;
@@ -572,6 +670,7 @@ body {
     margin-bottom: 0.3rem;
     object-fit: contain;
 }
+
 #user-details-modal .modal-actions,
 #user-details-modal .btn-suspend {
     display: none !important;
@@ -591,6 +690,7 @@ body {
     border: none;
     transition: background 0.2s;
 }
+
 #admin-password-modal #confirm-password-btn:hover {
     background: #9d3336 !important;
 }
@@ -606,3 +706,96 @@ body {
 #admin-password-modal .modal-actions {
     padding: 1.2rem 1rem !important;
 }
+<<<<<<< HEAD:public/css/admin.css
+=======
+
+/* Gig Details Modal Styles */
+#gig-details-modal-admin .modal-content {
+    max-width: 800px;
+}
+
+#gig-details-modal-admin .modal-body {
+    padding: 20px;
+}
+
+#gig-details-modal-admin .modal-body p {
+    margin-bottom: 5px;
+}
+
+#gig-details-modal-admin .gig-previews-container img {
+    max-width: 100px;
+    max-height: 100px;
+    margin: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+#gig-details-modal-admin #admin-gig-change-status-select {
+    margin-right: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Settings Section Styles */
+.settings-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+}
+
+.settings-actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Prevent text from breaking */
+}
+
+#admin-error-toast,
+#admin-success-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    font-size: 1rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#admin-error-toast i,
+#admin-success-toast i {
+    font-size: 1.2rem;
+}
+
+#admin-error-toast {
+    background-color: #e74c3c;
+}
+
+#admin-success-toast {
+    background-color: #2ecc71;
+}
+
+.change-role-btn {
+    background-color: #d63031;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.change-role-btn:hover, .change-role-btn:focus {
+    background-color: #b53f42;
+    color: #fff;
+}
+>>>>>>> 22722d3f6281ba400e8348f716b8f3a30c6211e6:css/admin.css
