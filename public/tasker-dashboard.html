@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasker Dashboard - TUP GrayHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="css/buyer-dashboard.css"> <!-- Global theme variables -->
+    <link rel="stylesheet" href="css/tasker-dashboard.css">
+     <script>
+      // Basic image error handling for dashboard images
+      function handleDashboardImageError(imgElement) {
+        if (!imgElement) return;
+        // Store original src to prevent infinite loop if default also fails
+        const originalSrc = imgElement.src;
+        imgElement.onerror = function() { 
+            // Only set to default if it's not already the default, to avoid loop
+            if (imgElement.src !== 'images/default-avatar.png') {
+                imgElement.src = 'images/default-avatar.png';
+            }
+            // If default also fails, this onerror will trigger again, but src won't change, stopping the loop.
+            // Optionally, hide or replace with initials if default fails too.
+            // For example:
+            // imgElement.style.display = 'none'; 
+            // const parent = imgElement.parentNode;
+            // if (parent && !parent.querySelector('.initials-placeholder')) {
+            //    const initials = document.createElement('div');
+            //    initials.className = 'initials-placeholder'; 
+            //    initials.textContent = imgElement.alt ? imgElement.alt.charAt(0).toUpperCase() : 'U';
+            //    parent.insertBefore(initials, imgElement);
+            // }
+        };
+        // If src is initially empty or obviously invalid, set to default right away
+        if (!imgElement.src || imgElement.src === window.location.href) { // Check against current page URL in case src is empty
+             imgElement.src = 'images/default-avatar.png';
+        }
+      }
+    </script>
+</head>
+<body class="tasker-dashboard-page">
+
+    <header class="tasker-main-header">
+        <div class="header-content-wrapper">
+            <div class="logo-area">
+                <h1>TUP GrayHub</h1>
+            </div>
+            <div class="search-bar-container-header"> <!-- Added container -->
+                <input type="text" id="tasker-dashboard-search-bar" class="search-bar-header" placeholder="Search services..." autocomplete="off">
+                <i class="fas fa-search search-icon-header"></i>
+                <div id="tasker-dashboard-search-suggestions" class="suggestions-dropdown"></div>
+            </div>
+            <div class="tasker-header-icons">
+                <a href="tasker-dashboard.html" class="header-icon-btn active header-text-btn">Dashboard</a>
+                <!-- Wrap notification bell for better dropdown positioning -->
+                <div class="header-icon-dropdown-wrapper">
+                    <a href="#" aria-label="Notifications" class="header-icon-btn"><i class="fa-solid fa-bell"></i></a>
+                    <!-- Notification dropdown will be inserted here by JS -->
+                </div>
+                <a href="messages.html?role=tasker" aria-label="Messages" class="header-icon-btn"><i class="fa-solid fa-envelope"></i></a>
+                <div class="header-icon-dropdown-wrapper" id="orders-dropdown-wrapper">
+                    <a href="#" aria-label="Orders Menu" class="header-icon-btn" id="orders-dropdown-trigger">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </a>
+                    <div class="dropdown-menu header-dropdown" id="orders-dropdown-menu">
+                        <a href="tasker-orders.html" class="dropdown-item">Manage Orders</a>
+                        <a href="tasker-gigs.html" class="dropdown-item">Manage Gigs</a> 
+                        <a href="earnings.html" class="dropdown-item">Earnings</a>
+                    </div>
+                </div>
+                <a href="profile-settings.html" aria-label="Profile" class="profile-icon-link" id="tasker-header-profile-link">
+                    <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="tasker-header-profile-img" onerror="handleDashboardImageError(this)">
+                </a>
+            </div>
+            <button class="burger-menu-toggle" id="burger-menu-toggle-tasker" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-page-container">
+        <div class="dashboard-content-layout">
+            <aside class="dashboard-sidebar" id="tasker-sidebar">
+                <div class="profile-summary">
+                    <div class="profile-picture-container">
+                        <img src="images/default-avatar.png" alt="User Profile" class="profile-pic-large" id="sidebar-profile-pic" onerror="handleDashboardImageError(this)">
+                    </div>
+                    <h3 id="sidebar-user-name">Loading...</h3>
+                    <p class="user-handle" id="sidebar-user-handle">@...</p>
+                    <button class="btn btn-primary view-profile-btn" id="view-profile-btn">View Profile</button>
+                </div>
+                <div class="stats-summary">
+                    <div class="stat-item">
+                        <span>Joined:</span>
+                        <span class="stat-value" id="joined-date-full">Loading...</span> <!-- MODIFIED ID -->
+                    </div>
+                    <a href="messages.html?role=tasker" class="stat-item-link"><span>Inbox</span><span class="stat-value" id="inbox-status">View All</span></a>
+                    <a href="tasker-orders.html?status=active" class="stat-item-link"><span>Active orders - <span id="active-orders-count-val">0</span></span><span class="stat-value" id="active-orders-value">(₱0.00) <i class="fas fa-chevron-right"></i></span></a>
+                    <a href="tasker-orders.html?status=completed" class="stat-item-link"><span>Completed orders - <span id="completed-orders-count-val">0</span></span><span class="stat-value"><i class="fas fa-chevron-right"></i></span></a>
+                    <a href="tasker-orders.html?status=canceled" class="stat-item-link"><span>Canceled orders - <span id="canceled-orders-count-val">0</span></span><span class="stat-value"><i class="fas fa-chevron-right"></i></span></a>
+                </div>
+                 <button class="btn btn-secondary dashboard-logout-btn" id="dashboard-logout-btn-sidebar"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </aside>
+
+            <main class="dashboard-main-content">
+                <h2 id="welcome-message" class="main-content-title">Welcome!</h2>
+
+                <section class="carousel-section">
+                    <div class="carousel-container">
+                        <div class="carousel-wrapper">
+                            <!-- Slide 1: Unlock Potential -->
+                            <div class="carousel-slide slide-theme-potential active">
+                                <div class="slide-content">
+                                    <h3>Unlock Your Potential on TUP GrayHub!</h3>
+                                    <p>Turn your unique skills and talents into real earnings, right within TUP community.</p>
+                                </div>
+                                <img src="images/carousel-image-1.png" alt="Unlock Potential Illustration" class="slide-image">
+                            </div>
+                            <!-- Slide 2: Craft Gigs -->
+                            <div class="carousel-slide slide-theme-gigs"> 
+                                <div class="slide-content">
+                                    <h3>Craft Gigs That Get Noticed!</h3>
+                                    <p>Make a great first impression with clear descriptions, appealing visuals, and fair pricing to attract buyers.</p>
+                                </div>
+                                 <img src="images/carousel-image-2.png" alt="Craft Gigs Illustration" class="slide-image">
+                            </div>
+                            <!-- Slide 3: Master Workflow -->
+                            <div class="carousel-slide slide-theme-workflow">
+                                <div class="slide-content">
+                                    <h3>Master Your Workflow & Communication!</h3>
+                                    <p>Seamlessly manage your orders, from initial contact to final delivery. Clear communication and timely updates are key to happy clients and great reviews.</p>
+                                </div>
+                                 <img src="images/carousel-image-3.png" alt="Master Workflow Illustration" class="slide-image">
+                            </div>
+                            <!-- Slide 4: Level Up -->
+                            <div class="carousel-slide slide-theme-levelup">
+                                <div class="slide-content">
+                                    <h3>Level Up Your Tasker Game on GrayHub!</h3>
+                                    <p>Turn positive feedback into more opportunities. Explore tools to expand your services, manage your reputation, and maximize your earnings.</p>
+                                </div>
+                                 <img src="images/carousel-image-4.png" alt="Level Up Illustration" class="slide-image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots">
+                        <!-- Dots will be dynamically generated if slides exist, or use static if preferred -->
+                        <!-- <span class="dot active" data-slide-index="0"></span>
+                        <span class="dot" data-slide-index="1"></span>
+                        <span class="dot" data-slide-index="2"></span>
+                        <span class="dot" data-slide-index="3"></span> -->
+                    </div>
+                </section>
+
+                <section class="dashboard-quick-stats">
+                     <h3 class="section-title">Quick Overview</h3>
+                     <div class="stats-cards-grid">
+                         <div class="stat-card"><h4>Active Orders</h4><p class="stat-card-value" id="quick-active-orders">0</p><a href="tasker-orders.html?status=active">View Details</a></div>
+                         <div class="stat-card"><h4>Pending Approval</h4><p class="stat-card-value" id="quick-pending-gigs">0</p><a href="tasker-gigs.html?status=pending">Manage Gigs</a></div>
+                         <div class="stat-card"><h4>Total Earnings (Month)</h4><p class="stat-card-value currency" id="quick-earned-month">₱0.00</p><a href="earnings.html">View Earnings</a></div>
+                         <div class="stat-card"><h4>Response Rate</h4><p class="stat-card-value" id="quick-response-rate">N/A</p><span>Keep it high!</span></div>
+                     </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/tasker-header.js" defer></script>
+    <script src="js/tasker-dashboard.js" defer></script> <!-- Added defer -->
+</body>
+</html>

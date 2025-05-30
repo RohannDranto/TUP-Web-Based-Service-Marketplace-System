@@ -1,0 +1,158 @@
+<!-- public/buyer-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUP GrayHub - Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="css/buyer-dashboard.css">
+    <!-- Link to role-modal.css if it's separate, or ensure styles are in buyer-dashboard.css -->
+    <link rel="stylesheet" href="css/role-modal.css">
+</head>
+<body class="buyer-dashboard-page">
+
+    <header class="main-header">
+        <div class="header-content-wrapper container">
+            <h1><a href="buyer-dashboard.html" style="text-decoration: none; color: inherit;">TUP GrayHub</a></h1>
+            <div class="search-container-header">
+                <i class="fas fa-search search-icon-header"></i>
+                <input type="text" class="search-bar-header" placeholder="Search services, people, etc." autocomplete="off">
+                <div id="buyer-dashboard-search-suggestions" style="display: none;"></div>
+            </div>
+            <div class="desktop-nav-icons">
+                <div class="header-icon-dropdown-wrapper">
+                    <a href="#" aria-label="Notifications" class="header-icon-btn"><i class="fa-solid fa-bell"></i></a>
+                    <!-- Notification dropdown will be inserted here by buyer-header.js -->
+                </div>
+                <a href="messages.html" aria-label="Messages" class="header-icon-btn"><i class="fa-solid fa-envelope"></i></a>
+                <a href="favorites.html" aria-label="Favorites" class="header-icon-btn"><i class="fa-solid fa-heart"></i></a>
+                <a href="my-orders.html" aria-label="My Orders" class="header-icon-btn" id="my-orders-link-header">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </a>
+                <a href="profile-settings.html" aria-label="Profile" id="desktop-profile-link" class="header-icon-btn">
+                    <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="header-profile-img-desktop">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-section">
+        <div class="container category-chips-container">
+            <div class="categories">
+                <div class="category-chip active" data-category="all"><i class="fas fa-grip-horizontal"></i>All</div>
+                <div class="category-chip" data-category="Tutoring"><i class="fas fa-chalkboard-teacher"></i>Tutoring</div>
+                <div class="category-chip" data-category="Cellphone Repairs"><i class="fas fa-mobile-alt"></i>Cellphone Repairs</div>
+                <div class="category-chip" data-category="3D Modeling & Rendering"><i class="fas fa-cube"></i>3D Modeling & Rendering</div>
+                <div class="category-chip" data-category="Crochet Handcrafting"><i class="fas fa-mitten"></i>Crochet Handcrafting</div>
+                <div class="category-chip" data-category="Architectural Drawings"><i class="fas fa-drafting-compass"></i>Architectural Drawings</div>
+                <div class="category-chip" data-category="Writing & Editing"><i class="fas fa-pen-nib"></i>Writing & Editing</div>
+                <div class="category-chip" data-category="Graphic Design"><i class="fas fa-palette"></i>Graphic Design</div>
+                <div class="category-chip" data-category="Programming & Tech"><i class="fas fa-code"></i>Programming & Tech</div>
+                <div class="category-chip" data-category="Other"><i class="fas fa-ellipsis-h"></i>Other</div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container page-content-buyer">
+        <section class="service-section popular-section">
+            <div class="section-header">
+                <h2>Popular Services</h2>
+                <a href="search.html?sort=popular" class="see-all">See All</a>
+            </div>
+            <div id="popular-gigs-list" class="service-row popular-services">
+                <!-- Popular gigs will be populated here by JS -->
+            </div>
+        </section>
+
+        <section class="service-section all-gigs-section">
+            <div class="section-header">
+                <h2>Recently Viewed & More</h2>
+                <a href="search.html" class="see-all">See All</a>
+            </div>
+            <div id="all-gigs-list-mainpage" class="service-grid recent-services">
+                <!-- All gigs will be populated here by JS -->
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="buyer-dashboard.html" class="nav-item active" data-page="home"><i class="fa-solid fa-store"></i><span>Marketplace</span></a>
+        <a href="favorites.html" class="nav-item" data-page="favorites"><i class="fa-solid fa-heart"></i><span>Favorites</span></a>
+        <a href="my-orders.html" class="nav-item" data-page="orders"><i class="fa-solid fa-receipt"></i><span>My Orders</span></a>
+        <a href="messages.html" class="nav-item" data-page="messages"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+        <a href="profile-settings.html" class="nav-item" data-page="profile" id="mobile-profile-link">
+            <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="header-profile-img-mobile"><span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Role Selection Modal - Placed here -->
+    <div id="role-selection-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content role-modal-content">
+            <div class="modal-header">
+                <h2>Welcome to TUP GrayHub!</h2>
+                <p>To get started, please tell us how you'll primarily use the platform.</p>
+            </div>
+            <div class="modal-body">
+                <div class="role-options">
+                    <div class="role-option" data-role="buyer" tabindex="0">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>I'm a Buyer</h3>
+                        <p>I'm looking to hire taskers for services.</p>
+                    </div>
+                    <div class="role-option" data-role="tasker" tabindex="0">
+                        <i class="fas fa-tools"></i>
+                        <h3>I'm a Tasker</h3>
+                        <p>I want to offer my skills and services.</p>
+                    </div>
+                    <div class="role-option" data-role="both" tabindex="0">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Both Buyer & Tasker</h3>
+                        <p>I want to hire taskers and offer services.</p>
+                    </div>
+                </div>
+                <div id="role-preferences" style="display: none; margin-top: 20px;">
+                    <!-- Buyer Preferences -->
+                    <div class="preference-group buyer-prefs" style="display: none;">
+                        <label for="buyerCategory">As a Buyer, I'm mostly interested in:</label>
+                        <select id="buyerCategory" name="buyerCategory" class="form-control">
+                            <option value="">Select a category (optional)</option>
+                            <option value="Academic Support">Academic Support (Tutoring, Proofreading)</option>
+                            <option value="Creative Services">Creative Services (Design, Writing, Arts)</option>
+                            <option value="Technical Skills">Technical Skills (Repairs, Coding, IT)</option>
+                            <option value="Handicrafts & Custom Items">Handicrafts & Custom Items</option>
+                            <option value="Event Support">Event Support (Photography, Planning)</option>
+                            <option value="Personal Errands">Personal Errands & Tasks</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <!-- Tasker Preferences -->
+                    <div class="preference-group tasker-prefs" style="display: none;">
+                        <label for="taskerType">As a Tasker, I primarily offer services as a/an:</label>
+                        <select id="taskerType" name="taskerType" class="form-control">
+                            <option value="">Select your primary tasker type (optional)</option>
+                            <option value="Tutor">Tutor / Educator</option>
+                            <option value="Designer">Designer (Graphic, Web, 3D)</option>
+                            <option value="Technician">Technician (Repairs, IT Support)</option>
+                            <option value="Artisan">Artisan / Crafter</option>
+                            <option value="Writer">Writer / Editor / Proofreader</option>
+                            <option value="Developer">Developer / Programmer</option>
+                            <option value="Consultant">Consultant / Advisor</option>
+                            <option value="Photographer">Photographer / Videographer</option>
+                            <option value="Event Helper">Event Helper / Planner</option>
+                            <option value="General Tasker">General Tasker / Errand Runner</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="confirm-role-btn" class="btn btn-primary" disabled>Confirm Selection</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/buyer-header.js" defer></script>
+    <script src="js/buyer-dashboard.js" defer></script> <!-- Ensure modal JS logic is in this file or a linked global script -->
+</body>
+</html>

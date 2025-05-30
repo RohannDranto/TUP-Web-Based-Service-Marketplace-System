@@ -1,0 +1,220 @@
+.role-selection-container {
+    max-width: 1000px; /* Increased max-width for 3 cards */
+    margin: 40px auto;
+    padding: 30px; /* Slightly more padding */
+    font-family: 'Poppins', sans-serif;
+    text-align: center; /* Center align title and subtitle */
+}
+
+.logo-container {
+    margin-bottom: 20px;
+}
+
+.logo-container img.logo {
+    max-width: 80px; /* Adjust as needed */
+    height: auto;
+}
+
+h1 {
+    font-size: 2.5em; /* Larger title */
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 40px; /* More space before cards */
+}
+
+.role-cards {
+    display: flex;
+    gap: 25px; /* Slightly more gap */
+    margin-top: 30px;
+    justify-content: center; /* Center cards if they don't fill width */
+    flex-wrap: wrap; /* Allow cards to wrap on smaller screens before media query */
+}
+
+.role-card {
+    flex: 1 1 280px; /* Flex grow, shrink, basis for better wrapping */
+    min-width: 280px; /* Minimum width for cards */
+    max-width: 320px; /* Maximum width for cards */
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    background-color: #fff;
+    position: relative; /* For absolute positioning of the indicator */
+}
+
+.role-card:hover {
+    transform: translateY(-8px); /* More pronounced hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); /* Enhanced shadow */
+}
+
+.role-card.selected {
+    border-color: #c41e3a;
+    background-color: #fdf5f7; /* Lighter, more subtle background for selected */
+    box-shadow: 0 5px 15px rgba(196, 30, 58, 0.2); /* Shadow for selected card */
+    transform: translateY(-5px);
+}
+
+.role-card .selected-indicator {
+    display: none;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px; /* Larger indicator */
+    color: #c41e3a;
+}
+
+.role-card.selected .selected-indicator {
+    display: block;
+}
+
+.role-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #c41e3a;
+}
+
+.role-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.role-description {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.role-features {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.role-feature {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.role-feature i {
+    margin-right: 10px;
+    color: #c41e3a;
+}
+
+.continue-btn {
+    background-color: #c41e3a;
+    color: white;
+    border: none;
+    padding: 14px 35px; /* Slightly larger button */
+    border-radius: 8px; /* More rounded */
+    font-size: 18px; /* Larger font */
+    font-weight: 600; /* Bolder font */
+    margin-top: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto; /* Adjust width as needed, or set a specific width */
+    min-width: 200px;
+    display: block; /* Make it a block to center it with margin auto */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.continue-btn:hover:not(:disabled) { /* Ensure hover only when not disabled */
+    background-color: #a01830;
+    transform: translateY(-2px); /* Add slight lift on hover */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.continue-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Success Message Styling (from role-selection.js) */
+.success-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #28a745; /* Green for success */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    opacity: 0;
+    animation: fadeInSlideDown 0.5s forwards;
+}
+
+.success-message i {
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+@keyframes fadeInSlideDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .role-selection-container {
+        max-width: 100%; /* Allow full width */
+        padding: 20px; /* Adjust padding */
+    }
+    /* .role-cards { // Flex-wrap should handle this, but can adjust if needed
+        flex-direction: column; 
+        align-items: center; 
+    } */
+    .role-card {
+        /* flex-basis will handle sizing, ensure it doesn't get too small */
+        min-width: 260px; /* Adjust min-width for smaller screens if needed */
+        margin-bottom: 20px; 
+    }
+    .role-cards .role-card:last-child {
+        margin-bottom: 0; /* Or keep margin if preferred */
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+    .subtitle {
+        font-size: 1em;
+    }
+    .role-card {
+        padding: 20px;
+        flex-basis: 100%; /* Make cards take full width when screen is very small */
+    }
+    .role-title {
+        font-size: 20px;
+    }
+    .role-icon {
+        font-size: 40px;
+    }
+    .continue-btn {
+        padding: 12px 30px;
+        font-size: 16px;
+        width: 100%; /* Make button full width on small screens */
+        max-width: 320px; /* But not too wide */
+    }
+}

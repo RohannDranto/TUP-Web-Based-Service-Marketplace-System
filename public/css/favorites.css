@@ -1,0 +1,184 @@
+/* public/css/favorites.css */
+
+/* Ensure global variables from buyer-dashboard.css are available.
+   This file assumes buyer-dashboard.css is loaded first and defines :root variables.
+   If not, you might need to copy relevant :root variables here or into a shared theme.css */
+
+.favorites-page-container {
+    /* MODIFIED: Reduced top padding to move content higher */
+    padding-top: var(--gap-medium); /* Was: calc(var(--header-height) + var(--gap-default)); */
+                                     /* Now, it will be closer to the fixed header. Adjust var(--gap-medium) as needed. */
+                                     /* If your header is NOT fixed, you might need to add back var(--header-height) */
+
+    padding-bottom: calc(70px + var(--gap-default)); 
+    padding-left: var(--content-padding-horizontal);
+    padding-right: var(--content-padding-horizontal);
+    max-width: var(--content-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.favorites-header { 
+    margin-bottom: var(--gap-default); 
+    /* You could also apply a negative margin-top here if padding-top on container is too much */
+    /* margin-top: calc(-1 * var(--gap-small)); */ /* Example: moves it up by gap-small */
+}
+
+.favorites-title-section {
+    padding-bottom: var(--gap-medium);
+    border-bottom: 1px solid var(--border-color-divider);
+}
+
+.favorites-title-section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0 0 var(--gap-small) 0;
+    display: flex;
+    align-items: center;
+}
+
+.favorites-title-section .page-title-icon {
+    margin-left: var(--gap-small);
+    color: var(--brand-primary);
+    font-size: 1.6rem; 
+}
+
+.favorites-title-section p { 
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    margin: 0;
+    white-space: nowrap;    
+    overflow: hidden;       
+    text-overflow: ellipsis;
+}
+
+
+/* Empty state styling */
+.empty-state-message {
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 24px; 
+    background: var(--bg-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    grid-column: 1 / -1; 
+    min-height: 350px; 
+    margin-top: var(--gap-medium); 
+}
+.empty-state-message.show { 
+    display: flex;
+}
+
+.empty-state-icon {
+    font-size: 4rem; 
+    color: var(--brand-primary-light); 
+    margin-bottom: var(--gap-default); 
+}
+
+.empty-state-message strong {
+    font-size: 1.3rem; 
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: var(--gap-small);
+}
+.empty-state-message span { 
+    font-size: 1rem;
+    color: var(--text-medium);
+    margin-bottom: var(--gap-default);
+    max-width: 450px; 
+    line-height: 1.6;
+}
+
+.empty-state-cta.btn.btn-primary { 
+    padding: 12px 30px; 
+    font-size: 1rem; 
+}
+
+
+/* Favorites Grid (using the class from HTML) */
+.lists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--gap-default);
+}
+
+.lists-grid .service-card-large .provider-info .provider-name {
+    color: var(--text-medium); 
+}
+
+.lists-grid .service-card-large .provider-badge {
+    font-size: 0.75rem; 
+    padding: 3px 10px;
+    border-radius: var(--radius-badge);
+    background: var(--brand-primary-light);
+    color: var(--brand-primary);
+    font-weight: 500;
+    margin-left: var(--gap-small);
+}
+
+.lists-grid .service-card-large .heart-icon {
+    color: var(--color-danger); 
+    font-size: 1.3rem; 
+}
+.lists-grid .service-card-large .heart-icon:hover {
+    transform: scale(1.15); 
+    color: darken(var(--color-danger), 10%);
+}
+
+
+/* Responsive adjustments for the grid */
+@media (max-width: 992px) {
+    .lists-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .favorites-page-container { 
+        padding-left: var(--gap-medium);
+        padding-right: var(--gap-medium);
+    }
+    .favorites-title-section p { 
+        white-space: normal; 
+        overflow: visible;
+        text-overflow: clip;
+    }
+}
+
+@media (max-width: 768px) {
+    .lists-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+    .favorites-title-section h2 { font-size: 1.6rem; }
+    .favorites-title-section p { font-size: 0.9rem; }
+
+}
+
+@media (max-width: 576px) {
+    .lists-grid {
+        grid-template-columns: 1fr; 
+    }
+    .favorites-page-container {
+        /* If header is fixed, this still needs to account for it, 
+           but the general content padding can be smaller.
+           If var(--header-height) is defined in buyer-dashboard.css, it will be used.
+           Let's assume buyer-dashboard.css OR tasker-dashboard.css body padding-top handles header offset.
+           So, here we just adjust the page container's own padding.
+        */
+        padding-top: var(--gap-small); /* Further reduced top padding on very small screens */
+    }
+    .empty-state-message {
+        padding: 32px 16px;
+    }
+    .empty-state-icon { font-size: 3rem; }
+    .empty-state-message strong { font-size: 1.1rem; }
+    .empty-state-message span { font-size: 0.9rem; }
+
+    .favorites-title-section p { 
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+}

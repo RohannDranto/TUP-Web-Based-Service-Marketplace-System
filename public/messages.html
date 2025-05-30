@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - TUP GrayHub</title>
+    <link rel="stylesheet" href="css/buyer-dashboard.css"> <!-- Assuming a shared or similar base style -->
+    <link rel="stylesheet" href="css/messages.css"> <!-- Specific styles for messages page -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-page-container">
+        <!-- Header will be dynamically inserted by JavaScript -->
+        <header class="buyer-main-header" id="main-header-placeholder">
+            <!-- Placeholder for buyer/tasker header -->
+        </header>
+
+        <main class="messages-main-content">
+            <div class="messages-container">
+                <aside class="conversations-sidebar">
+                    <div class="sidebar-header">
+                        <h2>Chats</h2>
+                        <button id="new-message-btn" title="New Message (Not Implemented Yet)">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                    <div class="search-conversations">
+                        <input type="text" id="search-conversations-input" placeholder="Search chats...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="conversations-list" id="conversations-list">
+                        <!-- Conversation items will be dynamically populated here -->
+                        <!-- Example Conversation Item:
+                        <div class="conversation-item active" data-conversation-id="1">
+                            <img src="images/default-avatar.png" alt="User Avatar" class="conversation-avatar">
+                            <div class="conversation-details">
+                                <span class="conversation-name">John Doe</span>
+                                <span class="conversation-last-message">Okay, sounds good! I will...</span>
+                            </div>
+                            <div class="conversation-meta">
+                                <span class="conversation-time">10:30 AM</span>
+                                <span class="unread-count">2</span>
+                            </div>
+                        </div>
+                        -->
+                    </div>
+                </aside>
+
+                <section class="chat-area">
+                    <div class="chat-header" id="chat-header">
+                        <!-- Selected chat's header will be populated here -->
+                        <!-- Example Chat Header:
+                        <img src="images/default-avatar.png" alt="User Avatar" class="chat-avatar">
+                        <div class="chat-user-info">
+                            <span class="chat-user-name">John Doe</span>
+                            <span class="chat-user-status">Online</span>
+                        </div>
+                        <div class="chat-actions">
+                            <button title="More Options (Not Implemented)"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        -->
+                         <p class="no-chat-selected">Select a conversation to start chatting.</p>
+                    </div>
+
+                    <div class="message-list" id="message-list">
+                        <!-- Messages will be dynamically populated here -->
+                        <!-- Example Messages:
+                        <div class="message-item received">
+                            <p class="message-text">Hello! How are you?</p>
+                            <span class="message-time">10:30 AM</span>
+                        </div>
+                        <div class="message-item sent">
+                            <p class="message-text">I'm good, thanks! How about you?</p>
+                            <span class="message-time">10:31 AM</span>
+                        </div>
+                        -->
+                    </div>
+
+                    <div class="message-input-area" id="message-input-area" style="display: none;"> <!-- Hidden by default -->
+                        <textarea id="message-input" placeholder="Type your message..."></textarea>
+                        <button id="send-message-btn" title="Send Message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/messages.js"></script>
+    <!-- Include buyer or tasker header script based on user role -->
+    <!-- This will be handled by a common script or conditional loading in messages.js -->
+</body>
+</html>

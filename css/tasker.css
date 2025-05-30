@@ -1,331 +1,64 @@
-/* Tasker Homepage Custom Styles */
-.create-gig-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 2.5rem 0 2rem 0;
-}
-.create-gig-card {
-  background: #f5f6fa;
-  border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(9,132,227,0.08);
-  padding: 2.2rem 2.5rem 2rem 2.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 420px;
-  width: 100%;
-  margin: 0 auto;
-  text-align: center;
-}
-.create-gig-card .gig-icon {
-  font-size: 2.5rem;
-  color: #0984e3;
-  margin-bottom: 0.7rem;
-}
-.create-gig-card .gig-title {
-  font-size: 1.3rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #222;
-}
-.create-gig-card .gig-desc {
-  color: #636e72;
-  font-size: 1.05rem;
-  margin-bottom: 1.5rem;
-}
-.create-gig-btn {
-  background: linear-gradient(90deg, #0984e3 60%, #00b894 100%);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.9rem 2.2rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  box-shadow: 0 2px 8px rgba(9,132,227,0.10);
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.create-gig-btn:hover {
-  background: linear-gradient(90deg, #005fa3 60%, #009e6d 100%);
-  box-shadow: 0 4px 16px rgba(9,132,227,0.13);
-}
-.gig-modal-bg {
-  display: none;
-  position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
-  background: rgba(0,0,0,0.45);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
+/* ... existing code ... */
+
+/* Header Dropdown Menu */
+.header-menu {
+  position: relative;
+  display: inline-block;
 }
 
-.gig-modal-bg.active {
-  display: flex;
-}
-.gig-modal {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 420px;
-  padding: 0 0 2rem 0;
-  position: relative;
-  z-index: 1000;
-  margin: 0 auto;
-  overflow: hidden;
-}
-.gig-modal-header {
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid #ececec;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.gig-modal-header h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0;
-  color: #222;
-  letter-spacing: 0.01em;
-}
-.close-gig-modal {
+.header-menu-button {
+  color: #fff;
   background: none;
   border: none;
-  font-size: 1.5rem;
-  color: #555;
+  font-size: 1.3rem;
   cursor: pointer;
   padding: 0;
-  line-height: 1;
-}
-.close-gig-modal:hover {
-  color: #b53f42;
-}
-.gig-modal form {
-  padding: 0 2rem;
-}
-.gig-modal label {
-  display: block;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-  color: #555;
-  font-weight: 500;
-}
-.gig-modal input,
-.gig-modal textarea {
-  width: 100%;
-  padding: 0.85rem 1.1rem;
-  border: 1.5px solid #ececec;
-  border-radius: 8px;
-  font-size: 1rem;
-  background: #fafbfc;
-  margin-bottom: 0.7rem;
-  box-sizing: border-box;
-  transition: border 0.2s;
-}
-.gig-modal input:focus,
-.gig-modal textarea:focus {
-  border: 1.5px solid #b53f42;
-  outline: none;
-}
-.gig-modal textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-.gig-image-link {
-  display: block;
-  width: 100%;
-  margin-bottom: 1rem;
-  padding: 0.85rem 1.1rem;
-  border: 1.5px solid #ececec;
-  border-radius: 8px;
-  font-size: 1rem;
-  background: #fafbfc;
-  color: #b53f42;
-  font-weight: 400;
-  box-sizing: border-box;
-  text-decoration: none;
-  cursor: pointer;
-  transition: border 0.2s, color 0.2s;
-  outline: none;
-}
-.gig-image-link:hover, .gig-image-link:focus {
-  border: 1.5px solid #b53f42;
-  color: #9d3336;
-  text-decoration: none;
-}
-.submit-gig-btn {
-  width: 100%;
-  padding: 1rem;
-  background: #b53f42;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.submit-gig-btn:hover {
-  background: #9d3336;
-}
-#gig-image-preview {
-  display: block;
-  max-width: 100%;
-  margin: 0.5rem 0 1rem 0;
-  border-radius: 8px;
-  border: 1.5px solid #b53f42;
-  background: #f8f9fa;
-  margin-left: 2rem;
-  margin-right: 2rem;
-}
-@media (max-width: 600px) {
-  .gig-modal {
-    padding: 0.5rem 0.2rem 1.2rem 0.2rem;
-    width: 98vw;
-  }
-  .create-gig-card {
-    padding: 1.2rem 0.5rem;
-  }
-}
-.create-gig-card-red {
-  background: #fff;
-  border: 2px solid var(--primary-color);
-  border-radius: var(--border-radius);
-  box-shadow: var(--card-shadow);
-  padding: 2rem 2rem 1.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  text-align: center;
-  min-width: 0;
-}
-.create-gig-card-red .gig-icon {
-  font-size: 2.2rem;
-  color: var(--primary-color);
-  margin-bottom: 0.5rem;
-}
-.create-gig-card-red .gig-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-  color: var(--primary-color);
-}
-.create-gig-card-red .gig-desc {
-  color: var(--text-light);
-  font-size: 1.01rem;
-  margin-bottom: 1.2rem;
-}
-.create-gig-card-red .create-gig-btn {
-  background: linear-gradient(90deg, var(--primary-color) 60%, var(--primary-gradient-end) 100%);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.8rem 2rem;
-  font-size: 1.08rem;
-  font-weight: 600;
-  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  box-shadow: 0 2px 8px rgba(181,63,66,0.10);
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.create-gig-card-red .create-gig-btn:hover {
-  background: linear-gradient(90deg, #9d3336 60%, #b53f42 100%);
-  box-shadow: 0 4px 16px rgba(181,63,66,0.13);
-}
-.gig-modal select {
-  width: 100%;
-  padding: 0.85rem 1.1rem;
-  border: 1.5px solid #ececec;
-  border-radius: 8px;
-  font-size: 1rem;
-  background: #fafbfc;
-  margin-bottom: 0.7rem;
-  box-sizing: border-box;
-  transition: border 0.2s;
-  color: #222;
-  font-family: 'Poppins', sans-serif;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-image: url('data:image/svg+xml;utf8,<svg fill="%23b53f42" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
-  background-repeat: no-repeat;
-  background-position: right 1.1rem center;
-  background-size: 1.2em;
-}
-.gig-modal select:focus {
-  border: 1.5px solid #b53f42;
-  outline: none;
 }
 
-/* Add styles to make active gigs look like popular services */
-#active-gigs-list {
-  display: flex;
-  overflow-x: auto;
-  white-space: nowrap;
-  gap: 15px;
-  padding-bottom: 10px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-#active-gigs-list::-webkit-scrollbar {
-  display: none;
-}
-.active-gig-card {
-  background-color: white;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--card-shadow);
-  width: 220px;
-  flex-shrink: 0;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  margin: 0;
-  padding: 0;
-}
-.active-gig-card .active-gig-image {
-  display: block;
-  width: 100%;
-  height: 140px;
-  object-fit: contain;
-  background-color: #fff;
-  border-radius: 0;
-}
-.active-gig-card .active-gig-title {
-  padding: 16px;
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.3;
-  flex-grow: 1;
-  color: #222;
-  margin: 0;
+.header-menu-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
   background: white;
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  min-width: 180px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: none;
+  z-index: 1000;
+  overflow: hidden;
+  margin-top: 8px;
 }
-@media (min-width: 600px) {
-  #active-gigs-list {
-    gap: 28px;
-  }
-  .active-gig-card {
-    width: 260px;
-  }
-  .active-gig-card .active-gig-image {
-    height: 130px;
-  }
-  .active-gig-card .active-gig-title {
-    font-size: 1.18rem;
-    padding: 20px;
-  }
-} 
+
+.header-menu-dropdown.show {
+  display: block;
+}
+
+.header-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  color: #2d3436;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #f1f2f6;
+  font-size: 0.95rem;
+}
+
+.header-menu-item:last-child {
+  border-bottom: none;
+}
+
+.header-menu-item i {
+  margin-right: 10px;
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+
+.header-menu-item:hover {
+  background-color: #f8f9fa;
+  text-decoration: none;
+  color: #b53f42;
+}

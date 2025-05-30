@@ -1,0 +1,275 @@
+/* public/css/role-modal.css */
+
+/*
+  It's recommended to have your :root variables defined in a global CSS file
+  (like buyer-dashboard.css or a theme.css) that is loaded BEFORE this file.
+  For completeness, if this file might be used standalone or you want to ensure
+  these variables are defined, you can include them here. However, this can lead
+  to duplication if they are already in buyer-dashboard.css.
+*/
+
+/*
+:root {
+    --brand-primary: #9B2D40;
+    --brand-primary-dark: #802437;
+    --brand-primary-light: #EED7D7;
+    --text-dark: #2c3e50;
+    --text-medium: #555b6e;
+    --text-light: #7f8c8d;
+    --text-on-primary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #ffffff;
+    --border-color-light: #e0e6ed;
+    --border-color-input: #ced4da;
+    --border-color-divider: #dee2e6;
+    --radius-card: 10px;
+    --radius-input: 6px;
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+    --shadow-strong: 0 6px 20px rgba(0,0,0,0.12);
+    --btn-primary-bg: var(--brand-primary);
+    --btn-primary-text: var(--text-on-primary);
+    --btn-primary-hover-bg: var(--brand-primary-dark);
+}
+*/
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent backdrop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050; /* High z-index to be on top */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0s linear 0.3s; /* Delay visibility transition */
+    box-sizing: border-box;
+    padding: 15px; /* Add padding for smaller screens to prevent modal touching edges */
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-in-out, visibility 0s linear 0s;
+}
+
+.modal-content.role-modal-content {
+    background-color: var(--bg-card, #fff); /* Fallback if var not defined */
+    padding: 30px 35px; /* Increased padding slightly */
+    border-radius: var(--radius-card, 10px);
+    box-shadow: var(--shadow-strong, 0 5px 15px rgba(0,0,0,0.25));
+    width: 100%; /* Take full width of padded overlay */
+    max-width: 680px; /* Slightly wider for better option layout */
+    text-align: center;
+    transform: scale(0.95) translateY(10px); /* Initial state for animation */
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease-in-out;
+    opacity: 0; /* Start hidden for animation */
+    max-height: 90vh; /* Prevent modal from being taller than viewport */
+    overflow-y: auto; /* Allow scrolling within modal if content overflows */
+    box-sizing: border-box;
+}
+
+.modal-overlay.active .modal-content.role-modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.role-modal-content .modal-header {
+    margin-bottom: 25px;
+}
+
+.role-modal-content .modal-header h2 {
+    color: var(--brand-primary, #9B2D40);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.role-modal-content .modal-header p {
+    color: var(--text-medium, #555b6e);
+    margin-bottom: 0; /* Reduced from 25px as .modal-header has its own margin */
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.role-options {
+    display: flex;
+    justify-content: space-around; /* Distributes space for 2-3 items well */
+    gap: 20px;
+    margin-bottom: 25px; /* Increased margin */
+}
+
+.role-option {
+    flex: 1; /* Allows options to grow and shrink equally */
+    min-width: 150px; /* Minimum width for each option */
+    padding: 25px 20px; /* Increased padding */
+    border: 2px solid var(--border-color-light, #e0e6ed);
+    border-radius: var(--radius-card, 10px);
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    text-align: center;
+    background-color: var(--bg-input, #f8f9fa); /* Light background for options */
+}
+
+.role-option:hover {
+    border-color: var(--brand-primary-light, #EED7D7);
+    box-shadow: var(--shadow-light, 0 4px 12px rgba(0,0,0,0.06));
+    transform: translateY(-4px) scale(1.02); /* More pronounced hover */
+}
+
+.role-option.selected {
+    border-color: var(--brand-primary, #9B2D40);
+    background-color: var(--brand-primary-light, #EED7D7);
+    box-shadow: 0 0 15px rgba(155, 45, 64, 0.25); /* Softer, more spread shadow */
+    transform: translateY(-2px) scale(1.01); /* Slight lift when selected */
+}
+
+.role-option.selected h3 {
+    color: var(--brand-primary, #9B2D40);
+}
+.role-option.selected i {
+    color: var(--brand-primary, #9B2D40); /* Ensure icon color matches */
+}
+
+
+.role-option i {
+    font-size: 2.8rem; /* Larger icon */
+    color: var(--brand-primary, #9B2D40);
+    margin-bottom: 18px; /* More space below icon */
+    display: block;
+    transition: color 0.25s ease-in-out;
+}
+
+.role-option h3 {
+    font-size: 1.15rem; /* Slightly larger title */
+    font-weight: 600;
+    color: var(--text-dark, #2c3e50);
+    margin-top: 0; /* Remove default margin */
+    margin-bottom: 10px; /* Increased space */
+    transition: color 0.25s ease-in-out;
+}
+
+.role-option p {
+    font-size: 0.88rem; /* Slightly larger description */
+    color: var(--text-medium, #555b6e);
+    line-height: 1.5; /* Improved readability */
+    margin-bottom: 0; /* Remove default margin */
+}
+
+#role-preferences {
+    border-top: 1px solid var(--border-color-divider, #dee2e6);
+    padding-top: 25px; /* More padding */
+    margin-top: 25px; /* More space above preferences */
+}
+
+.preference-group {
+    margin-bottom: 20px; /* Increased margin */
+    text-align: left;
+}
+
+.preference-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 10px; /* More space below label */
+    color: var(--text-dark, #2c3e50);
+    font-size: 0.95rem; /* Slightly larger label */
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px; /* More padding */
+    border: 1px solid var(--border-color-input, #ced4da);
+    border-radius: var(--radius-input, 6px);
+    font-size: 0.95rem; /* Slightly larger font */
+    background-color: var(--bg-input, #f8f9fa); /* Consistent with role-option bg */
+    color: var(--text-dark, #2c3e50);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: var(--brand-primary, #9B2D40);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(155, 45, 64, 0.2); /* Softer focus shadow */
+}
+
+.modal-actions {
+    margin-top: 35px; /* More space above button */
+}
+
+.modal-actions .btn { /* Assumes .btn and .btn-primary are defined globally */
+    padding: 12px 35px; /* Wider button */
+    font-size: 1.05rem; /* Larger button text */
+    min-width: 200px; /* Minimum width for the button */
+}
+
+.modal-actions .btn:disabled {
+    background-color: var(--text-light, #7f8c8d); /* Use text-light for disabled bg */
+    border-color: var(--text-light, #7f8c8d); /* Match border */
+    color: var(--bg-card, #fff); /* Text color on disabled */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.modal-actions .btn:disabled:hover {
+    background-color: var(--text-light, #7f8c8d); /* No change on hover for disabled */
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .role-options {
+        flex-direction: column;
+        gap: 15px; /* Reduced gap for column layout */
+    }
+    .modal-content.role-modal-content {
+        padding: 25px 20px; /* Adjust padding for smaller screens */
+        max-width: 95%; /* Allow it to be wider on smaller screens */
+    }
+    .role-modal-content .modal-header h2 {
+        font-size: 1.5rem;
+    }
+    .role-modal-content .modal-header p {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+    .role-option {
+        min-width: auto; /* Allow to shrink in column */
+        padding: 20px 15px;
+    }
+    .role-option i {
+        font-size: 2.2rem; /* Slightly smaller icon on mobile */
+        margin-bottom: 12px;
+    }
+    .role-option h3 {
+        font-size: 1.05rem; /* Adjust title size */
+    }
+    .modal-actions .btn {
+        width: 100%; /* Full width button on mobile */
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .role-modal-content .modal-header h2 {
+        font-size: 1.3rem;
+    }
+    .role-modal-content .modal-header p {
+        font-size: 0.85rem;
+    }
+    .role-option i {
+        font-size: 2rem;
+    }
+     .role-option h3 {
+         font-size: 1rem;
+     }
+     .role-option p {
+        font-size: 0.8rem;
+     }
+    .preference-group label, .form-control {
+        font-size: 0.9rem;
+    }
+}

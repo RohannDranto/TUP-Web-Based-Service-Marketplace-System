@@ -1,0 +1,580 @@
+/* public/css/tasker-dashboard.css */
+
+
+  :root {
+    --primary-color: #9B2D40; 
+    --text-on-primary-buyer: white;
+    --content-max-width-buyer: 1200px; 
+    --content-padding-horizontal-buyer: 24px;
+    --tasker-content-bg: #f8f9fa; /* Page background */
+    --tasker-card-bg: #ffffff;    /* Background for cards like sidebar, stat cards */
+    --tasker-text-dark: #343a40;  /* Main text color */
+    --tasker-text-light: #6c757d; /* Lighter text for secondary info */
+    --tasker-border-color: #e9ecef; /* Borders between elements */
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.06); /* Default shadow for cards */
+    --card-border-radius: 8px; /* Rounded corners for cards */
+    --dashboard-gap: 24px; /* Standard spacing unit */
+    --tasker-sidebar-width: 280px; 
+    --tasker-header-height: 78px; 
+    --profile-pic-large-size: 70px; 
+    --dashboard-section-padding: 20px; /* Padding within sections like sidebar */
+    --tasker-primary-color: var(--primary-color); /* Inherits global or uses default fallback in var() */
+  }
+
+body.tasker-dashboard-page {
+    background-color: var(--tasker-content-bg);
+    font-family: "Poppins", sans-serif;
+    color: var(--tasker-text-dark);
+    padding-top: var(--tasker-header-height); 
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Tasker Main Header */
+.tasker-main-header {
+    background: linear-gradient(135deg, var(--tasker-primary-color) 0%, #D24545 100%);
+    color: var(--text-on-primary-buyer); 
+    padding: 0; /* Header bar itself usually spans full width */
+    height: var(--tasker-header-height);
+    display: flex; 
+    align-items: center; 
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1030; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+.tasker-main-header .header-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: var(--content-max-width-buyer); 
+    margin: 0 auto; 
+    padding: 0 var(--content-padding-horizontal-buyer); 
+}
+.tasker-main-header .logo-area h1 {
+    font-size: 2.0rem; 
+    font-weight: 800; color: inherit; margin: 0;
+}
+
+/* Styles for search bar in header */
+.search-bar-container-header {
+    position: relative; /* For positioning suggestions dropdown */
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* Allow search bar to take available space */
+    margin: 0 20px; /* Spacing around search bar */
+    max-width: 500px; /* Max width for the search bar */
+}
+
+.search-bar-header {
+    width: 100%;
+    padding: 10px 40px 10px 15px; /* Right padding for icon */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.search-bar-header::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-bar-header:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.search-icon-header {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Suggestions Dropdown for Tasker Dashboard */
+#tasker-dashboard-search-suggestions {
+    position: absolute;
+    top: calc(100% + 5px); /* Position below the search bar */
+    left: 0;
+    right: 0;
+    background-color: #fff; /* White background */
+    border: 1px solid #ddd; /* Light border */
+    border-radius: 0 0 var(--card-border-radius) var(--card-border-radius); /* Rounded bottom corners */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Subtle shadow */
+    z-index: 1000; /* Ensure it's above other content */
+    max-height: 300px; /* Limit height and allow scrolling */
+    overflow-y: auto;
+    display: none; /* Hidden by default */
+}
+
+#tasker-dashboard-search-suggestions .suggestion-header {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--tasker-text-light); /* Lighter text for header */
+    background-color: #f8f9fa; /* Light background for header */
+    border-bottom: 1px solid #eee;
+}
+
+#tasker-dashboard-search-suggestions .suggestion-item {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: var(--tasker-text-dark); /* Darker text for items */
+    cursor: pointer;
+    border-bottom: 1px solid #f1f3f5; /* Separator for items */
+}
+
+#tasker-dashboard-search-suggestions .suggestion-item:last-child {
+    border-bottom: none;
+}
+
+#tasker-dashboard-search-suggestions .suggestion-item:hover {
+    background-color: #f1f3f5; /* Highlight on hover */
+}
+
+
+.tasker-header-main-nav { 
+    display: flex; align-items: center;
+    margin-left: 40px; 
+}
+.tasker-header-main-nav .header-nav-item {
+    color: rgba(255,255,255,0.8); 
+    text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    padding: 6px 12px; border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tasker-header-main-nav .header-nav-item.active,
+.tasker-header-main-nav .header-nav-item:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffffff;
+}
+.tasker-header-icons { display: flex; align-items: center; gap: 18px; margin-left:auto; } 
+.tasker-header-icons .header-icon-btn {
+    color: inherit; font-size: 1.5rem; opacity: 1;
+    transition: opacity 0.2s ease; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer;
+}
+.tasker-header-icons .header-icon-btn:hover { opacity: 1; }
+.tasker-header-icons .profile-icon-link .nav-profile-img {
+    width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+.burger-menu-toggle { 
+    display: none; background: none; border:none; 
+    color: var(--text-on-primary-buyer); font-size: 1.5rem; 
+    cursor:pointer; padding:5px; 
+}
+
+/* Header Dropdown */
+.header-icon-dropdown-wrapper { position: relative; display: inline-flex; align-items: center;}
+.dropdown-menu.header-dropdown {
+    display: none; position: absolute; top: calc(100% + 8px); right: 0; 
+    background-color: var(--tasker-card-bg); color: var(--tasker-text-dark); 
+    border: 1px solid var(--tasker-border-color); border-radius: var(--card-border-radius); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 1031; min-width: 180px; 
+    padding: 6px 0; list-style: none; 
+}
+.dropdown-menu.header-dropdown.show { display: block; animation: fadeInDropdown 0.15s ease-out; }
+@keyframes fadeInDropdown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.dropdown-menu.header-dropdown .dropdown-item {
+    display: block; padding: 8px 15px; color: var(--tasker-text-dark);
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    white-space: nowrap; transition: background-color 0.2s ease;
+}
+.dropdown-menu.header-dropdown .dropdown-item:hover { background-color: #f1f3f5; }
+
+
+/* Dashboard Page Container */
+.dashboard-page-container {
+    max-width: var(--content-max-width-buyer); 
+    margin: 0 auto; 
+    padding: var(--dashboard-gap) var(--content-padding-horizontal-buyer); 
+}
+.dashboard-content-layout { 
+    display: flex; 
+    gap: var(--dashboard-gap); 
+    align-items: flex-start; 
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+    width: var(--tasker-sidebar-width); 
+    flex-shrink: 0;
+    background-color: var(--tasker-card-bg); 
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--card-shadow);
+    padding: var(--dashboard-section-padding);
+    display: flex; 
+    flex-direction: column; 
+    align-self: stretch; 
+}
+.profile-summary { text-align: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--tasker-border-color); }
+.profile-picture-container { width: var(--profile-pic-large-size); height: var(--profile-pic-large-size); margin: 0 auto 10px; }
+.profile-pic-large { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; } 
+h3#sidebar-user-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 2px; }
+p.user-handle#sidebar-user-handle { font-size: 0.8rem; color: var(--tasker-text-light); margin-bottom: 12px; }
+.btn.view-profile-btn { 
+    background-color: var(--tasker-primary-color); color: white; border: none; 
+    padding: 8px 16px; border-radius: 5px; font-size: 0.8rem; font-weight: 500; 
+    cursor: pointer; transition: background-color 0.2s ease; 
+}
+.btn.view-profile-btn:hover { background-color: color-mix(in srgb, var(--tasker-primary-color) 85%, black); }
+
+.stats-summary { flex-grow: 1; }
+.stats-summary .stat-item, .stats-summary .stat-item-link { 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 9px 0; font-size: 0.8rem; border-bottom: 1px solid #f1f3f5; 
+    text-decoration: none; color: var(--tasker-text-dark); 
+}
+.stats-summary .stat-item-link:hover { color: var(--tasker-primary-color); }
+.stats-summary .stat-item:last-child, .stats-summary .stat-item-link:last-child { border-bottom: none; }
+.stats-summary .stat-item span:first-child, .stats-summary .stat-item-link span:first-child { color: var(--tasker-text-light); }
+.stat-value { font-weight: 500; }
+.stat-item-link .stat-value i.fa-chevron-right { font-size: 0.7em; margin-left: 4px; color: var(--tasker-text-light); }
+
+.dashboard-logout-btn#dashboard-logout-btn-sidebar {
+    width: 100%; margin-top: auto; padding: 9px; font-size: 0.85rem;
+    background-color: #f8f9fa; color: var(--tasker-text-dark);
+    border: 1px solid var(--tasker-border-color); border-radius: 5px; font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+.dashboard-logout-btn#dashboard-logout-btn-sidebar:hover { background-color: #e9ecef; }
+
+/* Main Content Area */
+.dashboard-main-content { flex-grow: 1; min-width: 0; }
+.main-content-title { 
+    font-size: 1.6rem; font-weight: 600; margin-bottom: 20px; 
+    color: var(--tasker-text-dark); 
+}
+.section-title { 
+    font-size: 1.2rem; font-weight: 600; margin-bottom: 15px;
+    color: var(--tasker-text-dark);
+}
+
+/* Carousel Section - Incorporating 4 slide themes */
+.carousel-section { margin-bottom: var(--dashboard-gap); }
+.carousel-container { border-radius: var(--card-border-radius); overflow: hidden; box-shadow: var(--card-shadow); }
+.carousel-wrapper { display: flex; }
+.carousel-slide { 
+    flex-shrink: 0; width: 100%; 
+    min-height: 200px; 
+    display: flex; align-items: center; justify-content: space-between; 
+    box-sizing: border-box; padding: 25px 35px; gap: 25px; color: white;
+    transition: opacity 0.5s ease-in-out; 
+}
+/* Slide Themes */
+.carousel-slide.slide-theme-potential { background-color: var(--tasker-primary-color); } 
+.carousel-slide.slide-theme-gigs { background: linear-gradient(100deg, #8a3e3e, #671f1f); } 
+.carousel-slide.slide-theme-workflow { background: linear-gradient(100deg, #FF8C00, #D2691E); }
+.carousel-slide.slide-theme-levelup { background: linear-gradient(100deg, #58A399, #3A6B67); }
+
+.carousel-slide .slide-content { max-width: 60%; text-align: left; z-index: 1; }
+.carousel-slide .slide-content h3 { font-size: 1.6rem; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
+.carousel-slide .slide-content p { font-size: 0.9rem; opacity: 0.9; line-height: 1.5; }
+.carousel-slide .slide-image { display: block; max-width: 50%; max-height: 200px; object-fit: contain; margin-left: auto; }
+
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background-color: #ccc; cursor: pointer; transition: background-color 0.3s ease; }
+.dot.active { background-color: var(--tasker-primary-color); }
+
+/* Quick Overview Stats Section - Single Row Flexbox & Centered Content */
+.dashboard-quick-stats { 
+    margin-top: var(--dashboard-gap); 
+}
+.dashboard-quick-stats > h3.section-title { 
+    font-size: 1.2rem; 
+    font-weight: 600; 
+    color: var(--tasker-text-dark);
+    margin-bottom: 15px; 
+}
+.stats-cards-grid {
+    display: flex; 
+    gap: var(--dashboard-gap, 20px); 
+}
+.stat-card {
+    background-color: var(--tasker-card-bg); 
+    padding: 20px; 
+    border-radius: var(--card-border-radius); 
+    box-shadow: var(--card-shadow);
+    text-align: center; 
+    flex: 1 1 0; 
+    min-width: 0; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+}
+.stat-card h4 {
+    font-size: 0.75rem; color: var(--tasker-text-light); margin-bottom: 8px; 
+    font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.stat-card .stat-card-value {
+    font-size: 1.8rem; font-weight: 600; 
+    color: var(--tasker-text-dark); margin-bottom: 8px; 
+    line-height: 1.1; 
+}
+.stat-card .stat-card-value.currency { color: var(--tasker-primary-color); }
+.stat-card a, .stat-card span {
+    font-size: 0.8rem; color: var(--tasker-text-light); text-decoration: none;
+    font-weight: 400; display: block; margin-top: 6px; 
+}
+.stat-card a { color: var(--tasker-primary-color); font-weight: 500; }
+.stat-card a:hover { text-decoration: underline;}
+
+/* Add to public/css/tasker-dashboard.css */
+
+/* Notification Badge on Bell Icon */
+.tasker-header-icons .header-icon-btn {
+    position: relative; /* Needed for badge absolute positioning */
+}
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: red; /* Or your theme's alert color */
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    min-width: 18px; /* Ensure it's circular even for single digit */
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border: 1px solid white; /* Optional: adds a bit of separation */
+}
+
+/* Notification Dropdown Styling */
+.notification-dropdown {
+    /* Uses .dropdown-menu and .header-dropdown styles by default */
+    min-width: 320px; /* Wider for notifications */
+    max-height: 400px; /* Scrollable if too many */
+    overflow-y: auto;
+    padding: 0; /* Remove default padding, header/footer will have their own */
+}
+.notification-dropdown-header {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--tasker-border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.notification-dropdown-header #mark-all-read-btn {
+    font-size: 0.75rem;
+    color: var(--tasker-primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+.notification-dropdown-header #mark-all-read-btn:hover {
+    text-decoration: underline;
+}
+
+.notification-item {
+    display: flex !important; /* Override .dropdown-item if it's block */
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 15px !important; /* Specific padding for notification items */
+    border-bottom: 1px solid var(--tasker-border-color);
+    cursor: pointer;
+}
+.notification-item:last-child {
+    border-bottom: none;
+}
+.notification-item.unread {
+    background-color: #f8f9fa; /* Slightly different bg for unread */
+    font-weight: 500; /* Or other visual cue */
+}
+.notification-item .notification-item-content {
+    flex-grow: 1;
+}
+.notification-item .notification-title {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tasker-text-dark);
+    margin-bottom: 3px;
+}
+.notification-item .notification-message {
+    font-size: 0.85rem;
+    color: var(--tasker-text-light);
+    line-height: 1.4;
+    margin-bottom: 5px;
+    /* Clamp message to 2 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2; /* Added standard property */
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+.notification-item .notification-time {
+    font-size: 0.7rem;
+    color: #999;
+}
+.notification-item .unread-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--tasker-primary-color);
+    border-radius: 50%;
+    margin-top: 5px; /* Align with first line of text */
+}
+.no-notifications {
+    text-align: center;
+    color: var(--tasker-text-light);
+    padding: 20px 15px !important;
+    font-size: 0.9rem;
+}
+.notification-dropdown-footer {
+    display: block;
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--tasker-primary-color);
+    text-decoration: none;
+    border-top: 1px solid var(--tasker-border-color);
+}
+.notification-dropdown-footer:hover {
+    background-color: #f8f9fa;
+}
+
+
+/* Toast Notifications Styling */
+.tasker-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000; /* High z-index to appear on top */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: auto;
+}
+
+.tasker-toast {
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: #fff;
+  font-family: \'Poppins\', sans-serif;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  min-width: 280px; /* Adjusted min-width */
+  max-width: 380px; /* Adjusted max-width */
+  border-left: 5px solid transparent; /* Base for type-specific border */
+}
+
+.tasker-toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Toast Types Specific Styling */
+.tasker-toast.info {
+  background-color: #007bff; /* Blue */
+  border-left-color: #0056b3;
+}
+
+.tasker-toast.success {
+  background-color: #28a745; /* Green */
+  border-left-color: #1e7e34;
+}
+
+.tasker-toast.warning {
+  background-color: #ffc107; /* Yellow */
+  color: #333; /* Darker text for yellow background */
+  border-left-color: #d39e00;
+}
+
+.tasker-toast.error {
+  background-color: #dc3545; /* Red */
+  border-left-color: #b02a37;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) { /* Tablet */
+    .tasker-header-main-nav { display: none; } 
+    .burger-menu-toggle { display: block; margin-left: auto; } 
+    .tasker-header-icons { margin-left: 15px; }
+    .dashboard-content-layout { flex-direction: column; }
+    .dashboard-sidebar { 
+        width: 100%; margin-bottom: var(--dashboard-gap); 
+        position: fixed; left: -100%; top: var(--tasker-header-height);
+        height: calc(100vh - var(--tasker-header-height)); overflow-y: auto;
+        z-index: 1020; transition: left 0.3s ease-in-out; padding-top: 20px;
+        box-shadow: 3px 0 10px rgba(0,0,0,0.1); 
+        display: flex; flex-direction: column; 
+    }
+    .dashboard-sidebar.open { left: 0; }
+    .dashboard-sidebar.open .dashboard-logout-btn { margin-top: auto; }
+    
+    .stats-cards-grid { flex-wrap: wrap; } 
+    .stat-card { flex-basis: calc(50% - (var(--dashboard-gap, 20px) / 2)); padding: 18px; } 
+}
+
+@media (max-width: 768px) { /* Mobile */
+    .dashboard-page-container { padding: 15px; }
+    .main-content-title { font-size: 1.4rem; }
+    .section-title { font-size: 1.1rem; }
+    .carousel-slide { padding: 20px; gap: 15px; flex-direction: column-reverse; }
+    .carousel-slide .slide-content { max-width: 100%; text-align: center; }
+    .carousel-slide .slide-image { max-width: 65%; max-height: 110px; margin-left: auto; margin-right: auto; }
+    .carousel-slide .slide-content h3 { font-size: 1.3rem; }
+    .carousel-slide .slide-content p { font-size: 0.85rem; }
+    
+    .stats-cards-grid { gap: 15px; }
+    .stat-card { flex-basis: calc(50% - (15px / 2)); padding: 15px; }
+    .stat-card .stat-card-value { font-size: 1.4rem; }
+}
+
+@media (max-width: 480px) { /* Smaller Mobile */
+    .stats-cards-grid { flex-direction: column; } 
+    .stat-card { flex-basis: auto; width: 100%; }
+}
+
+/* Active Header Icon Button Styles */
+.tasker-header-icons .header-icon-btn.active {
+    color: #ffffff;
+    opacity: 1;
+    position: relative;
+}
+
+.tasker-header-icons .header-icon-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+
+.tasker-header-icons .header-text-btn {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.tasker-header-icons .header-text-btn.active {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffffff;
+    opacity: 1;
+}

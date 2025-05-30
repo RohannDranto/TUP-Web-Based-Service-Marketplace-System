@@ -1,0 +1,162 @@
+<!-- tasker-gigs.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Gigs - TUP GrayHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="css/buyer-dashboard.css"> <!-- Global theme variables -->
+    <link rel="stylesheet" href="css/tasker-dashboard.css"> <!-- Common Tasker area styles -->
+    <link rel="stylesheet" href="css/tasker-gigs.css"> 
+     <script>
+      // Basic image error handling for dashboard images
+      function handleDashboardImageError(imgElement) {
+        if (!imgElement) return;
+        const originalSrc = imgElement.src;
+        imgElement.onerror = function() { 
+            if (imgElement.src !== 'images/default-avatar.png') {
+                imgElement.src = 'images/default-avatar.png';
+            }
+        };
+        if (!imgElement.src || imgElement.src === window.location.href) { 
+             imgElement.src = 'images/default-avatar.png';
+        }
+      }
+    </script>
+</head>
+<body class="tasker-dashboard-page">
+
+    <header class="tasker-main-header">
+        <div class="header-content-wrapper">
+            <div class="logo-area">
+                <h1>TUP GrayHub</h1>
+            </div>
+            <div class="search-bar-area">
+                <form id="tasker-gigs-search-form" class="search-form">
+                    <input type="search" id="tasker-gigs-search-input" class="search-input" placeholder="Search your gigs...">
+                    <button type="submit" class="search-button"><i class="fas fa-search"></i></button>
+                </form>
+                <div id="tasker-gigs-suggestions-dropdown" class="suggestions-dropdown"></div>
+            </div>
+            <div class="tasker-header-icons">
+                <a href="tasker-dashboard.html" class="header-icon-btn header-text-btn">Dashboard</a> 
+                
+                <div class="header-icon-dropdown-wrapper">
+                    <a href="#" aria-label="Notifications" class="header-icon-btn"><i class="fa-solid fa-bell"></i></a>
+                    <!-- Notification dropdown will be inserted here by tasker-header.js -->
+                </div>
+                
+                <a href="messages.html?role=tasker" aria-label="Messages" class="header-icon-btn"><i class="fa-solid fa-envelope"></i></a>
+                
+                <div class="header-icon-dropdown-wrapper" id="orders-dropdown-wrapper">
+                    <a href="#" aria-label="Orders Menu" class="header-icon-btn" id="orders-dropdown-trigger"><i class="fa-solid fa-clipboard-list"></i></a>
+                    <div class="dropdown-menu header-dropdown" id="orders-dropdown-menu">
+                        <a href="tasker-orders.html" class="dropdown-item">Manage Orders</a>
+                        <a href="tasker-gigs.html" class="dropdown-item">Manage Gigs</a> 
+                    </div>
+                </div>
+                <a href="profile-settings.html" aria-label="Profile" class="profile-icon-link" id="tasker-header-profile-link">
+                    <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="tasker-header-profile-img" onerror="handleDashboardImageError(this)">
+                </a>
+            </div>
+            <button class="burger-menu-toggle" id="burger-menu-toggle-tasker" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main class="container my-gigs-container">
+        <div class="my-gigs-header">
+            <h2>My Gigs</h2>
+            <button class="btn btn-primary create-new-gig-direct-btn" id="create-new-gig-btn-header">
+                <i class="fas fa-plus"></i> Create New Gig
+            </button>
+        </div>
+        <nav class="gigs-tabs">
+            <a href="#" class="tab-item active" data-status="all">All <span class="tab-count" id="count-all">0</span></a>
+            <a href="#" class="tab-item" data-status="active">Active <span class="tab-count" id="count-active">0</span></a>
+            <a href="#" class="tab-item" data-status="pending">Pending <span class="tab-count" id="count-pending">0</span></a>
+            <a href="#" class="tab-item" data-status="draft">Draft <span class="tab-count" id="count-draft">0</span></a>
+            <a href="#" class="tab-item" data-status="denied">Denied <span class="tab-count" id="count-denied">0</span></a>
+        </nav>
+        <div class="gigs-list-section">
+            <div id="gigs-list-container" class="gigs-grid-layout">
+                <!-- Gigs will be populated here by tasker-gigs.js -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- Enhanced Gig Modal -->
+    <div id="gig-details-modal" class="modal-overlay">
+        <div class="modal-content gig-modal-content">
+            <button class="modal-close-btn" id="close-gig-details-modal" aria-label="Close modal">×</button>
+            <h3 id="gig-modal-title-main">Gig Details</h3>
+            
+            <div id="gig-view-content" class="gig-modal-section hidden">
+                <div class="gig-modal-images-view" id="gig-images-view-container"></div>
+                <h4 class="gig-modal-detail-label">Gig Title:</h4>
+                <p id="view-gig-name" class="gig-modal-detail-value"></p>
+                <h4 class="gig-modal-detail-label">Category:</h4>
+                <p id="view-gig-type" class="gig-modal-detail-value"></p>
+                <h4 class="gig-modal-detail-label">Description:</h4>
+                <p id="view-gig-description" class="gig-modal-detail-value multiline"></p>
+                <h4 class="gig-modal-detail-label">Rate (PHP):</h4>
+                <p id="view-gig-rate" class="gig-modal-detail-value"></p>
+                <h4 class="gig-modal-detail-label">Tags:</h4>
+                <p id="view-gig-tags" class="gig-modal-detail-value"></p>
+                <h4 class="gig-modal-detail-label">Status:</h4>
+                <p id="view-gig-status" class="gig-modal-detail-value"><span class="gig-status-badge-modal"></span></p>
+            </div>
+
+            <form id="gig-form" class="gig-modal-section hidden">
+                <input type="hidden" id="gig-id" name="gigId">
+                <div class="form-group">
+                    <label for="edit-gig-name">Gig Title <span class="required-asterisk">*</span></label>
+                    <input type="text" id="edit-gig-name" name="name" class="form-control" required placeholder="e.g., I will design a professional logo">
+                </div>
+                <div class="form-group">
+                    <label for="edit-gig-type">Category/Type <span class="required-asterisk">*</span></label>
+                    <select id="edit-gig-type" name="type" class="form-control" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Tutoring">Tutoring</option>
+                        <option value="Cellphone Repairs">Cellphone Repairs</option>
+                        <option value="3D Modeling & Rendering">3D Modeling & Rendering</option>
+                        <option value="Crochet Handcrafting">Crochet Handcrafting</option>
+                        <option value="Architectural Drawings">Architectural Drawings</option>
+                        <option value="Writing & Editing">Writing & Editing</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                        <option value="Programming & Tech">Programming & Tech</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-gig-description">Description <span class="required-asterisk">*</span></label>
+                    <textarea id="edit-gig-description" name="description" rows="4" class="form-control" required placeholder="Describe your gig in detail..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-gig-rate">Rate (PHP) <span class="required-asterisk">*</span></label>
+                    <input type="number" id="edit-gig-rate" name="rate" class="form-control" required min="0" placeholder="e.g., 500">
+                </div>
+                <div class="form-group">
+                    <label for="edit-gig-tags">Tags (comma-separated)</label>
+                    <input type="text" id="edit-gig-tags" name="tags" class="form-control" placeholder="e.g., logo design, branding, vector">
+                </div>
+                <div class="form-group">
+                    <label for="edit-gig-images">Images (up to 3, first is primary)</label>
+                    <input type="file" id="edit-gig-images" name="images" class="form-control" multiple accept="image/jpeg, image/png, image/jpg">
+                    <div class="gig-previews-container" id="edit-gig-image-previews">
+                        <!-- Uploaded image previews will appear here -->
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal-actions" id="gig-modal-actions">
+                <!-- Buttons will be dynamically added here by JS based on mode (View, Edit, Create) -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/tasker-header.js" defer></script>
+    <script src="js/tasker-gigs.js" defer></script> 
+</body>
+</html>

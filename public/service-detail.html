@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details - TUP GrayHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="css/buyer-dashboard.css"> 
+    <link rel="stylesheet" href="css/service-detail.css"> 
+     <script>
+      // This global helper might be better placed in a shared utility JS file if used on many pages
+      function handleImageError(imgElement, defaultInitialText = "U") {
+        if (!imgElement) return;
+        
+        const avatarContainer = imgElement.closest(".avatar-container") || // For cards
+                                imgElement.closest(".profile-picture-container") || // For sidebar
+                                imgElement.parentElement; // General fallback for main profile images
+
+        if (avatarContainer && !imgElement.classList.contains('initials-placeholder')) { // Avoid processing the initials div itself
+            const initialDiv = avatarContainer.querySelector(".provider-avatar-initial, .initials-placeholder"); // Find existing or create one
+            
+            if (initialDiv) {
+                const providerNameElement = imgElement.closest('.provider-info-main')?.querySelector('#provider-name-main') || 
+                                            imgElement.closest('.provider-profile-summary')?.querySelector('#provider-name-about') ||
+                                            imgElement.closest('.message-seller-card')?.querySelector('#message-seller-name') ||
+                                            imgElement.closest('.message-modal-header')?.querySelector('#modal-message-title');
+                
+                let providerName = defaultInitialText;
+                if (providerNameElement) {
+                    providerName = providerNameElement.textContent || defaultInitialText;
+                    if (providerName.toLowerCase().startsWith('message ')) { // Clean "Message Seller Name"
+                        providerName = providerName.substring(8).trim();
+                    }
+                } else if (imgElement.alt && imgElement.alt !== "Provider" && imgElement.alt !== "Profile") {
+                    providerName = imgElement.alt;
+                }
+
+
+                initialDiv.textContent = providerName.charAt(0).toUpperCase();
+                initialDiv.className = 'provider-avatar-initial'; // Ensure correct class for styling
+                
+                let hash = 0; for (let i = 0; i < providerName.length; i++) { hash = providerName.charCodeAt(i) + ((hash << 5) - hash); }
+                const colors = ["#ef5350", "#ab47bc", "#5c6bc0", "#29b6f6", "#66bb6a", "#ffa726", "#78909c", "#ff7043"];
+                initialDiv.style.backgroundColor = colors[Math.abs(hash % colors.length)];
+                
+                initialDiv.style.display = "flex"; 
+                initialDiv.style.alignItems = "center";
+                initialDiv.style.justifyContent = "center";
+                initialDiv.style.width = imgElement.offsetWidth > 0 ? imgElement.offsetWidth + 'px' : '100%'; 
+                initialDiv.style.height = imgElement.offsetHeight > 0 ? imgElement.offsetHeight + 'px' : '100%';
+                initialDiv.style.borderRadius = "50%";
+                initialDiv.style.color = "white";
+                initialDiv.style.fontSize = (imgElement.offsetHeight > 0 ? imgElement.offsetHeight / 2 : 16) + 'px'; // Adjust font size based on height
+                
+                imgElement.style.display = "none";
+            } else { 
+                // If no initials div, just replace src
+                if(imgElement.src !== 'images/default-avatar.png') imgElement.src = 'images/default-avatar.png';
+            }
+        } else { 
+            // General fallback for images not in avatar containers
+            if(imgElement.src !== 'images/default-avatar.png') imgElement.src = 'images/default-avatar.png';
+        }
+        imgElement.onerror = null; // Prevent infinite loop
+      }
+    </script>
+</head>
+<body class="buyer-dashboard-page service-detail-body-modifier">
+    <header class="main-header">
+        <div class="header-content-wrapper container">
+            <h1><a href="buyer-dashboard.html" style="color: inherit; text-decoration: none;">TUP GrayHub</a></h1>
+            <div class="search-container-header">
+                <i class="fa-solid fa-magnifying-glass search-icon-header"></i>
+                <input type="search" id="main-search-bar-header" placeholder="Search services..." class="search-bar-header">
+            </div>
+            <div class="desktop-nav-icons">
+                <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
+                <a href="messages.html" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
+                <a href="favorites.html" aria-label="Favorites"><i class="fa-solid fa-heart"></i></a>
+                <a href="my-orders.html" aria-label="Orders" id="my-orders-link-header">
+                    <i class="fa-solid fa-clipboard-list"></i></a> 
+                <a href="profile-settings.html" aria-label="Profile" id="desktop-profile-link">
+                    <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="header-profile-img-desktop" onerror="handleImageError(this, 'U')">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container service-detail-page-container">
+        <div class="service-detail-main-column">
+            <h2 id="gig-title-main">Loading service details...</h2>
+            
+            <div class="provider-info-main-wrapper">
+                <div class="provider-info-left"> 
+                    <div class="avatar-container provider-avatar-large-wrapper"> <!-- Added wrapper for avatar + initial -->
+                        <img src="images/default-avatar.png" alt="Provider" id="provider-avatar-main" class="provider-avatar-large" onerror="handleImageError(this, 'P')">
+                        <div class="provider-avatar-initial" style="display:none;">P</div>
+                    </div>
+                    <div class="provider-details-main">
+                        <a href="#" id="provider-name-main-link" class="provider-name-link"><span id="provider-name-main">Provider Name</span></a>
+                        <div class="gig-rating-summary under-provider-name">
+                            <i class="fas fa-star"></i>
+                            <span id="gig-avg-rating">0.0</span>
+                            <span id="gig-rating-count">(0 reviews)</span>
+                        </div>
+                        <span id="provider-level-badge" class="provider-badge" style="display:none;">Level</span>
+                    </div>
+                </div>
+                <div class="gig-action-icons-wrapper"> 
+                    <button class="action-icon-btn" id="favorite-gig-btn" aria-label="Favorite this gig">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="action-icon-btn" id="share-gig-btn" aria-label="Share this gig">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                    <div class="action-icon-btn-dropdown-wrapper">
+                        <button class="action-icon-btn" id="more-options-gig-btn" aria-label="More options">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                        <div class="dropdown-menu gig-options-dropdown" id="gig-options-dropdown-menu">
+                            <a href="#" class="dropdown-item" id="report-gig-link">Report this Gig</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gig-image-carousel">
+                <div class="carousel-main-image-container">
+                    <img src="images/service-placeholder-lg.png" alt="Gig Image" id="carousel-main-image" onerror="this.onerror=null; this.src='images/service-placeholder-lg.png';">
+                    <button class="carousel-nav prev" id="carousel-prev-btn" style="display: none;">❮</button>
+                    <button class="carousel-nav next" id="carousel-next-btn" style="display: none;">❯</button>
+                </div>
+                <div class="carousel-thumbnails" id="carousel-thumbnails-container">
+                    <!-- Thumbnails populated by JS -->
+                </div>
+            </div>
+
+            <section class="gig-section" id="about-service-section">
+                <h3>About this service</h3>
+                <p id="gig-description-full">Loading description...</p>
+            </section>
+
+            <section class="gig-section" id="reviews-section">
+                <div class="reviews-header">
+                    <h3><span id="reviews-count">0</span> Reviews</h3>
+                    <a href="#all-reviews" class="see-all-reviews-link" id="see-all-reviews-btn" style="display:none;">See all reviews</a>
+                </div>
+                <div class="reviews-list" id="reviews-list-preview">
+                    <p class="no-reviews-placeholder">No reviews yet for this service.</p>
+                </div>
+            </section>
+
+             <section class="gig-section" id="about-provider-section">
+                <h3>About the Provider</h3>
+                <div class="provider-profile-summary">
+                     <div class="avatar-container provider-avatar-medium-wrapper"> <!-- Added wrapper -->
+                        <img src="images/default-avatar.png" alt="Provider" id="provider-avatar-about" class="provider-avatar-medium" onerror="handleImageError(this, 'P')">
+                        <div class="provider-avatar-initial" style="display:none;">P</div>
+                    </div>
+                    <div class="provider-text-details">
+                        <a href="#" id="provider-name-about-link"><h4 id="provider-name-about">Provider Name</h4></a>
+                        <p id="provider-tagline" class="provider-tagline">Tagline or short bio...</p>
+                        <div class="provider-stats-inline">
+                            <span><i class="fas fa-star"></i> <span id="provider-avg-rating-about">N/A</span> Avg. Rating</span>
+                            <span><i class="fas fa-check-circle"></i> <span id="provider-orders-completed-about">0</span> Orders Completed</span>
+                        </div>
+                        <button class="btn btn-secondary btn-contact-provider-small" id="contact-provider-from-about">Contact Me</button>
+                    </div>
+                </div>
+                <div id="provider-description-full" class="provider-description">
+                    <p>Loading provider details...</p>
+                </div>
+            </section>
+        </div>
+
+        <aside class="service-detail-sidebar-column">
+            <div class="contact-package-card">
+                <h3 id="sidebar-gig-type">Service Type</h3> 
+                <div class="package-price">
+                    PHP <span id="sidebar-gig-price">0.00</span>
+                </div>
+                <p id="sidebar-gig-short-desc">Short description of the service package here.</p>
+                <div class="package-details-list" id="package-details-list">
+                    <!-- JS will populate: e.g. <div><i class="fas fa-clock"></i> 3 Days Delivery</div> -->
+                </div>
+                <button class="btn btn-primary btn-contact-tasker" id="sidebar-contact-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Contact Tasker
+                </button>
+            </div>
+            <div class="message-seller-card" id="message-seller-card-trigger">
+                 <div class="avatar-container provider-avatar-small-wrapper"> <!-- Added wrapper -->
+                    <img src="images/default-avatar.png" alt="Provider" id="message-seller-avatar" class="provider-avatar-small" onerror="handleImageError(this, 'P')">
+                    <div class="provider-avatar-initial" style="display:none;">P</div>
+                 </div>
+                 <div class="message-seller-info">
+                    <h4>Message <span id="message-seller-name">Provider Name</span></h4>
+                    <span id="message-seller-status" class="online-status">Online</span>
+                 </div>
+            </div>
+        </aside>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="buyer-dashboard.html" class="nav-item" data-page="home"><i class="fa-solid fa-store"></i><span>Marketplace</span></a>
+        <a href="messages.html" class="nav-item" data-page="messages"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+        <a href="my-orders.html" class="nav-item" data-page="orders"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+        <a href="profile-settings.html" class="nav-item" data-page="profile" id="mobile-profile-link">
+             <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="header-profile-img-mobile" onerror="handleImageError(this,'U');"><span>Profile</span>
+        </a>
+    </nav>
+
+    <div class="message-modal-overlay" id="message-seller-modal" style="display: none;">
+        <div class="message-modal-content">
+            <div class="message-modal-header">
+                <div class="seller-info-header">
+                    <div class="avatar-container seller-avatar-modal-wrapper"> <!-- Added wrapper -->
+                        <img src="images/default-avatar.png" alt="Seller Avatar" id="modal-seller-avatar" class="seller-avatar-modal" onerror="handleImageError(this, 'S')">
+                        <div class="provider-avatar-initial" style="display:none;">S</div>
+                    </div>
+                    <div class="seller-details-modal">
+                        <h3 id="modal-message-title">Message Seller Name</h3>
+                        <p class="seller-status-modal">
+                            <span id="modal-seller-availability">Away</span> • Avg. response time: <span id="modal-seller-response-time">N/A</span>
+                        </p>
+                    </div>
+                </div>
+                <button class="close-message-modal-btn" id="close-message-seller-modal" aria-label="Close message modal">×</button>
+            </div>
+            <div class="message-modal-body">
+                <textarea id="message-textarea" placeholder="Ask a question or share your project details (requirements, timeline, budget, etc.)" maxlength="2500" rows="5"></textarea>
+                <div class="char-count-container"><span id="message-char-count">0/2500</span></div>
+                <div class="message-suggestions">
+                    <!-- JS might populate these, or have static ones -->
+                    <button class="suggestion-chip" data-suggestion="Hey [SellerName], can you help me with...">Hey [SellerName], can you help me with...</button>
+                    <button class="suggestion-chip" data-suggestion="Would it be possible to get a custom offer for...">Would it be possible to get a custom offer for...</button>
+                </div>
+            </div>
+            <div class="message-modal-footer">
+                <div class="message-actions-left">
+                    <button class="message-action-icon" aria-label="Add emoji"><i class="far fa-smile"></i></button>
+                    <button class="message-action-icon" aria-label="Attach file"><i class="fas fa-paperclip"></i></button>
+                </div>
+                <button class="btn btn-primary btn-send-message" id="send-message-btn" disabled>
+                    <i class="fas fa-paper-plane"></i> Send message
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load buyer-dashboard.js first if service-detail.js relies on its global functions -->
+    <script src="js/buyer-dashboard.js" defer></script> 
+    <script src="js/service-detail.js" defer></script> 
+</body>
+</html>

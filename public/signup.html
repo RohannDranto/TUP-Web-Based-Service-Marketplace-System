@@ -1,0 +1,60 @@
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - GrayHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/signup.css">
+  </head>
+
+  <body>
+
+    <div class="signup-container">
+
+      <div class="logo-container">
+        <img src="images/tup_logo.png" alt="TUP Logo" class="logo">
+        <!-- <span class="app-name">GrayHub</span> -->
+      </div>
+      <h1>Create your Account</h1>
+
+      <input type="text" class="input-field" placeholder="First Name" id="firstName">
+      <input type="text" class="input-field" placeholder="Last Name" id="lastName">
+      <input type="email" class="input-field" placeholder="TUP Email Address" id="email">
+
+      <div class="phone-input-container">
+        <div class="country-code">
+          <img src="images/ph_flag.png" alt="Philippine Flag"> +63
+        </div>
+        <input type="tel" class="phone-number" placeholder="Phone Number" id="phone">
+      </div>
+
+      <div class="upload-id-container" onclick="document.getElementById('student-id').click();">
+        <span class="upload-icon"><i class="fas fa-paperclip"></i></span>
+        <span class="upload-text" id="upload-text">Upload your student ID<br><i>Attached file</i></span>
+        <input type="file" id="student-id" accept=".jpg,.jpeg,.png,.pdf" style="display: none;" />
+        <div id="file-content-area" class="file-content-area"></div>
+      </div>
+      
+
+      <div class="password-container">
+        <input type="password" class="input-field" placeholder="Enter your password" id="password">
+        <span class="password-toggle"><i class="fas fa-eye"></i></span>
+      </div>
+      
+
+      <button class="signup-button" id="signup-button">Sign up</button>
+
+      <div class="login-link">
+        Already have an account? <a href="login.html">Log in</a>
+      </div>
+
+    </div>
+
+    <script src="js/signup.js"></script>
+
+  </body>
+
+  </html>

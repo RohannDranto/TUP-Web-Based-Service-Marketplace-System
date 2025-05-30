@@ -1,0 +1,1031 @@
+/* Tasker Gigs Page Styles */
+body {
+    background-color: #f9f9f9;
+    padding-top: 64px; /* Matches the header height to prevent content from going under it */
+    margin: 0;
+}
+
+/* Uses CSS variables defined in buyer-dashboard.css:
+--tasker-primary-color: #b53f42
+--tasker-primary-color-dark: #9d3336
+--tasker-gradient-start: #b53f42
+--tasker-gradient-end: #9d3336
+--tasker-text-dark: #2c3e50
+--tasker-text-light: #7f8c8d
+--tasker-border-color: #e0e6ed
+--tasker-card-bg: #ffffff
+--dashboard-gap: 24px
+--card-border-radius: 12px
+*/
+
+:root {
+    /* Status-specific colors for tasker gigs */
+    --gig-status-active-bg: #d1e7dd;
+    --gig-status-active-text: #0f5132;
+    --gig-status-active-border: #badbcc;
+    --gig-status-pending-bg: #fff3cd;
+    --gig-status-pending-text: #664d03;
+    --gig-status-pending-border: #ffecb5;
+    --gig-status-draft-bg: #f8f9fa;
+    --gig-status-draft-text: #495057;
+    --gig-status-draft-border: #dee2e6;
+    --gig-status-denied-bg: #f8d7da;
+    --gig-status-denied-text: #58151c;
+    --gig-status-denied-border: #f1b0b7;
+}
+
+
+/* Header and Navigation */
+.tasker-main-header {
+    background-color: var(--tasker-primary-color);
+    position: fixed; /* Changed from sticky to fixed */
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000; /* Increased z-index to ensure it stays above all content */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Added shadow for better visual separation */
+}
+
+.header-content-wrapper {
+    display: flex;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    gap: 3rem;
+    height: 48px; /* Fixed height for consistency */
+}
+
+.logo-area h1 {
+    color: white;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.tasker-header-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px; /* <<< THIS IS THE PRIMARY SPACING PROPERTY */
+    margin-left: auto;
+}
+
+.header-icon-btn {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.125rem;
+    transition: color 0.2s;
+}
+
+.header-icon-btn:hover {
+    color: white;
+}
+
+.header-icon-btn.dashboard-text {
+    font-size: 0.95rem;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+}
+
+.header-icon-btn.dashboard-text:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-profile-img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Header Search Bar Styles */
+.search-bar-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* Allow search bar to take available space */
+    max-width: 500px; /* Max width for the search bar */
+    margin: 0 1.5rem; /* Margin around search bar */
+}
+
+.search-form {
+    display: flex;
+    width: 100%;
+    border-radius: 20px; /* Rounded corners for the form */
+    background-color: rgba(255, 255, 255, 0.15); /* Slightly transparent white */
+    overflow: hidden; /* To contain the border-radius */
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: transparent;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-button {
+    background-color: transparent;
+    border: none;
+    color: white;
+    padding: 0 0.75rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.search-button:hover {
+    opacity: 0.8;
+}
+
+.suggestions-dropdown {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Position below the search bar */
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1001; /* Above other header content but below main header z-index if needed */
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.suggestions-dropdown .suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.suggestions-dropdown .suggestion-item:hover {
+    background-color: #f5f5f5;
+}
+
+/* Page Container Specific Margins */
+.my-gigs-container.container {
+    margin-top: 2rem;
+    padding: 0 2rem 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Main Container */
+.my-gigs-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+}
+
+/* My Gigs Header */
+.my-gigs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.my-gigs-header h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--tasker-text-dark);
+    margin: 0;
+}
+
+.create-new-gig-direct-btn {
+    background-color: var(--tasker-primary-color);
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: 4px;
+    border: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-new-gig-direct-btn:hover {
+    background-color: var(--tasker-primary-color-dark);
+}
+
+.create-new-gig-direct-btn i {
+    font-size: 0.875rem;
+}
+
+/* Tabs Navigation */
+.gigs-tabs {
+    display: flex;
+    gap: 11rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--tasker-border-color);
+}
+
+.gigs-tabs .tab-item {
+    text-decoration: none;
+    color: var(--tasker-text-light);
+    padding: 1rem 0;
+    font-size: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+
+.gigs-tabs .tab-item:hover {
+    color: var(--tasker-text-dark);
+}
+
+.gigs-tabs .tab-item.active {
+    color: var(--tasker-primary-color);
+}
+
+.gigs-tabs .tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--tasker-primary-color);
+}
+
+.tab-count {
+    background-color: #f1f1f1;
+    color: var(--tasker-text-light);
+    padding: 0.125rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    min-width: 1.25rem;
+    text-align: center;
+}
+
+/* Gigs Grid Layout */
+#gigs-list-container.gigs-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Gig Card */
+.gig-card-tasker {
+    background: white;
+    border: 1px solid var(--tasker-border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.gig-card-tasker:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.gig-card-tasker .gig-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.gig-card-tasker .gig-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.gig-card-tasker .gig-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--tasker-text-dark);
+    margin: 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gig-card-tasker .gig-rate {
+    font-size: 0.85rem;
+    color: var(--tasker-text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+}
+
+.gig-card-tasker .rate-value {
+    color: var(--tasker-primary-color);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.gig-card-tasker .gig-status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.gig-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--tasker-text-light);
+    font-size: 1rem;
+    padding: 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-icon:hover {
+    color: var(--tasker-primary-color);
+}
+
+/* Create New Gig Card */
+.create-gig-card {
+    background: white;
+    border: 1px dashed #ddd;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 270px;
+    justify-content: center;
+}
+
+.create-gig-card:hover {
+    border-color: var(--tasker-primary-color);
+    background: #fefefe;
+}
+
+.create-gig-card .plus-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f8f9fa;
+    border: 1px dashed #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #666;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+}
+
+.create-gig-card:hover .plus-icon {
+    border-color: var(--tasker-primary-color);
+    color: var(--tasker-primary-color);
+    background: white;
+}
+
+.create-gig-card h3 {
+    font-size: 1rem;
+    color: var(--tasker-text-dark);
+    margin: 0;
+    font-weight: 500;
+}
+
+.create-gig-card p {
+    color: var(--tasker-text-light);
+    font-size: 0.85rem;
+    margin: 0;
+    max-width: 90%;
+    line-height: 1.4;
+}
+
+.create-gig-card .btn-primary {
+    margin-top: 0.5rem;
+    background-color: var(--tasker-primary-color);
+    color: white;
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-gig-card .btn-primary:hover {
+    background-color: var(--tasker-primary-color-dark);
+}
+
+/* Modal Styles with improved transitions */
+#gig-form-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: background-color 0.2s ease-out;
+}
+
+#gig-form-modal.active {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.2s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#gig-form-modal.active .modal-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Form validation styles */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--tasker-border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--tasker-primary-color);
+    box-shadow: 0 0 0 3px rgba(181, 63, 66, 0.1);
+}
+
+.form-control.invalid {
+    border-color: #dc3545;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button styles */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--tasker-primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--tasker-primary-color-dark);
+}
+
+.btn-secondary {
+    background: #f8f9fa;
+    color: var(--tasker-text-dark);
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+}
+
+/* Image preview styles */
+.gig-file-preview-wrapper {
+    position: relative;
+    margin: 0.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.gig-file-preview-wrapper:hover {
+    transform: scale(1.02);
+}
+
+.gig-file-preview {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* Modal close button */
+.modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--tasker-text-light);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-btn:hover {
+    background: #f8f9fa;
+    color: var(--tasker-text-dark);
+}
+
+.modal-close-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(181, 63, 66, 0.1);
+}
+
+/* Toast Notification Styles */
+.toast-notification {
+    position: fixed;
+    top: 20px; /* Adjust as needed */
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%); /* Initial position for animation */
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 1050; /* Ensure it's above other elements */
+    font-size: 0.95rem;
+    font-weight: 500;
+    min-width: 300px;
+    max-width: 90%;
+    opacity: 0;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    pointer-events: none; /* Initially not interactive */
+}
+
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto; /* Interactive when shown */
+}
+
+.toast-notification.success {
+    background-color: var(--gig-status-active-bg, #d1e7dd); /* Fallback color */
+    color: var(--gig-status-active-text, #0f5132);
+    border: 1px solid var(--gig-status-active-border, #badbcc);
+}
+
+.toast-notification.error {
+    background-color: var(--gig-status-denied-bg, #f8d7da); /* Fallback color */
+    color: var(--gig-status-denied-text, #58151c);
+    border: 1px solid var(--gig-status-denied-border, #f1b0b7);
+}
+
+.toast-notification::before { /* For icons */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.2em;
+    margin-right: 0.5rem;
+}
+
+.toast-notification.success::before {
+    content: "\\f058"; /* FontAwesome check-circle icon */
+}
+
+.toast-notification.error::before {
+    content: "\\f06a"; /* FontAwesome exclamation-circle icon */
+}
+
+.toast-notification span {
+    flex-grow: 1;
+}
+
+.toast-close-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    opacity: 0.7;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.toast-close-btn:hover {
+    opacity: 1;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+    .toast-notification {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        transform: translateY(-100%); /* Adjust initial for full width */
+        width: auto;
+        max-width: calc(100% - 20px);
+    }
+
+    .toast-notification.show {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 992px) { /* Adjust breakpoint as needed */
+    .search-bar-area {
+        margin: 0 1rem; /* Reduce margin on smaller screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .tasker-header-nav {
+        display: none;
+    }
+
+    .my-gigs-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .gigs-tabs {
+        gap: 1.5rem;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        margin: 0 -1rem 2rem;
+        padding: 0 1rem;
+    }
+
+    .gigs-tabs .tab-item {
+        white-space: nowrap;
+    }
+
+    #gigs-list-container.gigs-grid-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content-wrapper {
+        flex-wrap: wrap; /* Allow items to wrap */
+        gap: 0.5rem; /* Reduce gap */
+        padding: 0.75rem 1rem; /* Adjust padding */
+    }
+
+    .logo-area {
+        width: 100%; /* Full width for logo */
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .search-bar-area {
+        order: 3; /* Move search bar below logo and icons on mobile */
+        width: 100%;
+        max-width: none;
+        margin: 0.5rem 0 0; /* Adjust margin for wrapped layout */
+    }
+
+    .tasker-header-icons {
+        order: 2; /* Icons after logo */
+        margin-left: 0; /* Reset margin */
+        width: 100%;
+        justify-content: space-around; /* Distribute icons */
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .burger-menu-toggle {
+        order: 1; /* Burger menu first */
+        position: absolute;
+        top: 1.25rem; /* Adjust to align with new header height */
+        right: 1rem;
+    }
+}
+
+
+/* Enhanced Gig Modal Styles */
+.modal-overlay { /* Existing style from your tasker-gigs.css, ensure it's present */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0); /* Start transparent for transition */
+    display: none; /* Initially hidden */
+    justify-content: center;
+    align-items: center;
+    z-index: 1050; /* Ensure it's above other content */
+    transition: background-color 0.3s ease-out;
+    padding: 20px; /* Padding for smaller screens */
+    box-sizing: border-box;
+}
+
+.modal-overlay.active {
+    display: flex; /* Show the modal */
+    background: rgba(0, 0, 0, 0.6); /* Darken background */
+}
+
+.modal-content.gig-modal-content { /* Specific to gig modal */
+    background: var(--tasker-card-bg, #fff);
+    padding: 25px 30px; /* Increased padding */
+    border-radius: var(--card-border-radius, 10px);
+    width: 90%;
+    max-width: 650px; /* Slightly wider modal */
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.modal-overlay.active .modal-content.gig-modal-content {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.modal-close-btn { /* General close button style */
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.6rem; /* Larger close icon */
+    color: var(--tasker-text-light, #999);
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.modal-close-btn:hover {
+    color: var(--tasker-text-dark, #555);
+    transform: scale(1.1);
+}
+
+#gig-modal-title-main {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--tasker-text-dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--tasker-border-color);
+    text-align: left;
+}
+
+.gig-modal-section {
+    margin-bottom: 20px;
+}
+.gig-modal-section.hidden {
+    display: none;
+}
+
+/* View Mode Specific Styles */
+.gig-modal-images-view {
+    display: flex;
+    flex-wrap: wrap; /* Allow images to wrap if many */
+    gap: 10px;
+    margin-bottom: 15px;
+    border-radius: var(--card-border-radius);
+    padding: 10px;
+    background-color: #f8f9fa; /* Light background for image area */
+}
+.gig-modal-images-view img {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--tasker-border-color);
+}
+.gig-modal-detail-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--tasker-text-light);
+    text-transform: uppercase;
+    margin-top: 15px;
+    margin-bottom: 3px;
+}
+.gig-modal-detail-value {
+    font-size: 0.95rem;
+    color: var(--tasker-text-dark);
+    margin-bottom: 10px;
+    padding: 5px 0;
+    line-height: 1.5;
+}
+.gig-modal-detail-value.multiline {
+    white-space: pre-wrap; /* Preserve line breaks in description */
+}
+.gig-status-badge-modal { /* For displaying status in view mode */
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-weight: 500;
+    display: inline-block;
+    /* JS will add specific status class like .active, .pending */
+}
+
+/* Form (Create/Edit Mode) Styles - ensure consistency with .form-control */
+#gig-form .form-group {
+    margin-bottom: 18px;
+}
+#gig-form .form-control { /* Ensure consistent styling with page if form-control is global */
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--tasker-border-color, #ccc);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+#gig-form .form-control:focus {
+    outline: none;
+    border-color: var(--tasker-primary-color);
+    box-shadow: 0 0 0 2px rgba(var(--tasker-primary-color-rgb, 181, 63, 66), 0.2);
+}
+#gig-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--tasker-text-dark);
+}
+.required-asterisk { color: var(--tasker-primary-color); margin-left: 2px; }
+
+/* Image Previews for Upload */
+.gig-previews-container { /* Existing #edit-gig-image-previews */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed var(--tasker-border-color);
+    border-radius: 6px;
+    min-height: 80px; /* Placeholder height */
+    background-color: #fdfdfd;
+}
+.gig-file-preview-wrapper { /* Wrapper for each preview */
+    position: relative;
+    width: 100px; /* Fixed size for previews */
+    height: 75px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--tasker-border-color);
+}
+.gig-file-preview { /* The img tag itself */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.remove-preview-btn { /* Style for the 'x' button on previews */
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+.remove-preview-btn:hover {
+    opacity: 1;
+}
+
+/* Modal Action Buttons Area */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--tasker-border-color);
+}
+.modal-actions .btn { /* General button style for modal actions */
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.modal-actions .btn-primary { /* Save, Confirm */
+    background-color: var(--tasker-primary-color);
+    color: white;
+    border: 1px solid var(--tasker-primary-color);
+}
+.modal-actions .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--tasker-primary-color) 85%, black);
+    border-color: color-mix(in srgb, var(--tasker-primary-color) 85%, black);
+}
+.modal-actions .btn-secondary { /* Cancel, Close */
+    background-color: var(--tasker-card-bg);
+    color: var(--tasker-text-dark);
+    border: 1px solid var(--tasker-border-color);
+}
+.modal-actions .btn-secondary:hover {
+    background-color: #f8f9fa; /* Light hover for secondary */
+}
+.modal-actions .btn-danger { /* Delete */
+    background-color: #dc3545; /* Bootstrap danger */
+    color: white;
+    border: 1px solid #dc3545;
+}
+.modal-actions .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+/* Status badge colors (re-defined here if not global or for modal specifics) */
+.gig-status-badge-modal.active, .gig-status.active { background-color: var(--gig-status-active-bg, #d1e7dd); color: var(--gig-status-active-text, #0f5132); border: 1px solid var(--gig-status-active-border, #badbcc); }
+.gig-status-badge-modal.pending, .gig-status.pending, 
+.gig-status-badge-modal.pending-approval, .gig-status.pending-approval { background-color: var(--gig-status-pending-bg, #fff3cd); color: var(--gig-status-pending-text, #664d03); border: 1px solid var(--gig-status-pending-border, #ffecb5); }
+.gig-status-badge-modal.draft, .gig-status.draft { background-color: var(--gig-status-draft-bg, #f8f9fa); color: var(--gig-status-draft-text, #495057); border: 1px solid var(--gig-status-draft-border, #dee2e6); }
+.gig-status-badge-modal.denied, .gig-status.denied { background-color: var(--gig-status-denied-bg, #f8d7da); color: var(--gig-status-denied-text, #58151c); border: 1px solid var(--gig-status-denied-border, #f1b0b7); }
+
+
+/* Responsive for Modal */
+@media (max-width: 600px) {
+    .modal-content.gig-modal-content {
+        padding: 20px 15px;
+        margin: 10px; /* Ensure some margin from screen edges */
+        max-height: calc(100vh - 20px);
+    }
+    #gig-modal-title-main {
+        font-size: 1.3rem;
+    }
+    .modal-actions {
+        flex-direction: column; /* Stack buttons on small screens */
+    }
+    .modal-actions .btn {
+        width: 100%; /* Make buttons full width */
+    }
+    .gig-modal-images-view img {
+        width: calc(50% - 5px); /* Two images per row */
+        height: auto;
+    }
+}

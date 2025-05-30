@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - TUP GrayHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="css/buyer-dashboard.css"> 
+    <link rel="stylesheet" href="css/favorites.css"> 
+</head>
+<body class="buyer-dashboard-page"> 
+    <header class="main-header">
+        <div class="header-content-wrapper container">
+            <h1><a href="buyer-dashboard.html" style="color: inherit; text-decoration: none;">TUP GrayHub</a></h1>
+            <div class="search-container-header">
+                <i class="fa-solid fa-magnifying-glass search-icon-header"></i>
+                <input type="search" id="main-search-bar-header" placeholder="Search services..." class="search-bar-header">
+            </div>
+            <div class="desktop-nav-icons">
+                <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
+                <a href="messages.html" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
+                <a href="favorites.html" aria-label="Favorites" class="active-header-icon"><i class="fa-solid fa-heart"></i></a>
+                <a href="my-orders.html" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a> 
+                <a href="profile-settings.html" aria-label="Profile" id="desktop-profile-link">
+                    <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="header-profile-img-desktop">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container favorites-page-container"> <!-- This container's padding-top is what we adjusted -->
+        <div class="favorites-header">
+            <div class="favorites-title-section">
+                <h2>My Favorites <i class="fa-solid fa-heart page-title-icon"></i></h2>
+                <p>Your curated collection of saved services. Dive back into what caught your eye!</p>
+            </div>
+        </div>
+
+        <div class="lists-grid" id="user-favorites-grid"> 
+            <!-- Favorite Gigs will be populated here by JS -->
+        </div>
+        
+        <div id="no-favorites-message" class="empty-state-message" style="display:none;"> 
+            <i class="fa-regular fa-heart empty-state-icon"></i>
+            <strong>Nothing here yet!</strong>
+            <span>Start exploring and click the heart on services you love to save them here.</span>
+            <a href="buyer-dashboard.html" class="btn btn-primary empty-state-cta">Explore Services</a>
+        </div>
+    </main>
+    
+    <nav class="bottom-nav">
+         <a href="buyer-dashboard.html" class="nav-item" data-page="home"><i class="fa-solid fa-store"></i><span>Marketplace</span></a>
+         <a href="favorites.html" class="nav-item active" data-page="favorites"><i class="fa-solid fa-heart"></i><span>Favorites</span></a>
+        <a href="my-orders.html" class="nav-item" data-page="orders"><i class="fa-solid fa-receipt"></i><span>My Orders</span></a>
+        <a href="messages.html" class="nav-item" data-page="messages"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+        <a href="profile-settings.html" class="nav-item" data-page="profile" id="mobile-profile-link">
+            <img src="images/default-avatar.png" alt="Profile" class="nav-profile-img" id="header-profile-img-mobile"><span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="js/buyer-dashboard.js" defer></script> 
+    <script src="js/favorites.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+/* public/css/signup-step2.css */
+
+:root {
+  --primary-color: #B53F42; /* TUP Maroon */
+  --secondary-color: #D24545; /* Lighter TUP Maroon */
+  --accent-color: #F7C873; /* TUP Gold/Yellow (use sparingly) */
+  --text-dark: #2c3e50;    /* Dark gray for text */
+  --text-light: #7f8c8d;   /* Lighter gray for subtitles/placeholders */
+  --background-light: #f4f6f8; /* Light gray page background */
+  --card-bg: #ffffff;
+  --input-bg: #f9fafb;
+  --border-color: #dfe6e9;
+  --success-color: #2ecc71;
+  --error-color: #e74c3c; /* Softer red for errors */
+  --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --shadow-strong: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --font-family-main: "Poppins", sans-serif;
+}
+
+body {
+  font-family: var(--font-family-main);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  display: flex;
+  flex-direction: column; /* Allow for potential footer/header if added */
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.signup-container.step2-container {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-strong);
+  padding: 30px 40px; /* More padding */
+  width: 100%;
+  max-width: 480px; /* Slightly wider for better form layout */
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.logo-container {
+  margin-bottom: 15px;
+}
+
+.logo {
+  max-width: 80px;
+  height: auto;
+}
+
+h1 {
+  color: var(--primary-color);
+  font-size: 26px; /* Slightly larger */
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-light);
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* Profile Picture Section */
+.profile-picture-section {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-preview-img {
+  width: 130px; /* Larger preview */
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--border-color); /* Border around preview */
+  margin-bottom: 15px;
+  background-color: var(--input-bg); /* Placeholder background */
+}
+
+.upload-profile-btn {
+  display: inline-flex; /* For icon and text alignment */
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.btn-secondary { /* Using this class for the upload button */
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+  background-color: #e9ecef; /* Slightly darker on hover */
+  border-color: #ced4da;
+}
+
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  color: var(--text-dark); /* Darker label */
+  font-weight: 500; /* Slightly less bold than h1 */
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--input-bg);
+  font-size: 15px;
+  color: var(--text-dark);
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-field::placeholder {
+  color: var(--text-light);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(181, 63, 66, 0.15); /* Focus ring */
+}
+
+textarea.input-field {
+  resize: vertical; /* Allow vertical resize */
+  min-height: 80px;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--border-radius-md); /* Consistent rounded corners */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: #9d3336; /* Darken primary */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-light);
+}
+
+.btn-full-width {
+  width: 100%;
+  margin-top: 10px; /* Spacing above the button */
+}
+
+.btn:disabled {
+  background-color: var(--text-light);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:disabled:hover {
+  background-color: var(--text-light); /* Keep disabled color on hover */
+}
+
+/* Toast Messages (copied from your signup.js CSS for consistency, can be in a global file) */
+@keyframes slideDown {
+  from { transform: translate(-50%, -100%); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+  .signup-container.step2-container {
+    width: 95%; /* More fluid width */
+    padding: 25px 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+  .subtitle {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .profile-preview-img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .upload-profile-btn {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+  .input-field {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+}

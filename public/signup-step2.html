@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Profile - TUP GrayHub</title> <!-- Changed title slightly for clarity -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" /> <!-- Updated FontAwesome version -->
+  <link rel="stylesheet" href="css/signup-step2.css"> <!-- Link to the new CSS -->
+</head>
+<body>
+  <div class="signup-container step2-container"> <!-- Added step2-container for specific targeting -->
+    <div class="logo-container">
+      <img src="images/tup_logo.png" alt="TUP Logo" class="logo">
+    </div>
+    <h1>Almost there! Tell us more...</h1>
+    <p class="subtitle">Help others get to know you and find your services easily.</p> <!-- Added a subtitle -->
+
+    <form id="signup-step2-form">
+      <div class="profile-picture-section">
+        <img id="profile-picture-preview" src="images/default-avatar.png" alt="Profile Preview" class="profile-preview-img">
+        <label for="profile-picture-input" class="upload-profile-btn btn-secondary"> <!-- Changed button style -->
+          <i class="fas fa-camera"></i> <span>Upload Picture</span> <!-- Added span for better text control -->
+        </label>
+        <input type="file" id="profile-picture-input" accept="image/jpeg, image/png, image/gif" style="display: none;">
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="form-label">About Yourself (Optional)</label>
+        <textarea id="description" name="description" class="input-field" rows="4" placeholder="e.g., Passionate coder, skilled tutor, crochet enthusiast..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="skills" class="form-label">Skills (Comma-separated)</label>
+        <input type="text" id="skills" name="skills" class="input-field" placeholder="e.g., math tutoring, python, graphic design">
+      </div>
+
+      <div class="form-group">
+        <label for="course" class="form-label">Your Course/Program</label>
+        <input type="text" id="course" name="course" class="input-field" placeholder="e.g., BS Computer Science, BS Engineering">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full-width" id="complete-profile-button">Complete Profile</button>
+    </form>
+  </div>
+
+  <script src="js/signup-step2.js"></script>
+</body>
+</html>

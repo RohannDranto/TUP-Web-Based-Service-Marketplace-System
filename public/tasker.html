@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TUP GrayHub - Tasker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tasker.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <h1>TUP GrayHub</h1>
+      <div class="desktop-nav-icons">
+        <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
+        <a href="#" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
+        <a href="#" aria-label="Orders"><i class="fa-solid fa-clipboard-list"></i></a>
+        <a href="#" aria-label="Profile" id="desktop-profile-link"><i class="fa-solid fa-user"></i></a>
+      </div>
+    </header>
+    <main class="container">
+      <div id="gig-modal-bg" class="gig-modal-bg">
+        <div class="gig-modal">
+          <div class="gig-modal-header">
+            <h2>Create a Gig</h2>
+            <button class="close-gig-modal" id="close-gig-modal">&times;</button>
+          </div>
+          <form id="gig-form">
+            <label for="gig-type">Type of Service</label>
+            <select id="gig-type" required>
+              <option value="">Select type</option>
+              <option value="Tutoring">Tutoring</option>
+              <option value="Cellphone Repairs">Cellphone Repairs</option>
+              <option value="3D Modeling">3D Modeling</option>
+              <option value="Design & Art">Design & Art</option>
+              <option value="Programming">Programming</option>
+              <option value="Other">Other</option>
+            </select>
+            <label for="gig-name">Name of Service</label>
+            <input type="text" id="gig-name" required placeholder="e.g. Math Tutoring, Logo Design" />
+            <label for="gig-rate">Rate (₱)</label>
+            <input type="number" id="gig-rate" required min="0" placeholder="e.g. 300" />
+            <label for="gig-description">Description</label>
+            <textarea id="gig-description" required placeholder="Describe your service..."></textarea>
+
+            <label for="gig-tags">Search Tags (comma-separated)</label>
+            <input type="text" id="gig-tags" placeholder="e.g. logo, graphic design, branding" />
+            
+            <label for="gig-image">Images (up to 3)</label>
+            <!-- Hidden actual file input -->
+            <input type="file" id="gig-image" accept="image/*" multiple style="display:none;" />
+            <!-- Clickable link to trigger file input -->
+            <a href="#" id="gig-image-link" class="gig-image-link">Choose image(s)</a>
+            <!-- Container for image previews -->
+            <div id="gig-image-previews" class="gig-previews-container"></div>
+
+            <label for="gig-video">Video (Optional)</label>
+            <!-- Hidden actual file input -->
+            <input type="file" id="gig-video" accept="video/*" style="display:none;" />
+            <!-- Clickable link to trigger file input -->
+            <a href="#" id="gig-video-link" class="gig-image-link">Choose video</a>
+            <!-- Container for video preview -->
+            <div id="gig-video-preview" class="gig-previews-container"></div>
+
+            <button type="submit" class="submit-gig-btn">Create Gig</button>
+          </form>
+        </div>
+      </div>
+      <div class="search-container">
+        <input type="search" placeholder="Search your gigs, requests, etc." class="search-bar" />
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      </div>
+      <section class="categories">
+        <div class="category-chip"><i class="fa-solid fa-chalkboard-user"></i><span>Tutoring</span></div>
+        <div class="category-chip"><i class="fa-solid fa-mobile-screen-button"></i><span>Cellphone Repairs</span></div>
+        <div class="category-chip"><i class="fa-solid fa-cube"></i><span>3D Modeling</span></div>
+        <div class="category-chip"><i class="fa-solid fa-palette"></i><span>Design & Art</span></div>
+        <div class="category-chip"><i class="fa-solid fa-laptop-code"></i><span>Programming</span></div>
+      </section>
+      <section class="service-section">
+        <div class="section-header">
+          <h2>Your Active Gigs</h2>
+          <a href="#" class="see-all">See All</a>
+        </div>
+        <div id="active-gigs-list"></div>
+      </section>
+      <section class="service-section">
+        <div class="section-header">
+          <h2>Recent Orders & Requests</h2>
+        </div>
+        <div class="service-grid recent-services">
+          <!-- Placeholder content removed, will be populated by JS -->
+        </div>
+      </section>
+    </main>
+    <!-- Gig Details/Edit Modal -->
+    <div id="gig-details-modal" class="gig-modal-bg">
+      <div class="gig-modal" style="max-width:420px;">
+        <div class="gig-modal-header">
+          <h2>Gig Details</h2>
+          <button class="close-gig-modal" id="close-gig-details-modal">&times;</button>
+        </div>
+        <div id="gig-details-content">
+          <div id="gig-detail-images" class="gig-previews-container">
+            <!-- Images will be populated here -->
+          </div>
+          <h3 id="gig-detail-title"></h3>
+          <p class="gig-detail-item"><strong>Category:</strong> <span id="gig-detail-category"></span></p>
+          <p class="gig-detail-item"><strong>Price:</strong> ₱<span id="gig-detail-price"></span></p>
+          <p class="gig-detail-item description-label"><strong>Description:</strong></p>
+          <p id="gig-detail-description"></p>
+          <p class="gig-detail-item"><strong>Tags:</strong> <span id="gig-detail-tags"></span></p>
+          <div class="gig-details-actions">
+            <button type="button" id="edit-gig-button" class="submit-gig-btn">Edit Gig</button>
+            <button type="button" id="delete-gig-button-details" class="submit-gig-btn delete-btn">Delete Gig</button>
+          </div>
+        </div>
+        <form id="gig-edit-form" style="display: none;">
+          <label for="edit-gig-type">Type of Service</label>
+          <input type="text" id="edit-gig-type" required />
+          <label for="edit-gig-name">Name of Service</label>
+          <input type="text" id="edit-gig-name" required />
+          <label for="edit-gig-rate">Rate (₱)</label>
+          <input type="number" id="edit-gig-rate" required min="0" />
+          <label for="edit-gig-description">Description</label>
+          <textarea id="edit-gig-description" required></textarea>
+          <label for="edit-gig-image">Image</label>
+          <input type="file" id="edit-gig-image" accept="image/*" multiple style="display:none;" />
+          <a href="#" id="edit-gig-image-link" class="gig-image-link">Choose image(s)</a>
+          <div id="edit-gig-image-previews" class="gig-previews-container"></div>
+          <button type="submit" class="submit-gig-btn">Save Changes</button>
+        </form>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+      <a href="#" class="nav-item" id="mobile-profile-link"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+    <script src="js/tasker.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html> 
