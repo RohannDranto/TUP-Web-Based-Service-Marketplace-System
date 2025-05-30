@@ -8,17 +8,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/style.css" /> <!-- Assuming a global style.css where --primary-color is defined -->
+    <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/account_user.css" />
     <script src="js/script.js" defer></script>
     <script src="js/account_user.js" defer></script>
 </head>
 <body>
     <div class="page-wrapper">
-        <!-- CORRECTED HEADER - To match orders_client.html style -->
         <header class="main-header">
             <h1>TUP GrayHub</h1>
-            <div class="desktop-nav-icons"> <!-- Assuming this class is from your orders pages for consistency -->
+            <div class="desktop-nav-icons">
                  <a href="index.html" aria-label="Home"><i class="fa-solid fa-house"></i></a>
                 <a href="#" aria-label="Notifications"><i class="fa-solid fa-bell"></i></a>
                 <a href="#" aria-label="Messages"><i class="fa-solid fa-envelope"></i></a>
@@ -32,12 +31,14 @@
             <div class="profile-card profile-summary-card">
                 <div class="profile-banner-image"></div>
                 <div class="profile-picture-wrapper">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=100&q=60" alt="User Profile Picture" class="profile-picture" id="userProfilePic">
+                    <!-- UPDATED Profile Picture -->
+                    <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=126&h=126&dpr=1" alt="User Profile Picture" class="profile-picture" id="userProfilePic">
                     <button class="edit-profile-pic-btn" aria-label="Edit profile picture">
                         <i class="fas fa-pencil-alt"></i>
                     </button>
                 </div>
-                <h2 class="user-name-display" id="userName">Dianne Taguibao</h2>
+                <!-- UPDATED User Name -->
+                <h2 class="user-name-display" id="userName">Kianna Gragg</h2>
             </div>
 
             <!-- Row 2: Contact Information -->
@@ -45,11 +46,13 @@
                 <h3 class="card-title">Contact Information</h3>
                 <div class="info-item">
                     <span class="info-label">Phone Number</span>
-                    <span class="info-value" id="userPhoneNumber">0912-345-6789 <i class="fas fa-phone-alt fa-xs"></i></span>
+                    <!-- UPDATED Phone Number -->
+                    <span class="info-value" id="userPhoneNumber">0999-888-7777 <i class="fas fa-phone-alt fa-xs"></i></span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Email Address</span>
-                    <span class="info-value" id="userEmailAddress">dianne.t@example.com <i class="fas fa-envelope fa-xs"></i></span>
+                    <!-- UPDATED Email Address -->
+                    <span class="info-value" id="userEmailAddress">kianna.gragg@tup.edu.ph <i class="fas fa-envelope fa-xs"></i></span>
                 </div>
                 <button class="btn btn-edit-contact">Edit Contact Info</button>
             </div>
@@ -62,7 +65,7 @@
                         <i class="fas fa-star menu-icon"></i> My Reviews
                         <i class="fas fa-chevron-right arrow-icon"></i>
                     </a></li>
-                    <li><a href="#" class="menu-link">
+                    <li><a href="#" class="menu-link" id="changePasswordLinkUser"> <!-- Added ID for JS -->
                         <i class="fas fa-key menu-icon"></i> Change Password
                         <i class="fas fa-chevron-right arrow-icon"></i>
                     </a></li>
@@ -126,11 +129,13 @@
             <form id="editContactForm">
                 <div class="form-group">
                     <label for="editPhoneNumber">Phone Number:</label>
-                    <input type="tel" id="editPhoneNumber" name="phoneNumber" value="0912-345-6789">
+                    <!-- UPDATED Phone value in modal -->
+                    <input type="tel" id="editPhoneNumber" name="phoneNumber" value="0999-888-7777">
                 </div>
                 <div class="form-group">
                     <label for="editEmailAddress">Email Address:</label>
-                    <input type="email" id="editEmailAddress" name="emailAddress" value="dianne.t@example.com">
+                    <!-- UPDATED Email value in modal -->
+                    <input type="email" id="editEmailAddress" name="emailAddress" value="kianna.gragg@tup.edu.ph">
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn-modal btn-modal-cancel" id="editContactCancelBtn">Cancel</button>
@@ -139,17 +144,6 @@
             </form>
         </div>
     </div>
-
-<!-- Logout Confirmation Modal -->
-    <div class="modal-overlay hidden" id="logoutConfirmModal">
-        <div class="modal-content"> <!-- Standard modal content class -->
-            <h2 class="modal-title">Logout</h2>
-            <p class="modal-description">Are you sure you want to logout?</p>
-            <div class="modal-actions">
-                <button class="btn-modal btn-modal-cancel" id="logoutCancelBtn">Cancel</button>
-                <button class="btn-modal btn-modal-confirm btn-logout-confirm" id="logoutConfirmBtn">Logout</button>
-            </div>
-        </div>
-    </div>
+    <!-- Removed duplicate logout modal -->
 </body>
 </html>

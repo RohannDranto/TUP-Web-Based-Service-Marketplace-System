@@ -1,20 +1,20 @@
 // routes/orders.js
 const express = require('express');
 const router = express.Router();
-const auth = require('../middleware/auth'); // Your authentication middleware
+const auth = require('../middleware/auth');
 const Order = require('../models/Order');
 const Gig = require('../models/Gig');
 const User = require('../models/User');
 
 // @route   POST api/orders
-// @desc    Create a new order
+// @desc    Create a new order by a client
 // @access  Private (Clients/Buyers)
 router.post('/', auth, async (req, res) => {
     const { gigId, requirements, expectedDeliveryDate } = req.body;
     const clientId = req.user.id;
 
     try {
-        const clientUser = await User.findById(clientId); // req.user is already the user document
+        const clientUser = await User.findById(clientId);
         if (!clientUser || (clientUser.role !== 'buyer' && clientUser.role !== 'both')) {
             return res.status(403).json({ msg: 'Only buyers can create orders.' });
         }
@@ -28,6 +28,10 @@ router.post('/', auth, async (req, res) => {
         }
 
         const taskerId = gig.user;
+        if (!taskerId) {
+            return res.status(500).json({ msg: 'Gig is not associated with a tasker.' });
+        }
+
 
         if (taskerId.toString() === clientId.toString()) {
             return res.status(400).json({ msg: 'You cannot order your own service/gig.' });
@@ -40,14 +44,17 @@ router.post('/', auth, async (req, res) => {
             price: gig.rate,
             requirements,
             expectedDeliveryDate,
-            status: 'pending_acceptance'
+            status: 'pending_acceptance',
+            // Denormalized fields from Order model if directly set:
+            // service: order.service || gig.name, (Handled in transformation)
+            // categoryType: order.categoryType || gig.type, (Handled in transformation)
         });
 
         const order = await newOrder.save();
         res.status(201).json(order);
 
     } catch (err) {
-        console.error('Error creating order:', err.message);
+        console.error('Error creating order:', err.message, err.stack);
         if (err.name === 'ValidationError') {
             return res.status(400).json({ msg: 'Validation Error', errors: err.errors });
         }
@@ -56,33 +63,119 @@ router.post('/', auth, async (req, res) => {
 });
 
 // @route   GET api/orders/client
-// @desc    Get all orders for the logged-in client
+// @desc    Get all orders for the logged-in client, with optional status filtering
 // @access  Private
 router.get('/client', auth, async (req, res) => {
     try {
-        const orders = await Order.find({ client: req.user.id })
-            .populate('tasker', 'firstName lastName email taskerType')
+        const query = { client: req.user.id };
+        const { status } = req.query;
+
+        if (status && status !== 'all') {
+            if (Order.schema.path('status').enumValues.includes(status)) {
+                query.status = status;
+            } else {
+                console.warn(`Invalid status query parameter for client: ${status}. Fetching all client orders.`);
+            }
+        }
+
+        const orders = await Order.find(query)
+            .populate('tasker', 'firstName lastName email phone profilePictureUrl')
             .populate('gig', 'name type imageUrl')
             .sort({ orderDate: -1 });
-        res.json(orders);
+
+        const transformedOrders = orders.map(order => {
+            const taskerInfo = order.tasker || {};
+            const gigInfo = order.gig || {};
+            return {
+                id: order._id,
+                status: order.status,
+                serviceName: gigInfo.name || order.service || 'N/A',
+                totalAmount: order.price,
+                categoryType: gigInfo.type || order.categoryType || 'N/A',
+                paymentMethod: order.paymentMethod || 'N/A',
+                tasker: {
+                    id: taskerInfo._id,
+                    name: taskerInfo.firstName && taskerInfo.lastName ? `${taskerInfo.firstName} ${taskerInfo.lastName}` : 'Tasker N/A',
+                    phone: taskerInfo.phone || 'N/A',
+                    profilePictureUrl: taskerInfo.profilePictureUrl || 'img/default-avatar.png',
+                },
+                bookingDate: order.orderDate,
+                expectedDeliveryDate: order.expectedDeliveryDate,
+                hoursWorked: order.hoursWorked || 0,
+                ratePerHour: order.ratePerHour || 0,
+                otherExpenses: order.otherExpenses || 0,
+                isJobConfirmedByClient: order.status === 'completed',
+                requirements: order.requirements,
+            };
+        });
+        res.json(transformedOrders);
     } catch (err) {
-        console.error(err.message);
+        console.error('Error fetching client orders:', err.message);
         res.status(500).send('Server Error');
     }
 });
 
 // @route   GET api/orders/tasker
-// @desc    Get all orders for the logged-in tasker
+// @desc    Get all orders for the logged-in tasker, with optional status filtering
 // @access  Private
 router.get('/tasker', auth, async (req, res) => {
     try {
-        const orders = await Order.find({ tasker: req.user.id })
-            .populate('client', 'firstName lastName email buyerCategory')
+        const query = { tasker: req.user.id };
+        const { status } = req.query;
+        
+        if (status && status !== 'all') {
+            if (status === 'active') {
+                query.status = { $in: ['accepted', 'in_progress', 'submitted_for_review', 'revision_requested'] };
+            } else if (status === 'pending') {
+                query.status = 'pending_acceptance';
+            } else if (status === 'cancelled') { // Tasker sees all types of cancellations affecting them
+                query.status = { $in: ['cancelled_by_tasker', 'declined_by_tasker', 'cancelled_by_client'] };
+            } else if (Order.schema.path('status').enumValues.includes(status)) {
+                query.status = status;
+            } else {
+                console.warn(`Invalid status query parameter for tasker: ${status}. Fetching all tasker orders.`);
+            }
+        }
+
+        const orders = await Order.find(query)
+            .populate('client', 'firstName lastName email phone profilePictureUrl')
             .populate('gig', 'name type imageUrl')
             .sort({ orderDate: -1 });
-        res.json(orders);
+
+        const transformedOrders = orders.map(order => {
+            const clientInfo = order.client || {};
+            const gigInfo = order.gig || {};
+            const loggedInTaskerDetails = {
+                name: req.user.firstName && req.user.lastName ? `${req.user.firstName} ${req.user.lastName}` : 'My Service',
+            };
+
+            return {
+                id: order._id,
+                status: order.status,
+                serviceName: gigInfo.name || order.service || 'N/A',
+                totalAmount: order.price,
+                categoryType: gigInfo.type || order.categoryType || 'N/A',
+                paymentMethod: order.paymentMethod || 'N/A',
+                client: { // For tasker's view, this is the customer
+                    id: clientInfo._id,
+                    name: clientInfo.firstName && clientInfo.lastName ? `${clientInfo.firstName} ${clientInfo.lastName}` : 'Client N/A',
+                    phone: clientInfo.phone || 'N/A',
+                    profilePictureUrl: clientInfo.profilePictureUrl || 'img/default-avatar.png',
+                },
+                loggedInTaskerAsProvider: loggedInTaskerDetails, // For invoice modal where tasker is provider
+                bookingDate: order.orderDate,
+                expectedDeliveryDate: order.expectedDeliveryDate,
+                hoursWorked: order.hoursWorked || 0,
+                ratePerHour: order.ratePerHour || 0,
+                otherExpenses: order.otherExpenses || 0,
+                requirements: order.requirements,
+                // If tasker actions require more specific data from the order, add it here
+            };
+        });
+
+        res.json(transformedOrders);
     } catch (err) {
-        console.error(err.message);
+        console.error('Error fetching tasker orders:', err.message);
         res.status(500).send('Server Error');
     }
 });
@@ -93,8 +186,8 @@ router.get('/tasker', auth, async (req, res) => {
 router.get('/:orderId', auth, async (req, res) => {
     try {
         const order = await Order.findById(req.params.orderId)
-            .populate('client', 'firstName lastName email phone buyerCategory studentIdUrl')
-            .populate('tasker', 'firstName lastName email phone taskerType studentIdUrl')
+            .populate('client', 'firstName lastName email phone buyerCategory studentIdUrl profilePictureUrl')
+            .populate('tasker', 'firstName lastName email phone taskerType studentIdUrl profilePictureUrl')
             .populate('gig');
 
         if (!order) {
@@ -106,19 +199,19 @@ router.get('/:orderId', auth, async (req, res) => {
             req.user.role !== 'admin') {
             return res.status(403).json({ msg: 'User not authorized to view this order' });
         }
-
+        // Consider transforming this single order for consistency if frontend expects it
         res.json(order);
     } catch (err) {
-        console.error(err.message);
+        console.error('Error fetching single order:', err.message);
         if (err.kind === 'ObjectId') {
-            return res.status(404).json({ msg: 'Order not found' });
+            return res.status(404).json({ msg: 'Order not found (invalid ID format)' });
         }
         res.status(500).send('Server Error');
     }
 });
 
 // @route   PUT api/orders/:orderId/status
-// @desc    Update order status
+// @desc    Update order status (handles both client and tasker actions)
 // @access  Private
 router.put('/:orderId/status', auth, async (req, res) => {
     const { status, cancellationReason, expectedDeliveryDate } = req.body;
@@ -133,26 +226,28 @@ router.put('/:orderId/status', auth, async (req, res) => {
 
         const updateFields = {};
         let validTransition = false;
+        const currentStatus = order.status;
 
         // Tasker actions
         if (order.tasker.toString() === userId) {
-            if (status === 'accepted' && order.status === 'pending_acceptance') {
+            if (status === 'accepted' && currentStatus === 'pending_acceptance') {
                 updateFields.status = status;
                 updateFields.acceptedDate = Date.now();
-                if(expectedDeliveryDate) updateFields.expectedDeliveryDate = expectedDeliveryDate;
+                if (expectedDeliveryDate) updateFields.expectedDeliveryDate = expectedDeliveryDate;
                 validTransition = true;
-            } else if (status === 'declined_by_tasker' && order.status === 'pending_acceptance') {
+            } else if (status === 'declined_by_tasker' && currentStatus === 'pending_acceptance') {
                 updateFields.status = status;
                 updateFields.cancellationReason = cancellationReason || 'Declined by tasker.';
                 validTransition = true;
-            } else if (status === 'in_progress' && order.status === 'accepted') {
+            } else if (status === 'in_progress' && currentStatus === 'accepted') { // Tasker starts job
                 updateFields.status = status;
+                // updateFields.jobStartDate = Date.now(); // Optional field
                 validTransition = true;
-            } else if (status === 'submitted_for_review' && ['in_progress', 'revision_requested'].includes(order.status)) {
+            } else if (status === 'submitted_for_review' && ['in_progress', 'revision_requested'].includes(currentStatus)) { // Tasker completes service
                 updateFields.status = status;
                 updateFields.submittedDate = Date.now();
                 validTransition = true;
-            } else if (status === 'cancelled_by_tasker' && ['pending_acceptance', 'accepted', 'in_progress'].includes(order.status)) {
+            } else if (status === 'cancelled_by_tasker' && ['pending_acceptance', 'accepted', 'in_progress'].includes(currentStatus)) {
                 updateFields.status = status;
                 updateFields.cancellationReason = cancellationReason || 'Cancelled by tasker.';
                 validTransition = true;
@@ -160,44 +255,46 @@ router.put('/:orderId/status', auth, async (req, res) => {
         }
         // Client actions
         else if (order.client.toString() === userId) {
-            if (status === 'completed' && order.status === 'submitted_for_review') {
+            if (status === 'completed' && currentStatus === 'submitted_for_review') { // Client confirms job
                 updateFields.status = status;
                 updateFields.completionDate = Date.now();
+                // updateFields.clientConfirmedAt = Date.now(); // If you add this field to Order model
                 validTransition = true;
-            } else if (status === 'revision_requested' && order.status === 'submitted_for_review') {
+            } else if (status === 'revision_requested' && currentStatus === 'submitted_for_review') {
                 updateFields.status = status;
-                // You might want to add a field for revision comments
                 validTransition = true;
-            } else if (status === 'cancelled_by_client' && ['pending_acceptance', 'accepted'].includes(order.status)) {
+            } else if (status === 'cancelled_by_client' && ['pending_acceptance', 'accepted'].includes(currentStatus)) {
                 updateFields.status = status;
                 updateFields.cancellationReason = cancellationReason || 'Cancelled by client.';
                 validTransition = true;
             }
         }
-        // Admin actions (can override)
+        // Admin actions
         else if (userRole === 'admin') {
-            if (Object.values(Order.schema.path('status').enumValues).includes(status)) {
+            if (Order.schema.path('status').enumValues.includes(status)) {
                  updateFields.status = status;
-                 // Admin might set other fields directly if needed
                  validTransition = true;
             }
         }
 
         if (!validTransition) {
-            return res.status(403).json({ msg: 'User not authorized or invalid status transition' });
+            return res.status(403).json({ msg: `User not authorized or invalid status transition from '${currentStatus}' to '${status}'.` });
         }
 
         const updatedOrder = await Order.findByIdAndUpdate(
             req.params.orderId,
             { $set: updateFields },
             { new: true }
-        ).populate('client', 'firstName email').populate('tasker', 'firstName email');
+        ).populate('client', 'firstName email').populate('tasker', 'firstName email'); // Populate for immediate use if needed
 
-        // TODO: Notification logic
+        // TODO: Notification logic here
         res.json(updatedOrder);
 
     } catch (err) {
         console.error('Error updating order status:', err.message);
+        if (err.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Order not found (invalid ID format)' });
+        }
         res.status(500).send('Server Error');
     }
 });
@@ -206,7 +303,7 @@ router.put('/:orderId/status', auth, async (req, res) => {
 // @desc    Submit a review for a completed order
 // @access  Private
 router.post('/:orderId/review', auth, async (req, res) => {
-    const { rating, comment, reviewFor } = req.body; // reviewFor: 'tasker' or 'client'
+    const { rating, comment, reviewFor } = req.body;
     const userId = req.user.id;
 
     try {
