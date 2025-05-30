@@ -196,33 +196,54 @@ router.put('/role', auth, async (req, res) => {
 // GET all users for settings (with applicant status filter)
 router.get('/settings', auth, async (req, res) => {
     try {
-        // Extract the 'applicantStatus' query parameter from the request (if it exists)
+        console.log('HIT /api/users/settings', req.user);
+
+        if (req.user.role !== 'admin') {
+            return res.status(403).json({ message: 'Access denied. Admin only.' });
+        }
+
         const { applicantStatus } = req.query;
-
-        // Create an empty query object. This will be used to filter the users
-        // based on the 'applicantStatus', if provided.
         let query = {};
-
-        // Check if an 'applicantStatus' query parameter was provided and if it is NOT 'all'.
         if (applicantStatus && applicantStatus !== 'all') {
-            // If an 'applicantStatus' is provided and it's not 'all', add a filter
-            // to the query object. This will filter the users to only include those
-            // that have a matching 'applicantStatus'.
             query.applicantStatus = applicantStatus;
         }
 
-        // Use the User model to find users that match the query.
-        // The 'query' object will either be empty (to find all users) or
-        // contain the 'applicantStatus' filter.
         const users = await User.find(query)
-         //Sort users by last name and then first name
-         .sort({ lastName: 1, firstName: 1 });
+            .select('-password -__v')
+            .sort({ lastName: 1, firstName: 1 });
 
-        // Respond with the array of users.
-        res.json(users);
+        console.log('Fetched users:', users.length, users.map(u => u._id));
+
+        const formattedUsers = users.map(user => {
+            // Log each user for debugging
+            console.log('User:', user._id, user.firstName, user.lastName, user.status, user.applicantStatus);
+            return {
+                _id: user._id || '',
+                firstName: user.firstName || '',
+                lastName: user.lastName || '',
+                email: user.email || '',
+                phone: user.phone || '',
+                status: user.status || 'pending',
+                role: user.role || 'none',
+                isVerified: user.isVerified || false,
+                applicantStatus: user.applicantStatus || 'pending',
+                studentIdUrl: user.studentIdUrl || '',
+                suspension: user.suspension || null,
+                createdAt: user.createdAt || new Date(),
+                updatedAt: user.updatedAt || new Date(),
+                buyerCategory: user.buyerCategory || null,
+                taskerType: user.taskerType || null
+            };
+        });
+
+        res.json(formattedUsers);
     } catch (error) {
         console.error('Error fetching users for settings:', error);
-        res.status(500).json({ message: 'Error fetching users for settings' });
+        res.status(500).json({ 
+            message: 'Error fetching users for settings',
+            error: error.message,
+            stack: error.stack // Always include stack for now
+        });
     }
 });
 
@@ -275,6 +296,46 @@ router.put('/:id/unban', auth, async (req, res) => {
         console.error('Error unbanning user:', error);
         // Respond with a 500 (Internal Server Error) status and an error message
         res.status(500).json({ message: 'Error unbanning user' });
+    }
+});
+
+// PUT: Change user role (admin only)
+router.put('/:userId/role', auth, async (req, res) => {
+    try {
+        if (req.user.role !== 'admin') {
+            return res.status(403).json({ message: 'Access denied. Admin only.' });
+        }
+        const { userId } = req.params;
+        const { role, buyerCategory, taskerType } = req.body;
+        const allowedRoles = ['buyer', 'tasker', 'both', 'admin'];
+        if (!allowedRoles.includes(role)) {
+            return res.status(400).json({ message: 'Invalid role selection' });
+        }
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        user.role = role;
+        if (role === 'buyer') {
+            user.buyerCategory = buyerCategory || null;
+            user.taskerType = null;
+        } else if (role === 'tasker') {
+            user.taskerType = taskerType || null;
+            user.buyerCategory = null;
+        } else if (role === 'both') {
+            user.buyerCategory = buyerCategory || null;
+            user.taskerType = taskerType || null;
+        } else if (role === 'admin') {
+            user.buyerCategory = null;
+            user.taskerType = null;
+        }
+        await user.save();
+        const userObj = user.toObject();
+        delete userObj.password;
+        res.json({ message: 'User role updated successfully', user: userObj });
+    } catch (error) {
+        console.error('Error updating user role:', error);
+        res.status(500).json({ message: 'Error updating user role' });
     }
 });
 

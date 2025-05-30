@@ -37,9 +37,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (typeof window.setupAdminActionModals === 'function') {
             window.setupAdminActionModals(); // Call function that sets up these modals and their listeners
         } else {
-             console.error("setupAdminActionModals is not a function");
+            console.error("setupAdminActionModals is not a function");
         }
-         await initializeReportsSection();// call report initialize
+        await initializeReportsSection(); // call report initialize
+        await initializeAccountSection();
     } catch (error) {
         console.error("Initialization error:", error);
         showError("Failed to initialize the admin interface. Please try again.");
@@ -627,27 +628,44 @@ function debounce(func, wait) {
     }
 }
 
+// --- Settings Section Functions ---
 async function initializeSettingsSection() {
     // Load users on section show
     const settingsNavItem = document.querySelector('.nav-item[data-section="settings"]');
-    settingsNavItem.addEventListener('click', () => {
-        loadSettingsUsers();
-    });
+    if (settingsNavItem) {
+        settingsNavItem.addEventListener('click', async () => {
+            await loadSettingsUsers();
+        });
+    }
 
     // Applicant status filter
     const applicantStatusFilter = document.getElementById('applicant-status-filter');
-    applicantStatusFilter.addEventListener('change', () => loadSettingsUsers());
+    if (applicantStatusFilter) {
+        applicantStatusFilter.addEventListener('change', async () => {
+            await loadSettingsUsers();
+        });
+    }
+
+    // Initial load of settings users
+    await loadSettingsUsers();
 }
 
 async function loadSettingsUsers() {
     try {
         const token = localStorage.getItem('token');
-        const applicantStatus = document.getElementById('applicant-status-filter').value;
+        if (!token) {
+            showError('Authentication required');
+            return;
+        }
+
+        const applicantStatus = document.getElementById('applicant-status-filter')?.value || 'all';
         let url = `${API_BASE_URL}/api/users/settings`;
 
         if (applicantStatus !== 'all') {
-            url += `?applicantStatus=${applicantStatus}`;
+            url += `?applicantStatus=${encodeURIComponent(applicantStatus)}`;
         }
+
+        console.log('Fetching settings users from:', url);
 
         const response = await fetch(url, {
             headers: {
@@ -655,40 +673,53 @@ async function loadSettingsUsers() {
             }
         });
 
+        if (response.status === 401) {
+            handleLogout();
+            return;
+        }
+
         if (!response.ok) {
-            throw new Error('Failed to fetch users for settings');
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.message || 'Failed to fetch users for settings');
         }
 
         const users = await response.json();
+        console.log('Received users:', users);
         displaySettingsUsers(users);
     } catch (error) {
         console.error('Error loading users for settings:', error);
-        showError('Failed to load users for settings. Please try again.');
+        showError(`Failed to load users for settings: ${error.message}`);
+        const tbody = document.getElementById('settings-table-body');
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="5" class="error-message" style="text-align:center;">Failed to load users: ${error.message}</td></tr>`;
+        }
     }
 }
 
 function displaySettingsUsers(users) {
     const tbody = document.getElementById('settings-table-body');
+    if (!tbody) {
+        console.error('Settings table body not found');
+        return;
+    }
+
+    if (!users || users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No users found</td></tr>';
+        return;
+    }
+
     tbody.innerHTML = users.map(user => `
         <tr>
-            <td>${user.firstName} ${user.lastName}</td>
-            <td>${user.email}</td>
+            <td>${user.firstName || ''} ${user.lastName || ''}</td>
+            <td>${user.email || 'N/A'}</td>
+            <td><span class="status-badge status-${(user.status || 'unknown').toLowerCase()}">${user.status || 'Unknown'}</span></td>
+            <td><span class="status-badge ${user.isVerified ? 'status-active' : 'status-pending'}">${user.isVerified ? 'Verified' : 'Pending'}</span></td>
             <td>
-                <span class="status-badge status-${user.status}">
-                    ${user.status}
-                </span>
-            </td>
-            <td>${user.applicantStatus || 'N/A'}</td>
-            <td>
-                <div class="settings-actions">
-                    ${user.status === 'active' ? `
-                        <button class="suspend-btn" onclick="suspendUser('${user._id}')">Suspend</button>
-                        <button class="ban-btn" onclick="banUser('${user._id}')">Ban</button>
-                    ` : `
-                        <button class="unsuspend-btn" onclick="unsuspendUser('${user._id}')">Unsuspend</button>
-                        <button class="unban-btn" onclick="unbanUser('${user._id}')">Unban</button>
-                    `}
-                </div>
+                <button class="action-btn view-btn" onclick="viewUserDetails('${user._id}')">View</button>
+                ${!user.isVerified ? `<button class="action-btn verify-btn" onclick="verifyUser('${user._id}')">Verify</button>` : ''}
+                ${user.status === 'suspended'
+                    ? `<button class="action-btn unsuspend-btn" onclick="showUnsuspendModal('${user._id}')">Unsuspend</button>`
+                    : `<button class="action-btn suspend-btn" onclick="showSuspendModal('${user._id}')">Suspend</button>`}
             </td>
         </tr>
     `).join('');
@@ -916,10 +947,22 @@ async function loadReports() {
 function displayReports(reports) {
     const tbody = document.getElementById('reports-table-body');
     if (!tbody) return;
+    if (!reports || reports.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No reports found</td></tr>';
+        return;
+    }
     tbody.innerHTML = reports.map(report => `
         <tr>
-            <td>${report.reportedUser.firstName} ${report.reportedUser.lastName}</td>
-            <td>${report.reporter.firstName} ${report.reporter.lastName}</td>
+            <td>
+                ${report.reportedUser ? `${report.reportedUser.firstName} ${report.reportedUser.lastName}` : 'N/A'}<br>
+                <span style="font-size:0.9em;color:#888;">${report.reportedUser?.email || ''}</span>
+                <span style="font-size:0.9em;color:#888;"> (${report.reportedUser?.role || ''})</span>
+            </td>
+            <td>
+                ${report.reporter ? `${report.reporter.firstName} ${report.reporter.lastName}` : 'N/A'}<br>
+                <span style="font-size:0.9em;color:#888;">${report.reporter?.email || ''}</span>
+                <span style="font-size:0.9em;color:#888;"> (${report.reporter?.role || ''})</span>
+            </td>
             <td>${report.reason}</td>
             <td>${new Date(report.dateReported).toLocaleDateString()}</td>
             <td>
@@ -978,3 +1021,183 @@ async function initializeReportsSection() {
        await loadReports();
     });
 }
+
+// --- Account Management Section Functions ---
+async function initializeAccountSection() {
+    // Load users on section show
+    const accountNavItem = document.querySelector('.nav-item[data-section="account"]');
+    if (accountNavItem) {
+        accountNavItem.addEventListener('click', async () => {
+            await loadAccountUsers();
+        });
+    }
+
+    // Role filter
+    const accountRoleFilter = document.getElementById('account-role-filter');
+    if (accountRoleFilter) {
+        accountRoleFilter.addEventListener('change', async () => {
+            await loadAccountUsers();
+        });
+    }
+
+    // Initial load of account users
+    await loadAccountUsers();
+}
+
+async function loadAccountUsers() {
+    try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            showError('Authentication required');
+            return;
+        }
+
+        const role = document.getElementById('account-role-filter')?.value || 'all';
+        let url = `${API_BASE_URL}/api/users`;
+
+        const [usersRes, gigsRes, ordersRes] = await Promise.all([
+            fetch(url, { headers: { 'Authorization': `Bearer ${token}` } }),
+            fetch(`${API_BASE_URL}/api/services/admin/all`, { headers: { 'Authorization': `Bearer ${token}` } }),
+            fetch(`${API_BASE_URL}/api/orders`, { headers: { 'Authorization': `Bearer ${token}` } })
+        ]);
+
+        if (usersRes.status === 401) { handleLogout(); return; }
+        if (!usersRes.ok) { const errorData = await usersRes.json().catch(() => ({})); throw new Error(errorData.message || 'Failed to fetch users for account management'); }
+        let users = await usersRes.json();
+        if (role !== 'all') {
+            users = users.filter(u => u.role === role);
+        }
+
+        // Get all gigs and orders
+        let gigs = [];
+        let orders = [];
+        try {
+            const gigsData = await gigsRes.json();
+            gigs = gigsData.gigs || [];
+        } catch {}
+        try {
+            orders = await ordersRes.json();
+        } catch {}
+
+        displayAccountUsers(users, gigs, orders);
+    } catch (error) {
+        console.error('Error loading users for account management:', error);
+        showError(`Failed to load users for account management: ${error.message}`);
+        const tbody = document.getElementById('account-table-body');
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="5" class="error-message" style="text-align:center;">Failed to load users: ${error.message}</td></tr>`;
+        }
+    }
+}
+
+let changeRoleUserId = null;
+
+function displayAccountUsers(users, gigs, orders) {
+    const tbody = document.getElementById('account-table-body');
+    if (!tbody) {
+        console.error('Account table body not found');
+        return;
+    }
+
+    if (!users || users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No users found</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = users.map(user => {
+        // Tasker Type / Buyer Category
+        let typeCategory = '';
+        if (user.role === 'tasker') typeCategory = user.taskerType || 'N/A';
+        else if (user.role === 'buyer') typeCategory = user.buyerCategory || 'N/A';
+        else if (user.role === 'both') typeCategory = `${user.taskerType || 'N/A'} / ${user.buyerCategory || 'N/A'}`;
+        else typeCategory = 'N/A';
+
+        // Total Gigs / Orders
+        let totalGigs = 0, totalOrders = 0;
+        if (gigs && Array.isArray(gigs)) {
+            totalGigs = gigs.filter(g => g.user && (g.user._id === user._id || g.user === user._id)).length;
+        }
+        if (orders && Array.isArray(orders)) {
+            totalOrders = orders.filter(o => o.client === user._id).length;
+        }
+        let totalCol = '';
+        if (user.role === 'tasker') totalCol = totalGigs;
+        else if (user.role === 'buyer') totalCol = totalOrders;
+        else if (user.role === 'both') totalCol = `${totalGigs} / ${totalOrders}`;
+        else totalCol = '-';
+
+        return `
+        <tr>
+            <td>${user.firstName || ''} ${user.lastName || ''}</td>
+            <td>${user.email || 'N/A'}</td>
+            <td>${user.role || 'N/A'}</td>
+            <td>${typeCategory}</td>
+            <td>${totalCol}</td>
+            <td><button class="action-btn change-role-btn" onclick="showChangeRoleModal('${user._id}', '${user.role}')">Change Role</button></td>
+        </tr>
+        `;
+    }).join('');
+}
+
+window.showChangeRoleModal = function(userId, currentRole) {
+    changeRoleUserId = userId;
+    const modal = document.getElementById('change-role-modal');
+    const select = document.getElementById('change-role-select');
+    if (select) select.value = currentRole;
+    if (modal) modal.style.display = 'flex';
+    updateRoleModalFields();
+};
+
+document.getElementById('change-role-select').addEventListener('change', updateRoleModalFields);
+
+function updateRoleModalFields() {
+    const role = document.getElementById('change-role-select').value;
+    const buyerGroup = document.getElementById('buyer-category-group');
+    const taskerGroup = document.getElementById('tasker-type-group');
+    if (role === 'buyer') {
+        buyerGroup.style.display = 'block';
+        taskerGroup.style.display = 'none';
+    } else if (role === 'tasker') {
+        buyerGroup.style.display = 'none';
+        taskerGroup.style.display = 'block';
+    } else if (role === 'both') {
+        buyerGroup.style.display = 'block';
+        taskerGroup.style.display = 'block';
+    } else {
+        buyerGroup.style.display = 'none';
+        taskerGroup.style.display = 'none';
+    }
+}
+
+document.getElementById('confirm-change-role-btn').onclick = async function() {
+    const newRole = document.getElementById('change-role-select').value;
+    const buyerCategory = document.getElementById('buyer-category-select').value;
+    const taskerType = document.getElementById('tasker-type-select').value;
+    if (!changeRoleUserId || !newRole) return;
+    // Validation
+    if (newRole === 'buyer' && !buyerCategory) { showError('Please select a buyer category.'); return; }
+    if (newRole === 'tasker' && !taskerType) { showError('Please select a tasker type.'); return; }
+    if (newRole === 'both' && (!buyerCategory || !taskerType)) { showError('Please select both a buyer category and a tasker type.'); return; }
+    try {
+        const token = localStorage.getItem('token');
+        const body = { role: newRole };
+        if (newRole === 'buyer') body.buyerCategory = buyerCategory;
+        if (newRole === 'tasker') body.taskerType = taskerType;
+        if (newRole === 'both') { body.buyerCategory = buyerCategory; body.taskerType = taskerType; }
+        const res = await fetch(`${API_BASE_URL}/api/users/${changeRoleUserId}/role`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to change role');
+        showSuccess('User role updated successfully');
+        document.getElementById('change-role-modal').style.display = 'none';
+        await loadAccountUsers();
+    } catch (error) {
+        showError(error.message || 'Failed to change user role');
+    }
+};

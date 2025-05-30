@@ -749,3 +749,18 @@ body {
 #admin-success-toast {
     background-color: #2ecc71;
 }
+
+.change-role-btn {
+    background-color: #d63031;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.change-role-btn:hover, .change-role-btn:focus {
+    background-color: #b53f42;
+    color: #fff;
+}

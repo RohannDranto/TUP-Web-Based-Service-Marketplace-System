@@ -32,9 +32,9 @@
                     <i class="fas fa-chart-bar"></i>
                     <span>Reports</span>
                 </a>
-                <a href="#" class="nav-item" data-section="settings">
+                <a href="#" class="nav-item" data-section="account">
                     <i class="fas fa-cog"></i>
-                    <span>Settings</span>
+                    <span>Account Management</span>
                 </a>
             </nav>
             <div class="sidebar-footer">
@@ -194,32 +194,33 @@
             </section>
 
             <!-- Settings Section (Hidden by default) -->
-            <section class="content-section hidden" id="settings-section">
+            <section class="content-section hidden" id="account-section">
                 <div class="section-header">
                     <h2>User Account Management</h2>
                     <div class="section-filters">
-                        <label for="applicant-status-filter">Filter by Applicant Status:</label>
-                        <select id="applicant-status-filter">
-                            <option value="all">All Applicants</option>
-                            <option value="pending">Pending Applicants</option>
-                            <option value="approved">Approved Applicants</option>
-                            <option value="declined">Declined Applicants</option>
+                        <label for="account-role-filter">Filter by Role:</label>
+                        <select id="account-role-filter">
+                            <option value="all">All Roles</option>
+                            <option value="buyer">Buyer</option>
+                            <option value="tasker">Tasker</option>
+                            <option value="both">Both</option>
+                            <option value="admin">Admin</option>
                         </select>
                     </div>
                 </div>
-
-                <div class="table-responsive">
-                    <table class="table settings-table">
+                <div class="users-table-container">
+                    <table class="table users-table">
                         <thead>
                             <tr>
                                 <th>Name</th>
                                 <th>Email</th>
-                                <th>Status</th>
-                                <th>Applicant Status</th>
-                                <th>Actions</th>
+                                <th>Role</th>
+                                <th>Tasker Type / Buyer Category</th>
+                                <th>Total Gigs / Orders</th>
+                                <th>Change Role</th>
                             </tr>
                         </thead>
-                        <tbody id="settings-table-body">
+                        <tbody id="account-table-body">
                             <!-- User rows will be inserted here by JavaScript -->
                         </tbody>
                     </table>
@@ -355,6 +356,49 @@
         <div class="modal-actions">
           <button class="action-btn cancel-btn close-modal" data-modal-id="unsuspend-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
           <button class="action-btn" id="next-unsuspend-btn" style="background:#43a047;color:#fff;font-size:1rem;">Confirm</button></div>
+      </div>
+    </div>
+
+    <!-- Change Role Modal -->
+    <div class="modal" id="change-role-modal" style="display:none;">
+      <div class="modal-content admin-modal-content">
+        <div class="modal-header">
+          <h3>Change User Role</h3>
+          <button class="close-modal" data-modal-id="change-role-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <label for="change-role-select">Select new role:</label>
+          <select id="change-role-select">
+            <option value="buyer">Buyer</option>
+            <option value="tasker">Tasker</option>
+            <option value="both">Both</option>
+            <option value="admin">Admin</option>
+          </select>
+          <div id="buyer-category-group" style="display:none; margin-top:1rem;">
+            <label for="buyer-category-select">Buyer Category:</label>
+            <select id="buyer-category-select">
+              <option value="">Select category</option>
+              <option value="student">Freelance Student</option>
+              <option value="faculty">Faculty</option>
+              <option value="staff">Staff</option>
+              <option value="external">External</option>
+            </select>
+          </div>
+          <div id="tasker-type-group" style="display:none; margin-top:1rem;">
+            <label for="tasker-type-select">Tasker Type:</label>
+            <select id="tasker-type-select">
+              <option value="">Select type</option>
+              <option value="academic">Academic</option>
+              <option value="technical">Technical</option>
+              <option value="creative">Creative</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn cancel-btn close-modal" data-modal-id="change-role-modal" style="background:#ececec;color:#222;font-size:1rem;">Cancel</button>
+          <button class="action-btn" id="confirm-change-role-btn" style="background:#0984e3;color:#fff;font-size:1rem;">Change Role</button>
+        </div>
       </div>
     </div>
 

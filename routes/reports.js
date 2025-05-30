@@ -6,11 +6,14 @@ const Report = require('../models/Report'); // Import the Report model
 // GET all reports
 router.get('/', auth, async (req, res) => {
     try {
+        if (req.user.role !== 'admin') {
+            return res.status(403).json({ message: 'Access denied. Admin only.' });
+        }
         const reports = await Report.find()
-            .populate('reportedUser', 'firstName lastName') // Populate reportedUser
-            .populate('reporter', 'firstName lastName')      // Populate reporter
-            .sort({ dateReported: -1 });  // Sort by date, newest first
-        res.json(reports);
+            .populate('reportedUser', 'firstName lastName email role buyerCategory taskerType')
+            .populate('reporter', 'firstName lastName email role buyerCategory taskerType')
+            .sort({ dateReported: -1 });
+        res.json(reports || []);
     } catch (error) {
         console.error('Error fetching reports:', error);
         res.status(500).json({ message: 'Error fetching reports' });
